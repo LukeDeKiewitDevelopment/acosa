@@ -40,6 +40,9 @@ const messages = (await getWording()).messages;
 const { hero, contactRoutes } = page.data;
 const seo = page.data.seo;
 const helpHeadingIndex = hero.heading.toLowerCase().lastIndexOf("help");
+const helpBefore = hero.heading.slice(0, helpHeadingIndex);
+const helpWord = hero.heading.slice(helpHeadingIndex, helpHeadingIndex + 4);
+const helpAfter = hero.heading.slice(helpHeadingIndex + 4);
 
 // Cast: seoFields() in content.config.ts types image() as ZodTypeAny, which
 // erases ImageMetadata from the inferred schema. The runtime value is one.
@@ -146,17 +149,13 @@ const linkedin = settings.data.socialLinks.find((social) =>
         {hero.eyebrow && <p class="eyebrow-accent">{hero.eyebrow}</p>}
         <h1 class="type-h1 text-white">
           {
-            helpHeadingIndex >= 0 ? (
-              <>
-                {hero.heading.slice(0, helpHeadingIndex)}
-                <span class="accent-underline">
-                  {hero.heading.slice(helpHeadingIndex, helpHeadingIndex + 4)}
-                </span>
-                {hero.heading.slice(helpHeadingIndex + 4)}
-              </>
-            ) : (
-              hero.heading
-            )
+            helpHeadingIndex >= 0
+              ? [
+                  helpBefore,
+                  <span class="accent-underline">{helpWord}</span>,
+                  helpAfter,
+                ]
+              : hero.heading
           }
         </h1>
         <p class="type-lead text-white/85">{hero.body}</p>

@@ -81,9 +81,15 @@ export const MobileMenu = ({
                     >
                       <AccordionItem
                         value={navItem.label}
-                        className="border-border border-b"
+                        className="border-border border-b data-open:bg-transparent"
                       >
-                        <AccordionTrigger className="h-12 items-center py-0 font-sans text-base font-medium hover:no-underline">
+                        {/* px-0: line up with the plain menu links. */}
+                        <AccordionTrigger
+                          className={cn(
+                            "text-foreground h-12 items-center px-0 py-0 font-sans text-base font-medium hover:no-underline",
+                            active && "text-gold-ink",
+                          )}
+                        >
                           {navItem.label}
                         </AccordionTrigger>
                         <AccordionContent className="pb-3 [&_a]:no-underline">

@@ -81,6 +81,13 @@ const yearsMatch = experienceSection.heading.match(/(\d+)\s+years/i);
 const yearsFigure = yearsMatch ? `${yearsMatch[1]}+` : null;
 const experienceHeadingTrimmed = experienceSection.heading.trim();
 const experienceHeadingLastSpace = experienceHeadingTrimmed.lastIndexOf(" ");
+const experienceLead1 = experienceHeadingTrimmed.slice(
+  0,
+  experienceHeadingLastSpace + 1,
+);
+const experienceLastWord = experienceHeadingTrimmed.slice(
+  experienceHeadingLastSpace + 1,
+);
 const curationLeadMatch = curationSection.body.match(/^[\s\S]*?[.!?](?=\s|$)/);
 const curationEmphasis = curationLeadMatch?.[0] ?? curationSection.body;
 const curationSupportingCopy = curationSection.body
@@ -171,10 +178,14 @@ const [experienceLead, ...experienceBody] = experienceSection.body
       </div>
       <div class="flex flex-col gap-6">
         <h2 class="type-h2">
-          {experienceHeadingTrimmed.slice(0, experienceHeadingLastSpace + 1)}
-          <span class="accent-underline">
-            {experienceHeadingTrimmed.slice(experienceHeadingLastSpace + 1)}
-          </span>
+          {
+            (
+              <>
+                {experienceLead1}
+                <span class="accent-underline">{experienceLastWord}</span>
+              </>
+            )
+          }
         </h2>
         {experienceLead && <p class="type-emphasis">{experienceLead}</p>}
         {
