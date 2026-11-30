@@ -327,9 +327,9 @@ export function mailtoLink(
   subject: string,
   body?: string,
 ): string {
-  const params = new URLSearchParams({ subject });
-  if (body) params.set("body", body);
-  return `mailto:${email}?${params.toString()}`;
+  // encodeURIComponent, not URLSearchParams: mail apps show "+" literally (RFC 6068 wants %20).
+  const query = `subject=${encodeURIComponent(subject)}`;
+  return `mailto:${email}?${body ? `${query}&body=${encodeURIComponent(body)}` : query}`;
 }
 
 export function isConfiguredContactValue(value: string): boolean {
