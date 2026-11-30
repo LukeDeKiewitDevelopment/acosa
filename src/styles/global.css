@@ -537,6 +537,14 @@
   margin: 0 0 1rem;
   border-radius: 0.5rem;
 }
+.rich-text .table-scroll {
+  max-width: 100%;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+}
+.rich-text .table-scroll > table {
+  margin: 0;
+}
 .rich-text table {
   width: 100%;
   margin: 0 0 1rem;
