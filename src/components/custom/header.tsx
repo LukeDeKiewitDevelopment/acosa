@@ -75,7 +75,7 @@ const HeaderView = ({ logo, navItems, currentPath }: HeaderProps) => {
               return (
                 <li key={navItem.href}>
                   {navItem.subItems && navItem.subItems.length > 0 ? (
-                    <DropdownMenu>
+                    <DropdownMenu modal={false}>
                       <DropdownMenuTrigger asChild>
                         <button
                           type="button"
