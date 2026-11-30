@@ -1,4 +1,3 @@
-import { ChevronDown } from "lucide-react";
 import { fill } from "@/lib/wording-defaults";
 import { useWording, withWording } from "@/lib/wording-context";
 import { Button } from "../ui/button";
@@ -76,58 +75,51 @@ const HeaderView = ({ logo, navItems, currentPath }: HeaderProps) => {
               return (
                 <li key={navItem.href}>
                   {navItem.subItems && navItem.subItems.length > 0 ? (
-                    <div className="flex items-center">
-                      <a
-                        href={navItem.href}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          navLinkClassName,
-                          "pr-0.5 xl:pr-0.5",
-                          active && activeIndicator,
-                        )}
-                      >
-                        {navItem.label}
-                      </a>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon-xs"
-                            type="button"
-                            className="text-foreground/60 hover:text-foreground mr-1 size-6"
-                            aria-label={fill(w.screenReader.openMenuNamed, {
-                              menu: navItem.label,
-                            })}
-                          >
-                            <ChevronDown className="size-3.5" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-60" align="start">
-                          <DropdownMenuGroup>
-                            <DropdownMenuItem asChild>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <button
+                          type="button"
+                          className={cn(
+                            navLinkClassName,
+                            "cursor-pointer",
+                            active && activeIndicator,
+                          )}
+                          aria-label={fill(w.screenReader.openMenuNamed, {
+                            menu: navItem.label,
+                          })}
+                        >
+                          {navItem.label}
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="w-60" align="start">
+                        <DropdownMenuGroup>
+                          <DropdownMenuItem asChild className="cursor-pointer">
+                            <a
+                              href={navItem.href}
+                              className="w-full text-sm font-medium no-underline"
+                            >
+                              {fill(w.general.viewAllInMenu, {
+                                menu: navItem.label,
+                              })}
+                            </a>
+                          </DropdownMenuItem>
+                          {navItem.subItems.map((subItem) => (
+                            <DropdownMenuItem
+                              key={subItem.href}
+                              asChild
+                              className="cursor-pointer"
+                            >
                               <a
-                                href={navItem.href}
-                                className="w-full text-sm font-medium no-underline"
+                                href={subItem.href}
+                                className="w-full text-sm no-underline"
                               >
-                                {fill(w.general.viewAllInMenu, {
-                                  menu: navItem.label,
-                                })}
+                                {subItem.label}
                               </a>
                             </DropdownMenuItem>
-                            {navItem.subItems.map((subItem) => (
-                              <DropdownMenuItem key={subItem.href} asChild>
-                                <a
-                                  href={subItem.href}
-                                  className="w-full text-sm no-underline"
-                                >
-                                  {subItem.label}
-                                </a>
-                              </DropdownMenuItem>
-                            ))}
-                          </DropdownMenuGroup>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
+                          ))}
+                        </DropdownMenuGroup>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   ) : (
                     <a
                       href={navItem.href}
