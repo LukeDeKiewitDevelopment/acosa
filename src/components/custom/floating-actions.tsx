@@ -24,16 +24,14 @@ const FloatingActionsView = ({
   const whatsappRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    /* The WhatsApp button turns white with a navy icon while its centre is
-       over the (navy) footer, so it never disappears into it. */
+    /* The WhatsApp button turns white with a navy icon as soon as the (navy)
+       footer touches it, so it never disappears into it. */
     const onScroll = () => {
       setScrollY(window.scrollY);
       const button = whatsappRef.current?.getBoundingClientRect();
       const footer = document.querySelector("footer")?.getBoundingClientRect();
       setWhatsappOverFooter(
-        Boolean(
-          button && footer && button.top + button.height / 2 >= footer.top,
-        ),
+        Boolean(button && footer && button.bottom >= footer.top),
       );
     };
     onScroll();
