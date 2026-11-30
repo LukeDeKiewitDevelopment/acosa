@@ -311,6 +311,7 @@ screenReader:
   mobileMenu: Mobile
   openMenu: Open menu
   openMenuNamed: Open {menu} menu
+  scrollTop: Scroll back to top
   onThisPage: On this page
   breadcrumb: Breadcrumb
   searchForm: Search properties
