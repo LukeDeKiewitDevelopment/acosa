@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useWording, withWording } from "@/lib/wording-context";
 import { Button } from "../ui/button";
 import clsx from "clsx";
@@ -20,13 +20,29 @@ const FloatingActionsView = ({
 }: FloatingActionsProps) => {
   const w = useWording();
   const [scrollY, setScrollY] = useState(0);
-  const [backToTopOverNavy, setBackToTopOverNavy] = useState(false);
+  const [whatsappOverFooter, setWhatsappOverFooter] = useState(false);
+  const whatsappRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
+    /* The WhatsApp button turns white with a navy icon while its centre is
+       over the (navy) footer, so it never disappears into it. */
+    const onScroll = () => {
+      setScrollY(window.scrollY);
+      const button = whatsappRef.current?.getBoundingClientRect();
+      const footer = document.querySelector("footer")?.getBoundingClientRect();
+      setWhatsappOverFooter(
+        Boolean(
+          button && footer && button.top + button.height / 2 >= footer.top,
+        ),
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const showBackToTop = scrollY > 600;
@@ -43,26 +59,8 @@ const FloatingActionsView = ({
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        onPointerMove={(event) => {
-          const { clientX, clientY } = event;
-          const overNavy = Array.from(
-            document.querySelectorAll<HTMLElement>(".surface-navy"),
-          ).some((section) => {
-            const rect = section.getBoundingClientRect();
-            return (
-              clientX >= rect.left &&
-              clientX <= rect.right &&
-              clientY >= rect.top &&
-              clientY <= rect.bottom
-            );
-          });
-          setBackToTopOverNavy(overNavy);
-        }}
-        onPointerLeave={() => setBackToTopOverNavy(false)}
         className={clsx(
-          "bg-card size-11 shadow-md shadow-black/10 transition-opacity duration-200 md:size-12",
-          backToTopOverNavy &&
-            "hover:border-transparent! hover:bg-transparent! hover:text-white! hover:shadow-none!",
+          "bg-card hover:bg-muted size-11 shadow-md shadow-black/10 transition-[background-color,border-color,color,opacity] duration-200 md:size-12",
           !showBackToTop && "pointer-events-none opacity-0!",
         )}
       >
@@ -75,12 +73,14 @@ const FloatingActionsView = ({
           size="icon-lg"
           variant="secondary"
           className={clsx(
-            "size-11 shadow-md shadow-black/20 transition-opacity duration-200 md:size-12",
+            "size-11 shadow-md shadow-black/20 transition-[background-color,color,opacity] duration-300 md:size-12",
+            whatsappOverFooter && "text-navy bg-white hover:bg-white/90",
             !pastHero && "max-md:pointer-events-none max-md:opacity-0",
           )}
           asChild
         >
           <a
+            ref={whatsappRef}
             href={whatsappHref}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
