@@ -494,3 +494,64 @@
     transform: scale(1);
   }
 }
+
+/* Long text written in the editor (property and business node descriptions).
+   Tailwind's reset strips list markers, quote and table styling, so they are
+   restored here. Colours follow the surrounding text, so the same rules work
+   on the light property page and the navy node band. Unlayered on purpose:
+   it must beat the wrapper's [&_p]:mb-4 inside table cells and list items. */
+.rich-text ul,
+.rich-text ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5em;
+}
+.rich-text ul {
+  list-style: disc;
+}
+.rich-text ol {
+  list-style: decimal;
+}
+.rich-text li {
+  margin-bottom: 0.25em;
+}
+.rich-text li::marker {
+  color: var(--brand-gold);
+}
+.rich-text li > p,
+.rich-text th > p,
+.rich-text td > p {
+  margin: 0;
+}
+.rich-text blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1em;
+  border-left: 3px solid var(--brand-gold);
+  font-style: italic;
+}
+.rich-text hr {
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.rich-text img {
+  margin: 0 0 1rem;
+  border-radius: 0.5rem;
+}
+.rich-text table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.rich-text th,
+.rich-text td {
+  padding: 0.5em 0.75em;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.rich-text th {
+  font-weight: 600;
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+}

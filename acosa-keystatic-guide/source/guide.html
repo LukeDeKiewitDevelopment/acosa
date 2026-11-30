@@ -156,7 +156,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <h2>Six things to know</h2>
   <ol class="rules">
     <li><b>Save makes it live.</b> Click <b>Save</b> when you finish. Visitors see the change about two minutes later.</li>
-    <li><b>The Published tick box decides what shows.</b> Ticked: visitors can see it. Unticked: hidden, so you can work on it in private. A property also needs <b>ACOSA Approved</b> ticked.</li>
+    <li><b>The Published tick box decides what shows.</b> Ticked: visitors can see it. Unticked: hidden, so you can work on it in private.</li>
     <li><b>A red star * means the box must be filled in.</b> The editor will not save until it is (page <a class="pref" href="#stops"></a>).</li>
     <li><b>Delete is permanent.</b> If you are not sure, untick <b>Published</b> to hide it instead (page <a class="pref" href="#hide"></a>).</li>
     <li><b>Web address endings.</b> The <b>URL slug</b> or <b>Slug</b> box is the end of the page's web address. Changing it on a live page breaks links to that page, so set it once.</li>
@@ -242,7 +242,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <p>After you click <b>Save</b>, the website rebuilds itself and visitors see the change <b>about two minutes later</b>. There is no separate publish step.</p>
   <h2>The Published tick box</h2>
   <p>On a property it is called <b>Published live</b>. On business nodes and testimonials it is called <b>Published</b>. Ticked: visitors can see it. Unticked: hidden. Hidden properties and nodes have no page on the website.</p>
-  <p>A property shows only when <b>Published live</b> and <b>ACOSA Approved</b> are both ticked and its business node is published.</p>
+  <p>A property shows only when its business node is also published.</p>
   <figure class="w90"><img src="img/published.png" alt="The Published live tick box, unticked, with its help text"></figure>
   <h2>Check the live website</h2>
   <ol class="steps">
@@ -326,7 +326,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Grid</td><td><b>Table</b>: adds a table.</td></tr>
     <tr><td>Picture</td><td><b>Image</b>: adds a photo inside the text.</td></tr>
   </table>
-  <div class="row" style="justify-content:flex-start"><figure style="flex:0 0 40mm"><img src="img/v5-addlink.png" alt="The Add link box with Text and Link"></figure><figure style="flex:0 0 48mm"><img src="img/v5-unlink.png" alt="The three buttons on a link, with Unlink showing"></figure><div class="tip" style="flex:1;margin:0;align-self:flex-start"><span class="t">Tip</span>Photos inside the text show full width on the page. Click a photo, then the first small button under it, to add its <b>Alt text</b>. Tables show with no lines or spacing, so the columns run together and are hard to read. Use a list instead.</div></div>
+  <div class="row" style="justify-content:flex-start"><figure style="flex:0 0 40mm"><img src="img/v5-addlink.png" alt="The Add link box with Text and Link"></figure><figure style="flex:0 0 48mm"><img src="img/v5-unlink.png" alt="The three buttons on a link, with Unlink showing"></figure><div class="tip" style="flex:1;margin:0;align-self:flex-start"><span class="t">Tip</span>Photos inside the text show full width on the page. Click a photo, then the first small button under it, to add its <b>Alt text</b>. Tables, lists and quotes all show neatly on the website, on computers and phones.</div></div>
 </section>
 
 <section class="pg" id="change1">
@@ -380,9 +380,9 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><th>Box</th><th>What it does on the website</th></tr>
     <tr><td>Property name *</td><td>The name on the property page and cards.</td></tr>
     <tr><td>URL slug *</td><td>The web address: www.acosa.co.za/properties/<i>slug</i>. <b>Regenerate</b> makes it again from the name. Set it once; changing it later breaks links and unlinks its testimonials.</td></tr>
-    <tr><td>Published live</td><td>Ticked: the property has a page and shows in lists, search and its node's page. Only works when <b>ACOSA Approved</b> is also ticked and the business node is published.</td></tr>
+    <tr><td>Published live</td><td>Ticked: the property has a page and shows in lists, search and its node's page. Only works when its business node is published.</td></tr>
     <tr><td>Feature on homepage</td><td>Shows the property in Featured properties on the home page (only if it is also published).</td></tr>
-    <tr><td>ACOSA Approved</td><td>Must be ticked for the property to show on the website at all. Also shows the ACOSA Approved badge on its cards and page.</td></tr>
+    <tr><td>ACOSA Approved</td><td>Shows the ACOSA Approved badge on the property's cards and page. Approved properties are listed first on the Properties page.</td></tr>
     <tr><td>Approval Score (%)</td><td>For your records only. The website shows the badge without a score.</td></tr>
     <tr><td>Province</td><td>Shown on cards and the property page, and used by the province filter on the Properties page (the filter appears once properties are in more than one province).</td></tr>
     <tr><td>Business node *</td><td>The district the property belongs to. Puts the property on that node's page and in the node filter, and sets its map pin.</td></tr>
@@ -421,7 +421,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <h2>Approval and going live</h2>
   <ol class="steps">
     <li>When the property has passed your ACOSA vetting assessment, tick <b>ACOSA Approved</b> and type the score in <b>Approval Score (%)</b>.</li>
-    <li>When you are ready to show it, tick <b>Published live</b> and click <b>Save</b>. It shows only when <b>ACOSA Approved</b> is ticked and its business node is published.</li>
+    <li>When you are ready to show it, tick <b>Published live</b> and click <b>Save</b>. Its business node must be published too.</li>
   </ol>
 </section>
 
@@ -702,7 +702,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <ul>
     <li>Wait about two minutes, then refresh the page.</li>
     <li>Check that you clicked <b>Save</b> (or <b>Create</b>) and that the <b>Unsaved</b> label is gone.</li>
-    <li>Check that <b>Published live</b> or <b>Published</b> is ticked. For a property, also check <b>ACOSA Approved</b> and that its business node is published.</li>
+    <li>Check that <b>Published live</b> or <b>Published</b> is ticked. For a property, also check that its business node is published.</li>
     <li>Check that the box at the top left says <b>main</b>.</li>
     <li>If it still does not show after these checks, the website may not have rebuilt. Visitors still see the previous version. Contact Luke.</li>
   </ul>
@@ -730,7 +730,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
         <li><b>Copy a similar entry:</b> <b>Duplicate entry…</b></li>
         <li><b>Change something:</b> open it, change it, <b>Save</b>.</li>
         <li><b>Hide something:</b> untick <b>Published</b>, <b>Save</b>.</li>
-        <li><b>Show something:</b> tick <b>Published</b>, <b>Save</b>. A property also needs <b>ACOSA Approved</b>.</li>
+        <li><b>Show something:</b> tick <b>Published</b>, <b>Save</b>.</li>
         <li><b>Delete something:</b> <b>Delete entry…</b>, <b>Yes, delete</b>.</li>
         <li><b>Undo before saving:</b> <b>Reset changes</b>.</li>
         <li><b>Add to a list:</b> <b>Add</b>, fill in, <b>Done</b>, <b>Save</b>.</li>

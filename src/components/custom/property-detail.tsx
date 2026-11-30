@@ -169,7 +169,7 @@ export const PropertyDetail = ({
 
         {/* ---- About ---- */}
         <DetailBlock title="About this property">
-          <div className="prose prose-sm text-muted-foreground md:prose-base max-w-none [&_p]:mb-4 [&_p]:text-base [&_p]:leading-relaxed md:[&_p]:text-lg">
+          <div className="rich-text prose prose-sm text-muted-foreground md:prose-base max-w-none [&_p]:mb-4 [&_p]:text-base [&_p]:leading-relaxed md:[&_p]:text-lg">
             {children}
           </div>
         </DetailBlock>

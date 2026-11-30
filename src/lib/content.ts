@@ -23,7 +23,7 @@ export function propertyTypeLabel(slug: string): string {
 export async function getPublishedProperties(): Promise<Property[]> {
   const properties = await getCollection(
     "properties",
-    ({ data }) => data.published && data.acosaApproved.approved,
+    ({ data }) => data.published,
   );
   const eligibleProperties = await Promise.all(
     properties.map(async (property) => {
