@@ -23,35 +23,113 @@ export type BusinessNodeExplorerItem = {
   latitude?: number;
 };
 
-/* The map opens on Gauteng. When a pin sits outside that view (a node in
-   another province), it zooms out just enough to show every pin. */
-const GAUTENG_VIEW = { west: 27.4, east: 28.9, south: -26.5, north: -25.3 };
+/* The map opens on the whole of South Africa, widened if a pin ever sits
+   outside it. */
+const SOUTH_AFRICA = { west: 16.45, east: 32.9, south: -34.85, north: -22.1 };
 
-const FitToPins = ({ pins }: { pins: [number, number][] }) => {
+const FitCountry = ({ pins }: { pins: [number, number][] }) => {
   const { map, isLoaded } = useMap();
   const pinsKey = JSON.stringify(pins);
   useEffect(() => {
-    if (!map || !isLoaded || pins.length === 0) return;
-    const outside = pins.some(
-      ([lng, lat]) =>
-        lng < GAUTENG_VIEW.west ||
-        lng > GAUTENG_VIEW.east ||
-        lat < GAUTENG_VIEW.south ||
-        lat > GAUTENG_VIEW.north,
-    );
-    if (!outside) return;
-    const lngs = pins.map(([lng]) => lng);
-    const lats = pins.map(([, lat]) => lat);
-    map.setMinZoom(3);
+    if (!map || !isLoaded) return;
+    const lngs = [
+      SOUTH_AFRICA.west,
+      SOUTH_AFRICA.east,
+      ...pins.map(([lng]) => lng),
+    ];
+    const lats = [
+      SOUTH_AFRICA.south,
+      SOUTH_AFRICA.north,
+      ...pins.map(([, lat]) => lat),
+    ];
     map.fitBounds(
       [
         [Math.min(...lngs), Math.min(...lats)],
         [Math.max(...lngs), Math.max(...lats)],
       ],
-      { padding: 60, maxZoom: 8.7, duration: 0 },
+      { padding: 24, duration: 0 },
     );
   }, [map, isLoaded, pinsKey]);
   return null;
+};
+
+/* At whole-country size the Gauteng pins sit almost on top of each other,
+   so names show only once the map is zoomed in, or for the pin (or list
+   item) under the pointer. */
+const LABEL_ZOOM = 7.5;
+
+const NodePins = ({
+  nodes,
+  activeId,
+  setActiveId,
+}: {
+  nodes: BusinessNodeExplorerItem[];
+  activeId: string | null;
+  setActiveId: (id: string | null) => void;
+}) => {
+  const { map } = useMap();
+  const [showLabels, setShowLabels] = useState(false);
+  useEffect(() => {
+    if (!map) return;
+    const update = () => setShowLabels(map.getZoom() >= LABEL_ZOOM);
+    update();
+    map.on("zoom", update);
+    return () => {
+      map.off("zoom", update);
+    };
+  }, [map]);
+  return (
+    <>
+      {/* Gold (live) pins last, so they sit on top where pins overlap. */}
+      {[...nodes]
+        .sort(
+          (a, b) => Number(a.propertyCount > 0) - Number(b.propertyCount > 0),
+        )
+        .map((node) => {
+          const active = activeId === node.id;
+          const live = node.propertyCount > 0;
+          return (
+            <MapMarker
+              key={node.id}
+              longitude={node.longitude!}
+              latitude={node.latitude!}
+              onClick={() => {
+                window.location.href = node.href;
+              }}
+              onMouseEnter={() => setActiveId(node.id)}
+              onMouseLeave={() => setActiveId(null)}
+            >
+              <MarkerContent
+                className={cn(
+                  "transition-transform duration-200",
+                  active && "z-10 scale-110",
+                )}
+              >
+                <span
+                  className={cn(
+                    "block size-4 rounded-full border-[3px] border-white shadow-[0_2px_8px_rgb(5_10_60/0.45)] transition-colors",
+                    active || live ? "bg-gold" : "bg-navy",
+                  )}
+                />
+                {(active || showLabels) && (
+                  <MarkerLabel
+                    position="top"
+                    className={cn(
+                      "mb-1.5 rounded-md border px-2 py-1 font-sans text-[0.6875rem] font-semibold shadow-sm transition-colors",
+                      active
+                        ? "border-navy bg-navy text-white"
+                        : "border-border text-navy bg-white",
+                    )}
+                  >
+                    {node.name}
+                  </MarkerLabel>
+                )}
+              </MarkerContent>
+            </MapMarker>
+          );
+        })}
+    </>
+  );
 };
 
 /* Business Nodes, Creative Direction Blueprint Page 02: the map is the
@@ -76,57 +154,21 @@ const BusinessNodeExplorerView = ({
         <div className="border-border bg-muted relative h-80 w-full overflow-hidden rounded-xl border sm:h-104 lg:h-[34rem]">
           <Map
             theme="light"
-            center={[28.16, -25.92]}
-            zoom={8.7}
+            center={[24.7, -28.5]}
+            zoom={4.5}
             maxZoom={14}
-            minZoom={7}
+            minZoom={3}
             cooperativeGestures
           >
             <MapControls position="top-right" />
-            <FitToPins
+            <FitCountry
               pins={mapped.map((node) => [node.longitude!, node.latitude!])}
             />
-            {mapped.map((node) => {
-              const active = activeId === node.id;
-              const live = node.propertyCount > 0;
-              return (
-                <MapMarker
-                  key={node.id}
-                  longitude={node.longitude!}
-                  latitude={node.latitude!}
-                  onClick={() => {
-                    window.location.href = node.href;
-                  }}
-                  onMouseEnter={() => setActiveId(node.id)}
-                  onMouseLeave={() => setActiveId(null)}
-                >
-                  <MarkerContent
-                    className={cn(
-                      "transition-transform duration-200",
-                      active && "z-10 scale-110",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "block size-4 rounded-full border-[3px] border-white shadow-[0_2px_8px_rgb(5_10_60/0.45)] transition-colors",
-                        active || live ? "bg-gold" : "bg-navy",
-                      )}
-                    />
-                    <MarkerLabel
-                      position="top"
-                      className={cn(
-                        "mb-1.5 rounded-md border px-2 py-1 font-sans text-[0.6875rem] font-semibold shadow-sm transition-colors",
-                        active
-                          ? "border-navy bg-navy text-white"
-                          : "border-border text-navy bg-white",
-                      )}
-                    >
-                      {node.name}
-                    </MarkerLabel>
-                  </MarkerContent>
-                </MapMarker>
-              );
-            })}
+            <NodePins
+              nodes={mapped}
+              activeId={activeId}
+              setActiveId={setActiveId}
+            />
           </Map>
         </div>
         <p className="type-emphasis">{w.maps.explorerHint}</p>
