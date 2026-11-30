@@ -1,5 +1,7 @@
 // src/components/custom/property-gallery.tsx
 // CLIENT ISLAND — mount with a client: directive (Embla + dialog need JS).
+import { fill } from "@/lib/wording-defaults";
+import { useWording, withWording } from "@/lib/wording-context";
 import { useEffect, useState } from "react";
 import { Images } from "lucide-react";
 import {
@@ -53,6 +55,7 @@ const SlideCarousel = ({
   fit?: "cover" | "contain";
   className?: string;
 }) => {
+  const w = useWording();
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(startIndex + 1);
 
@@ -108,8 +111,14 @@ const SlideCarousel = ({
         </CarouselContent>
         {slides.length > 1 && (
           <>
-            <CarouselPrevious className="bg-card/95 left-3 border-0 shadow-md" />
-            <CarouselNext className="bg-card/95 right-3 border-0 shadow-md" />
+            <CarouselPrevious
+              className="bg-card/95 left-3 border-0 shadow-md"
+              label={w.screenReader.previousPhoto}
+            />
+            <CarouselNext
+              className="bg-card/95 right-3 border-0 shadow-md"
+              label={w.screenReader.nextPhoto}
+            />
           </>
         )}
       </Carousel>
@@ -123,10 +132,11 @@ const SlideCarousel = ({
   );
 };
 
-export const PropertyGallery = ({
+const PropertyGalleryView = ({
   slides,
   propertyName,
 }: PropertyGalleryProps) => {
+  const w = useWording();
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   if (slides.length === 0) return null;
 
@@ -172,7 +182,11 @@ export const PropertyGallery = ({
                 mosaic.length === 3 && index === 2 && "rounded-br-xl",
                 mosaic.length === 2 && index === 1 && "rounded-r-xl",
               )}
-              aria-label={`View photo ${index + 1} of ${slides.length}: ${slide.alt}`}
+              aria-label={fill(w.screenReader.viewPhoto, {
+                number: String(index + 1),
+                total: String(slides.length),
+                description: slide.alt,
+              })}
             >
               <StaticAcosaImage
                 {...slide.image}
@@ -192,7 +206,9 @@ export const PropertyGallery = ({
             className="bg-card text-navy hover:bg-card absolute right-4 bottom-4 border-transparent shadow-md"
           >
             <Images aria-hidden="true" />
-            View all {slides.length} photos
+            {fill(w.propertyPage.viewAllPhotos, {
+              count: String(slides.length),
+            })}
           </Button>
         )}
       </div>
@@ -204,11 +220,11 @@ export const PropertyGallery = ({
         <DialogContent className="max-w-[calc(100%-1.5rem)] gap-4 rounded-xl p-3 sm:max-w-5xl sm:p-4">
           <DialogTitle className="sr-only">
             {propertyName
-              ? `${propertyName} photographs`
-              : "Property photographs"}
+              ? fill(w.screenReader.photosTitle, { property: propertyName })
+              : w.screenReader.photosTitleFallback}
           </DialogTitle>
           <DialogDescription className="sr-only">
-            Use the arrow buttons to move between photographs.
+            {w.screenReader.photosHelp}
           </DialogDescription>
           {viewerIndex !== null && (
             <SlideCarousel
@@ -222,3 +238,5 @@ export const PropertyGallery = ({
     </div>
   );
 };
+
+export const PropertyGallery = withWording(PropertyGalleryView);

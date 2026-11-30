@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { fill } from "@/lib/wording-defaults";
+import { useWording, withWording } from "@/lib/wording-context";
 import { ChevronDown, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { provinceLabel } from "@/lib/provinces";
@@ -78,10 +80,11 @@ const FilterSelect = ({
    controls as one cohesive bar rather than competing fields and buttons,
    over genuine property cards. Filtering is instant, so there is no
    separate submit button to compete with. */
-export const PropertySearch = ({
+const PropertySearchView = ({
   items,
   businessNodes = [],
 }: PropertySearchProps) => {
+  const w = useWording();
   const [query, setQuery] = useState("");
   const [selectedProvince, setSelectedProvince] = useState("");
   const [selectedBusinessNode, setSelectedBusinessNode] = useState("");
@@ -172,7 +175,7 @@ export const PropertySearch = ({
     <div data-slot="property-search" className="flex flex-col gap-8">
       <form
         role="search"
-        aria-label="Search properties"
+        aria-label={w.screenReader.searchForm}
         onSubmit={(event) => event.preventDefault()}
         className={cn(
           "divide-border border-border focus-within:border-foreground/40 grid grid-cols-1 divide-y overflow-hidden rounded-xl border bg-white shadow-[0_18px_40px_-30px_rgb(5_10_60/0.35)] lg:divide-x lg:divide-y-0",
@@ -186,7 +189,7 @@ export const PropertySearch = ({
             htmlFor="property-search-input"
             className={fieldLabelClassName}
           >
-            Search
+            {w.cards.searchLabel}
           </label>
           <div className="relative">
             <Search
@@ -196,7 +199,7 @@ export const PropertySearch = ({
             <input
               id="property-search-input"
               type="search"
-              placeholder="Property name, area or address"
+              placeholder={w.cards.searchPlaceholder}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className="text-foreground placeholder:text-muted-foreground/80 h-11 w-full bg-transparent pr-4 pl-10 text-[0.9375rem] outline-none [&::-webkit-search-cancel-button]:hidden"
@@ -205,27 +208,27 @@ export const PropertySearch = ({
         </div>
         <FilterSelect
           id="property-node-filter"
-          label="Business node"
+          label={w.cards.nodeLabel}
           value={selectedBusinessNode}
           onChange={setSelectedBusinessNode}
-          allLabel="All business nodes"
+          allLabel={w.cards.allNodes}
           options={nodeOptions}
         />
         <FilterSelect
           id="property-type-filter"
-          label="Property type"
+          label={w.cards.typeLabel}
           value={selectedType}
           onChange={setSelectedType}
-          allLabel="All types"
+          allLabel={w.cards.allTypes}
           options={typeOptions}
         />
         {showProvince && (
           <FilterSelect
             id="property-province-filter"
-            label="Province"
+            label={w.cards.provinceLabel}
             value={selectedProvince}
             onChange={setSelectedProvince}
-            allLabel="All provinces"
+            allLabel={w.cards.allProvinces}
             options={provinceOptions}
           />
         )}
@@ -233,13 +236,15 @@ export const PropertySearch = ({
 
       <div className="flex min-h-9 items-center justify-between gap-4">
         <p className="type-small" aria-live="polite">
-          {results.length === 1 ? "1 property" : `${results.length} properties`}
-          {hasActiveFilters && " match your search"}
+          {results.length === 1
+            ? w.cards.resultOne
+            : fill(w.cards.resultMany, { count: String(results.length) })}
+          {hasActiveFilters && w.cards.resultFilteredSuffix}
         </p>
         {hasActiveFilters && (
           <Button variant="ghost" size="sm" onClick={clearFilters}>
             <X aria-hidden="true" />
-            Clear filters
+            {w.cards.clearFilters}
           </Button>
         )}
       </div>
@@ -250,13 +255,11 @@ export const PropertySearch = ({
         ) : (
           <div className="surface-warm border-border flex flex-col items-center gap-4 rounded-xl border px-6 py-14 text-center">
             <p className="type-h3">
-              {items.length === 0
-                ? "Our first ACOSA properties are coming soon."
-                : "No properties match your search."}
+              {items.length === 0 ? w.cards.comingSoon : w.cards.noMatches}
             </p>
             {hasActiveFilters && (
               <Button variant="outline" onClick={clearFilters}>
-                Clear filters
+                {w.cards.clearFilters}
               </Button>
             )}
           </div>
@@ -265,3 +268,5 @@ export const PropertySearch = ({
     </div>
   );
 };
+
+export const PropertySearch = withWording(PropertySearchView);

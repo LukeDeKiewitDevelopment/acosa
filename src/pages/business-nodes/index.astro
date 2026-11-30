@@ -1,10 +1,12 @@
 ---
+import { wordingFor } from "@/lib/content";
 import { Image } from "astro:assets";
 import southAfricaFlagMap from "@/assets/images/pages/south-africa-flag-map.png";
 import Layout from "@/layouts/Layout.astro";
 import {
   getPublishedProperties,
   getSiteSettings,
+  getWording,
   resolveCtaLink,
   buildNodeSummaries,
   buildPropertyListingItems,
@@ -18,6 +20,7 @@ import { BusinessNodeExplorer } from "@/components/custom/business-node-explorer
 import { SectionNav } from "@/components/custom/section-nav";
 import ClosingImageSection from "@/components/custom/closing-image-section.astro";
 
+const w = await getWording();
 export const prerender = true;
 
 /* Business Nodes — Creative Direction Blueprint, Page 02.
@@ -26,7 +29,7 @@ export const prerender = true;
    A standard-height hero keeps the map reachable before the visitor scrolls far. */
 
 const [nodes, properties, settings] = await Promise.all([
-  buildNodeSummaries("gauteng"),
+  buildNodeSummaries(),
   getPublishedProperties().then(buildPropertyListingItems),
   getSiteSettings(),
 ]);
@@ -36,8 +39,7 @@ const uiCopy = settings.data.uiCopy.businessNodes;
 const askAcosaHref = resolveCtaLink("whatsapp", {
   email: settings.data.enquiryEmail,
   whatsappNumber: settings.data.defaultWhatsapp,
-  whatsappMessage:
-    "Hi ACOSA, I'm looking for business accommodation in [AREA]. Can you assist?",
+  whatsappMessage: w.messages.nodesWhatsappMessage,
 });
 ---
 
@@ -53,11 +55,12 @@ const askAcosaHref = resolveCtaLink("whatsapp", {
       href: directoryCopy.primaryCtaLink,
     }}
     image={directoryCopy.heroImage}
-    imageAlt="A business traveller arriving at curated accommodation"
+    imageAlt={w.otherPages.nodesHeroPhoto}
     imageClassName="object-[78%_20%] sm:object-[74%_20%] lg:object-[70%_20%]"
   />
 
   <SectionNav
+    wording={wordingFor(w, "screenReader")}
     client:load
     items={[
       { id: "directory", label: uiCopy.directoryNav },
@@ -92,7 +95,11 @@ const askAcosaHref = resolveCtaLink("whatsapp", {
         title={directoryCopy.directoryHeading}
         underline
       />
-      <BusinessNodeExplorer client:load nodes={nodes} />
+      <BusinessNodeExplorer
+        wording={wordingFor(w, "maps", "screenReader")}
+        client:load
+        nodes={nodes}
+      />
     </div>
   </Section>
 
@@ -112,7 +119,10 @@ const askAcosaHref = resolveCtaLink("whatsapp", {
               variant="link"
             />
           </div>
-          <PropertyGrid items={properties} />
+          <PropertyGrid
+            wording={wordingFor(w, "cards", "screenReader")}
+            items={properties}
+          />
         </div>
       </Section>
     )
@@ -126,7 +136,7 @@ const askAcosaHref = resolveCtaLink("whatsapp", {
         heading={directoryCopy.assistanceHeading}
         body={directoryCopy.assistanceBody}
         image={directoryCopy.assistanceImage}
-        imageAlt="Business colleagues arriving for a project stay"
+        imageAlt={w.otherPages.nodesClosingPhoto}
         actions={[
           {
             label: uiCopy.askLabel,

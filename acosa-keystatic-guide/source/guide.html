@@ -140,11 +140,13 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <li><a href="#why"><span class="n">21</span><span class="label">Why ACOSA Page and For Companies Page</span></a></li>
     <li><a href="#lyp"><span class="n">22</span><span class="label">List Your Property Page</span></a></li>
     <li><a href="#contactpage"><span class="n">23</span><span class="label">Contact Page</span></a></li>
-    <li><a href="#settings1"><span class="n">24</span><span class="label">Site Settings: menu, footer, logos and contact details</span></a></li>
-    <li><a href="#settings2"><span class="n">25</span><span class="label">Site Settings: directory pages and interface wording</span></a></li>
-    <li><a href="#notcms"><span class="n">26</span><span class="label">What the editor does not control</span></a></li>
-    <li><a href="#wrong"><span class="n">27</span><span class="label">If something goes wrong</span></a></li>
-    <li><a href="#cheat"><span class="n">28</span><span class="label">Quick reference</span></a></li>
+    <li><a href="#legal"><span class="n">24</span><span class="label">Terms &amp; Conditions and Privacy Policy</span></a></li>
+    <li><a href="#settings1"><span class="n">25</span><span class="label">Site Settings: menu, footer, logos and contact details</span></a></li>
+    <li><a href="#settings2"><span class="n">26</span><span class="label">Site Settings: directory pages and interface wording</span></a></li>
+    <li><a href="#wording"><span class="n">27</span><span class="label">Website wording</span></a></li>
+    <li><a href="#notcms"><span class="n">28</span><span class="label">What the editor does not control</span></a></li>
+    <li><a href="#wrong"><span class="n">29</span><span class="label">If something goes wrong</span></a></li>
+    <li><a href="#cheat"><span class="n">30</span><span class="label">Quick reference</span></a></li>
   </ul>
 </section>
 
@@ -173,6 +175,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <li><b>Entries</b>: properties, business nodes, testimonials and tags. These are lists: you can add, change, hide and delete them.</li>
     <li><b>Pages</b>: Home, Why ACOSA, For Companies, List Your Property and Contact. The pages always exist; you change their words and photos.</li>
     <li><b>Site Settings</b>: things that appear on every page, such as the top menu, footer, logos and ACOSA's contact details.</li>
+    <li><b>Website wording</b> (under Settings): the fixed wording, such as button names, small headings, photo descriptions and the pre-written emails and WhatsApp messages (page <a class="pref" href="#wording"></a>).</li>
   </ul>
   <h2>What happens when you click Save</h2>
   <ol class="steps">
@@ -471,9 +474,10 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Description</td><td>The text on the node page. Aim for 100 to 200 words.</td></tr>
     <tr><td>Business Highlights</td><td>Fact cards on the node page, under "Why travellers choose". Each has a <b>Highlight</b> (red star, under 30 characters) and a <b>Detail</b>. Add them like any list (page <a class="pref" href="#lists"></a>).</td></tr>
     <tr><td>Google Maps Link</td><td>The map link on the node page. If empty, the website makes a Google Maps search for the node name, city and province.</td></tr>
+    <tr><td>Show Nearby Convenience</td><td>Ticked: the node page shows the Nearby convenience labels of its properties. Untick to hide them.</td></tr>
+    <tr><td>Map pin</td><td>Where the node's pin sits on the website maps and its properties' pages. In Google Maps on a computer, right-click the centre of the area, click the numbers at the top of the menu to copy them (for example -26.1076, 28.0567) and paste them here. Empty: no pin. A node outside Gauteng makes the Business Nodes map zoom out to show it.</td></tr>
     <tr><td>SEO</td><td>Page title, meta description and share image (page <a class="pref" href="#photos"></a>).</td></tr>
   </table>
-  <div class="careful"><span class="t">Map pins</span>Map pins exist only for Bryanston, Sandton, Edenvale, Midrand, Pretoria East, Centurion and Rosslyn. A new node, and its properties, will have no pin on the maps until Luke adds one in the code.</div>
 </section>
 
 <section class="pg" id="testimonials">
@@ -501,14 +505,11 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <ol class="steps">
     <li>Click the tag group in the menu on the left and check the tag is not there already.</li>
     <li>Click <b>Add</b>. Type the <b>Name</b> *, for example Reliable WiFi. The <b>Slug</b> is made from it.</li>
-    <li><b>Icon</b>: type one of the names below, exactly as written. Any other name, or an empty box, shows a plain tick.</li>
+    <li><b>Icon</b>: type the name of any icon from <b>lucide.dev/icons</b>, for example <b>wifi</b>, <b>car</b> or <b>bed-double</b>. Search the site for a word, then copy the icon's name exactly: small letters, with dashes. A name that does not exist, or an empty box, shows a plain tick.</li>
     <li>Click <b>Create</b>. The tag can now be added to properties.</li>
   </ol>
-  <table class="ref">
-    <tr><th>Icon names that work</th><th></th></tr>
-    <tr><td style="font-weight:400">badge-check, bath, briefcase, calendar, calendar-days, car, coffee, cross, dumbbell, fuel</td><td>hard-hat, laptop, plane, presentation, shirt, shopping-bag, stethoscope, store, table, train-front, tv, user, users, utensils, waves, wind, wifi, zap</td></tr>
-  </table>
-  <div class="careful"><span class="t">Home page tags</span>The Business travel part of the home page shows five Business Traveller Essentials by their slug: <b>reliable-wifi</b>, <b>workspace-friendly</b>, <b>secure-parking</b>, <b>backup-power</b> and <b>breakfast</b>. Renaming their <b>Name</b> or <b>Icon</b> changes them there too. Changing their slug or deleting them removes them from the home page.</div>
+  <div class="careful"><span class="t">Home page essentials</span>The Business travel part of the home page shows the essentials listed in <b>Home Page</b> &gt; <b>Business travel</b> &gt; <b>Essentials shown</b>, in that order. Add, remove or drag them like any list (page <a class="pref" href="#lists"></a>). Renaming a tag or changing its icon also changes it there.</div>
+  <div class="row"><figure style="flex:0 0 80mm"><img src="img/v6-essentials.png" alt="The Essentials shown list on the Home Page, with the Add button marked"></figure></div>
   <figure class="w70"><img src="img/tagedit.png" alt="A tag edit screen with Name, Slug and Icon"></figure>
 </section>
 
@@ -564,7 +565,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Founder trust strip</td><td>Heading, Body, Founder photo. <b>Not shown on the website at the moment.</b></td></tr>
     <tr><td>Why ACOSA Preview</td><td>Heading, Body. <b>Not shown on the website at the moment.</b></td></tr>
     <tr><td>Property owner CTA</td><td>Heading, Body, Primary button label, Secondary button label. Used only when the matching boxes in <b>Property owners</b> below are empty.</td></tr>
-    <tr><td>Business travel</td><td>Eyebrow, Heading, Body, Image, Secondary image, CTA. Also shows five essentials tags (page <a class="pref" href="#tags"></a>).</td></tr>
+    <tr><td>Business travel</td><td>Eyebrow, Heading, Body, Image, Secondary image, CTA. <b>Essentials shown</b> picks the essentials icons shown here (page <a class="pref" href="#tags"></a>).</td></tr>
     <tr><td>Business nodes</td><td>Eyebrow, Heading, Body, Section background image, CTA. Lists every published business node.</td></tr>
     <tr><td>Featured properties</td><td>Eyebrow, Heading, Body. Shows published properties ticked <b>Feature on homepage</b>. Hidden when there are none.</td></tr>
     <tr><td>Corporate bookers</td><td>Eyebrow, Heading, Body, Image, Secondary image, Primary CTA, Secondary CTA.</td></tr>
@@ -637,8 +638,23 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <p class="small">The LinkedIn button on this page uses the LinkedIn entry in Site Settings, <b>Social links</b>. It is hidden when there is none.</p>
 </section>
 
+<section class="pg" id="legal">
+  <h1>24. Terms &amp; Conditions and Privacy Policy</h1>
+  <div class="rule"></div>
+  <p>Both pages are under <b>PAGES</b>: <b>Terms &amp; Conditions Page</b> and <b>Privacy Policy Page</b>. The page text works like a long description (page <a class="pref" href="#richtext"></a>): use <b>Heading 2</b> for each numbered part and <b>Heading 3</b> for smaller headings inside a part.</p>
+  <table class="ref">
+    <tr><th>Box</th><th>What it does on the website</th></tr>
+    <tr><td>Page text</td><td>Everything under the heading.</td></tr>
+    <tr><td>Page heading *</td><td>The big heading at the top.</td></tr>
+    <tr><td>Dates line</td><td>The small line under the heading, for example the effective and last-updated dates. Change it when you change the text.</td></tr>
+    <tr><td>SEO</td><td>Page title and meta description for the browser tab and Google.</td></tr>
+  </table>
+  <div class="careful"><span class="t">Cookie and analytics notice</span>Part 9 of the Privacy Policy holds a grey block called <b>COOKIE AND ANALYTICS NOTICE</b>. On the website it says whether Google Analytics is running and shows the switch to turn it off. Its wording follows the website's real set-up, so it cannot be changed here. Keep it in part 9.</div>
+  <figure class="w90"><img src="img/v6-legal.png" alt="Part 9 of the Privacy Policy in the editor, with the Cookie and analytics notice block marked"></figure>
+</section>
+
 <section class="pg" id="settings1">
-  <h1>24. Site Settings: menu, footer, logos and contact details</h1>
+  <h1>25. Site Settings: menu, footer, logos and contact details</h1>
   <div class="rule"></div>
   <p>Site Settings holds what shows on every page. A change here shows across the whole website, so check a few pages after you save.</p>
   <table class="ref">
@@ -657,7 +673,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="settings2">
-  <h1>25. Site Settings: directory pages and interface wording</h1>
+  <h1>26. Site Settings: directory pages and interface wording</h1>
   <div class="rule"></div>
   <h2>Directory Page Content</h2>
   <p>The words and photos on the two directory pages, which list all nodes and all properties.</p>
@@ -667,29 +683,43 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Properties Directory (the /properties page)</td><td>Page title and meta description, page heading, page introduction, hero eyebrow, region label, the two in-page menu labels, and the network section (eyebrow, heading, body, image, button label and link).</td></tr>
   </table>
   <h2>Editable interface copy</h2>
-  <p>Short labels used inside pages: the small in-page menus that jump to parts of a page, and some button and heading wording. They are grouped by page: <b>Home UI copy</b>, <b>Business nodes UI copy</b>, <b>Properties UI copy</b>, <b>For companies UI copy</b>, <b>List your property UI copy</b> and <b>Contact UI copy</b>. Each box is named after the label it controls, for example <b>Featured stays nav</b> or <b>WhatsApp CTA</b>. <b>Search nav</b> and <b>Network nav</b> under Properties UI copy are not used; the Properties page takes those labels from <b>Properties Directory</b>.</p>
+  <p>Short labels used inside pages: the small in-page menus that jump to parts of a page, and some button and heading wording. They are grouped by page: <b>Home UI copy</b>, <b>Business nodes UI copy</b>, <b>Properties UI copy</b>, <b>For companies UI copy</b>, <b>List your property UI copy</b> and <b>Contact UI copy</b>. Each box is named after the label it controls, for example <b>Featured stays nav</b> or <b>WhatsApp CTA</b>. <b>Search nav</b> and <b>Network nav</b> under Properties UI copy are not used; the Properties page takes those labels from <b>Properties Directory</b>. All other fixed wording is in <b>Website wording</b> (page <a class="pref" href="#wording"></a>).</p>
   
-  <div class="row"><figure style="flex:0 0 68mm"><img src="img/v5-navitem.png" alt="Edit item box for a menu item, with Navigation label, Destination and Dropdown items"><figcaption><b>Main navigation</b> (page 24): click a menu item to change it. <b>Dropdown items</b> adds a drop-down list under it.</figcaption></figure><figure><img src="img/ssdir.png" alt="The Directory Page Content part of Site Settings"></figure></div>
+  <div class="row"><figure style="flex:0 0 50mm"><img src="img/v5-navitem.png" alt="Edit item box for a menu item, with Navigation label, Destination and Dropdown items"><figcaption><b>Main navigation</b> (page 28): click a menu item to change it. <b>Dropdown items</b> adds a drop-down list under it.</figcaption></figure><figure><img src="img/ssdir.png" alt="The Directory Page Content part of Site Settings"></figure></div>
+</section>
+
+<section class="pg" id="wording">
+  <h1>27. Website wording</h1>
+  <div class="rule"></div>
+  <div class="row"><p style="flex:1;margin:0"><b>Settings</b> &gt; <b>Website wording</b> holds the fixed wording the website uses: button names, small headings, notes, photo descriptions, the pre-written emails and WhatsApp messages, and labels for screen readers. Every box starts with the wording the website uses now. Change a box, click <b>Save</b>, and it changes everywhere it is used.</p><figure style="flex:0 0 74mm;margin:0"><img src="img/v6-wording.png" alt="The top of Website wording, with the Emails and WhatsApp messages group"></figure></div>
+  <table class="ref">
+    <tr><th>Group</th><th>What it covers</th></tr>
+    <tr><td>Emails and WhatsApp messages</td><td>Email subjects and text, and the message already typed in a WhatsApp chat with ACOSA or a property.</td></tr>
+    <tr><td>Every page</td><td>Header button, "View all" in menus, footer tagline, WhatsApp button name, fallback Google description.</td></tr>
+    <tr><td>Property cards and search</td><td>ACOSA Approved badge, card button, search box, filters, result counts, "no results" messages.</td></tr>
+    <tr><td>Maps and business node lists</td><td>Counts and hints on the maps, and the "Growing network" and property-count labels next to nodes.</td></tr>
+    <tr><td>Property, Business node and Province pages</td><td>Headings, buttons and notes on those pages, for example "Enquire with …", "Working in …?" and "Find your stay in …".</td></tr>
+    <tr><td>Home, Why ACOSA, For Companies, List Your Property, Business Nodes and Contact</td><td>Photo descriptions (read by screen readers and Google), fallback titles and descriptions, small labels.</td></tr>
+    <tr><td>Screen reader labels</td><td>Never shown on screen. Screen readers read them aloud to blind visitors.</td></tr>
+  </table>
+  <div class="careful"><span class="t">Good to know</span>Words in curly brackets, such as {property}, {node} or {count}, are filled in by the website. Keep them exactly as they are, brackets included. Some wording has two boxes, one for 1 and one for more than 1, for example "1 property" and "{count} properties". If you empty a box and save, the original wording comes back.</div>
 </section>
 
 <section class="pg" id="notcms">
-  <h1>26. What the editor does not control</h1>
+  <h1>28. What the editor does not control</h1>
   <div class="rule"></div>
-  <p>These are written into the website's code. Changing them needs Luke.</p>
+  <p>These are part of the website's design and code. Changing them needs Luke.</p>
   <table class="ref">
     <tr><th>Item</th><th>Where it shows</th></tr>
-    <tr><td>Terms &amp; Conditions and Privacy Policy</td><td>The /terms and /privacy pages.</td></tr>
-    <tr><td>Map pins for business nodes</td><td>Maps on the property and node pages. Only seven Gauteng nodes have pins (page <a class="pref" href="#nodes"></a>).</td></tr>
-    <tr><td>Which five essentials show on the home page</td><td>The Business travel part of the home page (page <a class="pref" href="#tags"></a>).</td></tr>
-    <tr><td>Tag icon list</td><td>The 29 icon names on page <a class="pref" href="#tags"></a>.</td></tr>
-    <tr><td>Pre-written emails and WhatsApp messages</td><td>The subject and text of the emails the apply and booking buttons open, and the WhatsApp message on property and node pages.</td></tr>
-    <tr><td>Fixed wording on pages</td><td>Some headings are fixed, for example "Find your stay in …", "Working in …?", "Why travellers choose …" on node pages and "Enquire with …" on property pages.</td></tr>
     <tr><td>Design</td><td>Colours, fonts, layout and the order of the parts on each page.</td></tr>
+    <tr><td>Cookie and analytics notice</td><td>The block in part 9 of the Privacy Policy (page <a class="pref" href="#legal"></a>).</td></tr>
+    <tr><td>Province and property type lists</td><td>The choices in the <b>Province</b> and <b>Property type</b> drop-downs.</td></tr>
+    <tr><td>Backup menu and footer</td><td>Only shown if every menu item or footer column is removed in Site Settings.</td></tr>
   </table>
 </section>
 
 <section class="pg" id="wrong">
-  <h1>27. If something goes wrong</h1>
+  <h1>29. If something goes wrong</h1>
   <div class="rule"></div>
   <h2>I made a mistake and have not saved yet</h2>
   <p>Click <b>Reset changes</b> (on pages and Site Settings: <b>Reset</b>) at the top of the screen. It clears everything since your last save.</p>
@@ -719,7 +749,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="cheat">
-  <h1>28. Quick reference</h1>
+  <h1>30. Quick reference</h1>
   <div class="rule"></div>
   <div class="cols">
     <div>
@@ -738,6 +768,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
         <li><b>Feature on the home page:</b> tick <b>Feature on homepage</b>.</li>
         <li><b>Change the menu or footer:</b> <b>Site Settings</b>.</li>
         <li><b>Change listing prices:</b> List Your Property Page, <b>Pricing</b>.</li>
+        <li><b>Change fixed wording, emails or WhatsApp messages:</b> Settings, <b>Website wording</b>.</li>
       </ul>
     </div>
     <div>
@@ -747,7 +778,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
         <li><b>Photos:</b> landscape, at least 1600 by 900 pixels.</li>
         <li><b>Short summary:</b> under 160 characters.</li>
         <li><b>Button links:</b> a site path such as /contact, or email, or whatsapp.</li>
-        <li><b>Tag icons:</b> only the 29 names on page <a class="pref" href="#tags"></a>.</li>
+        <li><b>Tag icons:</b> any name from lucide.dev/icons.</li>
       </ul>
       <h2>Watch out</h2>
       <ul>

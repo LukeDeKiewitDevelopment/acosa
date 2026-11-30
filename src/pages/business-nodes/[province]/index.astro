@@ -1,4 +1,5 @@
 ---
+import { getWording, wordingFor, fill } from "@/lib/content";
 import Layout from "@/layouts/Layout.astro";
 import {
   getNodes,
@@ -14,6 +15,7 @@ import { PropertyGrid } from "@/components/custom/property-card";
 import { CtaLink } from "@/components/custom/cta-link";
 import { SectionNav } from "@/components/custom/section-nav";
 
+const w = await getWording();
 export const prerender = true;
 
 export async function getStaticPaths() {
@@ -33,14 +35,17 @@ const hasProperties = properties.length > 0;
 ---
 
 <Layout
-  title={`Business Accommodation in ${label} | ACOSA`}
-  description={`Business accommodation in ${label}.`}
+  title={fill(w.provincePage.pageTitle, { province: label })}
+  description={fill(w.provincePage.pageDescription, { province: label })}
 >
   <SectionNav
+    wording={wordingFor(w, "screenReader")}
     client:load
     items={[
-      { id: "business-nodes", label: "Business nodes" },
-      ...(hasProperties ? [{ id: "properties", label: "Properties" }] : []),
+      { id: "business-nodes", label: w.provincePage.navNodes },
+      ...(hasProperties
+        ? [{ id: "properties", label: w.provincePage.navProperties }]
+        : []),
     ]}
   />
   <Section
@@ -52,11 +57,25 @@ const hasProperties = properties.length > 0;
     <div class="flex flex-col gap-10 md:gap-12">
       <SectionHeader
         as="h1"
-        eyebrow="Business nodes"
+        eyebrow={w.provincePage.eyebrow}
         title={label}
-        lead={`${nodes.length} business ${nodes.length === 1 ? "node" : "nodes"} · ${properties.length} ${properties.length === 1 ? "property" : "properties"}`}
+        lead={`${fill(
+          nodes.length === 1
+            ? w.provincePage.nodeCountOne
+            : w.provincePage.nodeCountMany,
+          { count: String(nodes.length) },
+        )} · ${fill(
+          properties.length === 1
+            ? w.provincePage.propertyCountOne
+            : w.provincePage.propertyCountMany,
+          { count: String(properties.length) },
+        )}`}
       />
-      {hasNodes && <NodeChooser items={nodes} />}
+      {
+        hasNodes && (
+          <NodeChooser wording={wordingFor(w, "maps")} items={nodes} />
+        )
+      }
     </div>
   </Section>
 
@@ -64,8 +83,13 @@ const hasProperties = properties.length > 0;
     hasProperties && (
       <Section id="properties">
         <div class="flex flex-col gap-10">
-          <SectionHeader title={`Properties in ${label}`} />
-          <PropertyGrid items={properties} />
+          <SectionHeader
+            title={fill(w.provincePage.propertiesHeading, { province: label })}
+          />
+          <PropertyGrid
+            wording={wordingFor(w, "cards", "screenReader")}
+            items={properties}
+          />
         </div>
       </Section>
     )
@@ -75,9 +99,11 @@ const hasProperties = properties.length > 0;
     !hasNodes && !hasProperties && (
       <Section>
         <div class="mx-auto flex max-w-xl flex-col items-center gap-6 text-center">
-          <p class="type-lead">No listings in {label} yet.</p>
+          <p class="type-lead">
+            {fill(w.provincePage.noListings, { province: label })}
+          </p>
           <CtaLink
-            label="Back to Business Nodes"
+            label={w.provincePage.backLink}
             href="/business-nodes"
             variant="secondary"
             icon="arrow"

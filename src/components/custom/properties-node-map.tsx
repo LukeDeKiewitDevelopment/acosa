@@ -1,4 +1,6 @@
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { fill } from "@/lib/wording-defaults";
+import { useWording, withWording } from "@/lib/wording-context";
 import { SA_MAP_HEIGHT, SA_MAP_WIDTH, projectToSaMap } from "@/lib/sa-map";
 import { SaMap } from "./map-graphics";
 
@@ -25,11 +27,12 @@ const toPercent = (longitude: number, latitude: number) => {
   };
 };
 
-export const PropertiesNodeMap = ({
+const PropertiesNodeMapView = ({
   nodes,
   regionLabel,
   compact = false,
 }: PropertiesNodeMapProps) => {
+  const w = useWording();
   const mapped = nodes.filter(
     (node) => node.longitude !== undefined && node.latitude !== undefined,
   );
@@ -69,8 +72,10 @@ export const PropertiesNodeMap = ({
     <div className="bg-card text-card-foreground border-border w-full rounded-xl border p-5 shadow-[0_24px_50px_-28px_rgb(0_0_0/0.6)] lg:w-64">
       <p className="eyebrow-accent">{regionLabel}</p>
       <p className="text-muted-foreground mt-2 text-xs">
-        {nodes.length} business {nodes.length === 1 ? "node" : "nodes"} ·{" "}
-        {liveCount} with live accommodation
+        {fill(
+          nodes.length === 1 ? w.maps.mapSummaryOne : w.maps.mapSummaryMany,
+          { count: String(nodes.length), live: String(liveCount) },
+        )}
       </p>
       {visibleNodes.length > 0 && (
         <ul className="border-border mt-4 flex flex-col border-t">
@@ -83,7 +88,7 @@ export const PropertiesNodeMap = ({
   return (
     <div
       role="group"
-      aria-label={`South Africa map highlighting ${regionLabel} business nodes`}
+      aria-label={fill(w.screenReader.mapGroup, { region: regionLabel })}
       className={
         compact
           ? "bg-navy text-ivory flex w-full flex-col gap-2 p-2"
@@ -126,8 +131,12 @@ export const PropertiesNodeMap = ({
         <details className="group border-border bg-card text-card-foreground rounded-lg border [&_summary::-webkit-details-marker]:hidden">
           <summary className="text-foreground focus-visible:outline-ring flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold focus-visible:outline-2">
             <span>
-              Explore {nodes.length} {regionLabel} business{" "}
-              {nodes.length === 1 ? "node" : "nodes"}
+              {fill(
+                nodes.length === 1
+                  ? w.maps.mapExploreOne
+                  : w.maps.mapExploreMany,
+                { count: String(nodes.length), region: regionLabel },
+              )}
             </span>
             <ChevronDown
               className="size-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
@@ -146,3 +155,5 @@ export const PropertiesNodeMap = ({
     </div>
   );
 };
+
+export const PropertiesNodeMap = withWording(PropertiesNodeMapView);

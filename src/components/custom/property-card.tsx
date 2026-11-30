@@ -1,4 +1,5 @@
 import { ArrowRight, BadgeCheck, MapPin } from "lucide-react";
+import { useWording, withWording } from "@/lib/wording-context";
 import { cn } from "@/lib/utils";
 import { tagIcon, type IconTag } from "@/lib/tag-icons";
 import { StaticAcosaImage, type ResolvedAcosaImage } from "./image";
@@ -35,6 +36,7 @@ export const ApprovedBadge = ({
   href?: string;
   className?: string;
 }) => {
+  const w = useWording();
   const classes = cn(
     "bg-card text-navy inline-flex w-fit items-center gap-1.5 rounded-md border border-gold/50 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase no-underline",
     href && "transition-colors hover:border-gold",
@@ -43,11 +45,11 @@ export const ApprovedBadge = ({
   const content = (
     <>
       <BadgeCheck className="text-gold-ink size-4" aria-hidden="true" />
-      ACOSA Approved
+      {w.cards.approvedBadge}
     </>
   );
   return href ? (
-    <a href={href} className={classes} title="What does ACOSA Approved mean?">
+    <a href={href} className={classes} title={w.cards.approvedBadgeHint}>
       {content}
     </a>
   ) : (
@@ -61,6 +63,7 @@ export const PropertyCard = ({
   headingLevel: Heading = "h3",
   className,
 }: PropertyCardProps) => {
+  const w = useWording();
   const href = `/properties/${item.id}`;
   const location = [item.businessNodeLabel, item.provinceLabel]
     .filter(Boolean)
@@ -132,11 +135,11 @@ export const PropertyCard = ({
 
         {essentials.length > 0 && (
           <ul
-            aria-label="Business essentials"
+            aria-label={w.screenReader.cardEssentials}
             className="flex flex-wrap gap-1.5"
           >
             {essentials.map((tag) => {
-              const Icon = tagIcon(tag.icon);
+              const Icon = tagIcon(tag.icon, tag.iconSvg);
               return (
                 <li
                   key={tag.name}
@@ -157,7 +160,7 @@ export const PropertyCard = ({
               "md:bg-gold md:text-navy md:group-hover:bg-gold-hover md:mt-2 md:w-fit md:justify-center md:border-transparent md:px-6 md:group-hover:border-transparent",
           )}
         >
-          View Property
+          {w.cards.viewProperty}
           <ArrowRight
             className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
             aria-hidden="true"
@@ -170,7 +173,7 @@ export const PropertyCard = ({
 
 /* Grid that switches to the wide feature layout for a single listing, so
    limited inventory reads as deliberate rather than as an empty directory. */
-export const PropertyGrid = ({
+const PropertyGridView = ({
   items,
   headingLevel = "h3",
 }: {
@@ -199,3 +202,5 @@ export const PropertyGrid = ({
     </ul>
   );
 };
+
+export const PropertyGrid = withWording(PropertyGridView);

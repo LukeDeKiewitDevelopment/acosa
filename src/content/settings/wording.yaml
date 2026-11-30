@@ -1,0 +1,265 @@
+messages:
+  generalEmailSubject: General ACOSA Enquiry
+  bookingEmailSubject: ACOSA | Business Accommodation Enquiry – [Location / Company Name]
+  bookingEmailBody: |-
+    Hello ACOSA Team,
+
+    I'm looking for suitable business accommodation and would appreciate assistance identifying relevant options.
+
+    1. Accommodation requirements
+
+    Preferred location / business node:
+
+    Check-in date:
+
+    Check-out date:
+
+    Number of travellers:
+
+    Number of rooms required:
+
+    Approximate budget per room, per night:
+
+    2. Business travel requirements
+
+    Please indicate any essential requirements:
+
+    Reliable Wi-Fi and workspace
+
+    Secure parking
+
+    Backup power
+
+    Breakfast
+
+    Extended-stay accommodation
+
+    Other:
+
+    3. Company and contact details
+
+    Company name (if applicable):
+
+    Contact person:
+
+    Contact number:
+
+    Email address:
+
+    4. Additional information
+
+    Please share any specific requirements, preferred proximity to a workplace or project site, or other information that may help ACOSA identify suitable accommodation.
+
+    Thank you. I look forward to hearing from you.
+
+    Kind regards,
+
+    [Your Name]
+  applicationEmailSubject: ACOSA | Property Listing Application Request – [Property Name]
+  applicationEmailBody: |-
+    Hello ACOSA Team,
+
+    I am interested in listing my property with ACOSA and would like to request the official property application form.
+
+    Property details
+
+    Property / Establishment Name:
+
+    Property Location (Suburb, City, Province):
+
+    Accommodation Type (Guesthouse, Lodge, B&B, etc.):
+
+    Number of Guest Rooms / Units:
+
+    Website or Social Media Page (if available):
+
+    Contact details
+
+    Contact Person:
+
+    Contact Number:
+
+    Email Address:
+
+    Please send me the official ACOSA Property Application Form and information about the next steps in the review and onboarding process.
+
+    I understand that submitting this enquiry does not constitute an application approval or guarantee acceptance onto the ACOSA platform.
+
+    Kind regards,
+
+    [Your Name]
+  corporateRequirementsEmailSubject: Corporate Accommodation Requirements
+  teamEmailSubject: Team or Project Accommodation Request
+  corporateEnquiryEmailSubject: Corporate Accommodation Enquiry
+  propertyEmailSubject: 'Enquiry via ACOSA: {property}'
+  defaultWhatsappMessage: Hi ACOSA, I'm looking for business accommodation and would appreciate some assistance.
+  homeWhatsappMessage: Hi ACOSA, I need help finding business accommodation.
+  contactWhatsappMessage: Hi ACOSA, I'm looking for business accommodation and would appreciate assistance.
+  nodesWhatsappMessage: Hi ACOSA, I'm looking for business accommodation in [AREA]. Can you assist?
+  nodeWhatsappMessage: Hi ACOSA, I'm looking for business accommodation in {node}. Can you assist?
+  teamWhatsappMessage: Hi ACOSA, I need assistance finding accommodation for a team or project.
+  corporateWhatsappMessage: Hi ACOSA, I'm arranging business accommodation and would appreciate some assistance.
+  listingWhatsappMessage: Hi ACOSA, I'm interested in listing my property and would like some more information.
+  propertyWhatsappMessage: Hi, I found {property} on ACOSA and would like to enquire about accommodation.
+general:
+  findAccommodationButton: Find Accommodation
+  viewAllInMenu: View all {menu}
+  footerTagline: We open doors to amazing places.
+  whatsappButtonLabel: WhatsApp ACOSA
+  defaultDescription: Vetted business accommodation across South Africa's key corporate nodes.
+cards:
+  approvedBadge: ACOSA Approved
+  approvedBadgeHint: What does ACOSA Approved mean?
+  viewProperty: View Property
+  searchLabel: Search
+  searchPlaceholder: Property name, area or address
+  provinceLabel: Province
+  allProvinces: All provinces
+  nodeLabel: Business node
+  allNodes: All business nodes
+  typeLabel: Property type
+  allTypes: All types
+  resultOne: 1 property
+  resultMany: '{count} properties'
+  resultFilteredSuffix: ' match your search'
+  clearFilters: Clear filters
+  noMatches: No properties match your search.
+  comingSoon: Our first ACOSA properties are coming soon.
+maps:
+  approvedCountOne: Approved property
+  approvedCountMany: Approved properties
+  nodeCountLabel: Business nodes
+  exploreNodesLink: Explore Business Nodes
+  mapSummaryOne: '{count} business node · {live} with live accommodation'
+  mapSummaryMany: '{count} business nodes · {live} with live accommodation'
+  mapExploreOne: Explore {count} {region} business node
+  mapExploreMany: Explore {count} {region} business nodes
+  explorerHint: Gold markers show business nodes with live ACOSA accommodation. Select a marker or a business node to view accommodation in that area.
+  nodeStatusNone: Growing network
+  nodeStatusOne: 1 ACOSA property
+  nodeStatusMany: '{count} ACOSA properties'
+propertyPage:
+  breadcrumbProperties: Properties
+  fallbackTitle: '{property} | ACOSA'
+  viewAllPhotos: View all {count} photos
+  enquireDirectlyLink: Enquire directly with the property
+  aboutHeading: About this property
+  facilitiesHeading: Facilities
+  perfectForHeading: Perfect for
+  nearbyHeading: Nearby convenience
+  locationHeading: Location
+  mapCaption: '{node}, South Africa'
+  googleMapsLink: View on Google Maps
+  reviewsHeading: Guest reviews
+  enquiryEyebrow: Direct enquiry
+  enquiryHeading: Enquire with {property}
+  enquiryNote: Your enquiry goes directly to the property, not to ACOSA.
+  emailButton: Email the property
+  whatsappButton: WhatsApp the property
+  callButton: Call {phone}
+  websiteButton: Visit the property website
+  helpHeading: Not sure this is the right fit?
+  helpText: ACOSA can help you compare suitable options.
+  helpButton: Ask ACOSA
+  fallbackDescription: '{type} business accommodation at {property}.'
+nodePage:
+  heroEyebrow: Business accommodation in
+  fallbackTitle: '{node} | ACOSA'
+  heroButton: View Accommodation
+  navAccommodation: Accommodation
+  navLocation: Business location & assistance
+  propertiesHeading: Find your stay in {node}.
+  noPropertiesHeading: Our first ACOSA properties are coming soon.
+  noPropertiesText: Need accommodation in {node} now? ACOSA can help you explore suitable options.
+  workingHeading: Working in {node}?
+  googleMapsLink: View on Google Maps
+  highlightsHeading: Why travellers choose {node}
+  nearbyHeading: Nearby convenience
+  helpHeading: Need assistance?
+  helpText: Tell ACOSA where you need to be and what matters for your stay.
+  helpButton: Message ACOSA
+  fallbackDescription: Vetted business accommodation in {node}, {province}.
+provincePage:
+  pageTitle: Business Accommodation in {province} | ACOSA
+  pageDescription: Business accommodation in {province}.
+  eyebrow: Business nodes
+  nodeCountOne: '{count} business node'
+  nodeCountMany: '{count} business nodes'
+  propertyCountOne: '{count} property'
+  propertyCountMany: '{count} properties'
+  navNodes: Business nodes
+  navProperties: Properties
+  propertiesHeading: Properties in {province}
+  noListings: No listings in {province} yet.
+  backLink: Back to Business Nodes
+homePage:
+  fallbackTitle: ACOSA | Vetted Business Accommodation in South Africa
+  heroPhoto: An ACOSA host welcoming a business traveller at an independent guesthouse
+  businessTravelPhoto: A business traveller working at the desk of a guesthouse room
+  businessTravelSecondPhoto: A business traveller unpacking his clothes in a guesthouse room
+  corporatePhoto: A corporate booker reviewing accommodation options for a colleague
+  corporateSecondPhoto: Business travellers walking through a sunlit office atrium with luggage
+  ownersPhoto: An independent accommodation host sharing a local guide with a guest
+  closingPhoto: A traveller relaxing on the patio of her guesthouse after a business day
+whyAcosaPage:
+  fallbackTitle: Why ACOSA
+  fallbackDescription: How ACOSA vets every property, and what ACOSA Approved means for business travellers.
+  navExperience: Our experience
+  navCuration: How we curate
+  navApproved: ACOSA Approved
+  navOutcome: Explore ACOSA
+  heroPhoto: A guest preparing breakfast in a welcoming guesthouse
+  experiencePhoto: A hospitality professional standing in a sunlit garden
+  curationPhoto: A couple reviewing accommodation information together
+  approvedPhoto: A peaceful garden courtyard at a curated guesthouse
+  outcomePhoto: A traveller relaxing at her guesthouse at the end of a work day
+forCompaniesPage:
+  fallbackTitle: For Companies | ACOSA
+  fallbackDescription: Corporate accommodation solutions for teams travelling across South Africa.
+  heroPhoto: A corporate booker arranging business accommodation for a colleague
+  whoWeHelpPhoto: Two colleagues reviewing plans together at a laptop
+  teamsPhoto: A project team arriving at their business accommodation
+  closingPhoto: Business travellers walking through a sunlit corporate lobby
+listYourPropertyPage:
+  fallbackTitle: List Your Property | ACOSA
+  fallbackDescription: Apply to list your property with ACOSA and reach vetted business travellers.
+  goodToKnow: Good to know
+  partnerOffer: Partner offer
+  perMonth: Works out to {amount} a month.
+  refreshHeading: A refresh can include
+  applicationNote: We'll email you the official application form and explain the next steps.
+  heroPhoto: An independent accommodation host welcoming a business traveller
+  whoWeWorkWithPhoto: An independent accommodation owner preparing her guesthouse
+  whoWeWorkWithSecondPhoto: A relaxed guest lounge opening onto a terrace with mountain views
+  valuePhoto: A property owner reviewing his ACOSA listing
+  curationPhoto: A business traveller unpacking in a guesthouse room
+  curationSecondPhoto: A professional hospitality team preparing a property
+  updatesPhoto: A guesthouse room prepared for guests
+  updatesSecondPhoto: A welcoming property entrance with an open front door
+  joinPhoto: A host welcoming a returning business guest
+otherPages:
+  nodesHeroPhoto: A business traveller arriving at curated accommodation
+  nodesClosingPhoto: Business colleagues arriving for a project stay
+  contactFallbackTitle: Contact ACOSA
+  contactFallbackDescription: Get in touch with ACOSA about business accommodation in South Africa.
+screenReader:
+  homeLink: ACOSA home
+  mainMenu: Main
+  mobileMenu: Mobile
+  openMenu: Open menu
+  openMenuNamed: Open {menu} menu
+  scrollTop: Scroll back to top
+  onThisPage: On this page
+  breadcrumb: Breadcrumb
+  searchForm: Search properties
+  cardEssentials: Business essentials
+  essentialsList: Business traveller essentials
+  nodeList: Business nodes
+  mapGroup: South Africa map highlighting {region} business nodes
+  photosTitle: '{property} photographs'
+  photosTitleFallback: Property photographs
+  photosHelp: Use the arrow buttons to move between photographs.
+  viewPhoto: 'View photo {number} of {total}: {description}'
+  previousPhoto: Previous slide
+  nextPhoto: Next slide
+  rating: Rated {rating} out of 5

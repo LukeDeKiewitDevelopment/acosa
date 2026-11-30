@@ -1,4 +1,5 @@
 // CLIENT ISLAND — mount with client:load (scroll tracking needs JS).
+import { useWording, withWording } from "@/lib/wording-context";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -6,7 +7,8 @@ export type SectionNavItem = { id: string; label: string };
 
 /* Sticky in-page navigation for long pages: highlights the section in view
    and shows reading progress. Plain anchor links, so it works without JS. */
-export const SectionNav = ({ items }: { items: SectionNavItem[] }) => {
+const SectionNavView = ({ items }: { items: SectionNavItem[] }) => {
+  const w = useWording();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
@@ -48,7 +50,7 @@ export const SectionNav = ({ items }: { items: SectionNavItem[] }) => {
 
   return (
     <nav
-      aria-label="On this page"
+      aria-label={w.screenReader.onThisPage}
       className="bg-background/90 supports-backdrop-filter:bg-background/80 border-border sticky top-16 z-30 border-b backdrop-blur lg:top-18"
     >
       <div className="container-page">
@@ -85,3 +87,5 @@ export const SectionNav = ({ items }: { items: SectionNavItem[] }) => {
     </nav>
   );
 };
+
+export const SectionNav = withWording(SectionNavView);

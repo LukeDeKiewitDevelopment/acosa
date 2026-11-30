@@ -1,4 +1,5 @@
 import { defineCollection, reference } from "astro:content";
+import { WORDING } from "./lib/wording-defaults";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { PROVINCES, type ProvinceSlug } from "@/lib/provinces";
@@ -131,6 +132,8 @@ const businessNodes = defineCollection({
       city: z.string().optional().default(""),
       heroImage: ctx.image(),
       imageAlt: z.string().optional().default(""),
+      showNearby: z.boolean().default(true),
+      mapPin: z.string().optional().default(""),
       businessHighlights: z
         .array(
           z.object({
@@ -201,6 +204,15 @@ const homePage = defineCollection({
         body: z.string(),
         image: ctx.image().optional().nullable(),
         secondaryImage: ctx.image().optional().nullable(),
+        essentials: z
+          .array(z.string())
+          .default([
+            "reliable-wifi",
+            "workspace-friendly",
+            "secure-parking",
+            "backup-power",
+            "breakfast",
+          ]),
         cta: z.object({ label: z.string(), link: z.string() }),
       }),
       businessNodesSection: z.object({
@@ -753,6 +765,52 @@ const siteSettings = defineCollection({
 // ---------------------------------------------------------------------------
 // Export
 // ---------------------------------------------------------------------------
+const legalPageSchema = z.object({
+  heading: z.string(),
+  dates: z.string().optional().default(""),
+  seo: z
+    .object({
+      title: z.string().optional().default(""),
+      description: z.string().optional().default(""),
+    })
+    .default({ title: "", description: "" }),
+});
+
+const termsPage = defineCollection({
+  loader: glob({ pattern: "terms.mdoc", base: "./src/content/pages" }),
+  schema: legalPageSchema,
+});
+
+const privacyPage = defineCollection({
+  loader: glob({ pattern: "privacy.mdoc", base: "./src/content/pages" }),
+  schema: legalPageSchema,
+});
+
+const wording = defineCollection({
+  loader: glob({ pattern: "wording.yaml", base: "./src/content/settings" }),
+  schema: z.object(
+    Object.fromEntries(
+      Object.entries(WORDING).map(([group, { fields }]) => [
+        group,
+        z
+          .object(
+            Object.fromEntries(
+              Object.entries(fields).map(([key, field]) => [
+                key,
+                z.string().default(field.value),
+              ]),
+            ),
+          )
+          .default(
+            Object.fromEntries(
+              Object.entries(fields).map(([key, field]) => [key, field.value]),
+            ),
+          ),
+      ]),
+    ),
+  ),
+});
+
 export const collections = {
   properties,
   businessNodes,
@@ -767,4 +825,7 @@ export const collections = {
   listYourPropertyPage,
   contactPage,
   siteSettings,
+  wording,
+  termsPage,
+  privacyPage,
 };

@@ -1,5 +1,10 @@
 import { config, fields, collection, singleton } from "@keystatic/core";
+import {
+  block,
+  type ContentComponent,
+} from "@keystatic/core/content-components";
 import { PROVINCE_OPTIONS } from "./src/lib/provinces";
+import { WORDING, type WordingField } from "./src/lib/wording-defaults";
 
 // ---------------------------------------------------------------------------
 // Shared field helpers
@@ -69,6 +74,42 @@ const tagCollection = (label: string, path: string) =>
 // Config
 // ---------------------------------------------------------------------------
 
+// Terms & Conditions and Privacy Policy pages share these boxes.
+function legalPageFields(components: Record<string, ContentComponent>) {
+  return {
+    heading: fields.text({
+      label: "Page heading",
+      validation: { isRequired: true },
+    }),
+    dates: fields.text({
+      label: "Dates line",
+      description:
+        "The small line under the heading, for example the effective and last-updated dates.",
+    }),
+    seo: fields.object(
+      {
+        title: fields.text({
+          label: "Page title",
+          description: "The title in the browser tab and in Google.",
+        }),
+        description: fields.text({
+          label: "Meta description",
+          multiline: true,
+          description: "The text under the title in Google and link previews.",
+        }),
+      },
+      { label: "SEO" },
+    ),
+    body: fields.markdoc({
+      label: "Page text",
+      description:
+        "Use Heading 2 for each numbered part, and Heading 3 for smaller headings inside a part.",
+      options: { image: false },
+      components,
+    }),
+  };
+}
+
 export default config({
   storage: {
     kind: "cloud",
@@ -88,8 +129,10 @@ export default config({
         "forCompanies",
         "listYourProperty",
         "contact",
+        "termsPage",
+        "privacyPage",
       ],
-      Settings: ["siteSettings"],
+      Settings: ["siteSettings", "wording"],
     },
   },
 
@@ -413,6 +456,17 @@ export default config({
           description:
             "Google Maps share link for the centre of this node/district. In Google Maps: navigate to the area, click Share → Copy link.",
         }),
+        showNearby: fields.checkbox({
+          label: "Show Nearby Convenience",
+          description:
+            "Shows the Nearby convenience labels of this node's properties on the node page. Untick to hide them.",
+          defaultValue: true,
+        }),
+        mapPin: fields.text({
+          label: "Map pin",
+          description:
+            "Where this node's pin sits on the website maps. In Google Maps on a computer, right-click the centre of the area, then click the numbers at the top of the menu to copy them, and paste them here. Example: -26.1076, 28.0567. Leave empty for no pin.",
+        }),
         seo: seoFields,
       },
     }),
@@ -604,6 +658,19 @@ export default config({
               directory: "src/assets/images/pages",
               publicPath: "../../assets/images/pages/",
             }),
+            essentials: fields.array(
+              fields.relationship({
+                label: "Essential",
+                collection: "essentials",
+                validation: { isRequired: true },
+              }),
+              {
+                label: "Essentials shown",
+                description:
+                  "The Business Traveller Essentials shown as icons in this part of the home page, in this order.",
+                itemLabel: (props) => props.value ?? "Essential",
+              },
+            ),
             cta: ctaFields("CTA"),
           },
           { label: "Business travel" },
@@ -1649,6 +1716,54 @@ export default config({
       },
     }),
 
+    termsPage: singleton({
+      label: "Terms & Conditions Page",
+      path: "src/content/pages/terms",
+      format: { contentField: "body" },
+      entryLayout: "content",
+      schema: legalPageFields({}),
+    }),
+    privacyPage: singleton({
+      label: "Privacy Policy Page",
+      path: "src/content/pages/privacy",
+      format: { contentField: "body" },
+      entryLayout: "content",
+      schema: legalPageFields({
+        analyticsNotice: block({
+          label: "Cookie and analytics notice",
+          description:
+            "Explains whether Google Analytics is running and shows the switch to turn it off. Its wording follows the website's real set-up, so it cannot be edited here. Keep it in the cookies part.",
+          schema: {},
+        }),
+      }),
+    }),
+    wording: singleton({
+      label: "Website wording",
+      path: "src/content/settings/wording",
+      schema: Object.fromEntries(
+        Object.entries(WORDING).map(
+          ([group, { label, fields: groupFields }]) => [
+            group,
+            fields.object(
+              Object.fromEntries(
+                Object.entries(groupFields).map(
+                  ([key, field]: [string, WordingField]) => [
+                    key,
+                    fields.text({
+                      label: field.label,
+                      description: field.help,
+                      multiline: field.multiline ?? false,
+                      defaultValue: field.value,
+                    }),
+                  ],
+                ),
+              ),
+              { label },
+            ),
+          ],
+        ),
+      ),
+    }),
     siteSettings: singleton({
       label: "Site Settings",
       path: "src/content/settings/site",

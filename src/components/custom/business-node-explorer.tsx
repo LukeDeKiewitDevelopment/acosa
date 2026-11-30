@@ -1,5 +1,6 @@
 // CLIENT ISLAND — mount with client:visible / client:load (MapLibre needs JS).
-import { useState } from "react";
+import { useWording, withWording } from "@/lib/wording-context";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import {
   Map,
@@ -7,6 +8,7 @@ import {
   MapMarker,
   MarkerContent,
   MarkerLabel,
+  useMap,
 } from "@/components/ui/map";
 import { cn } from "@/lib/utils";
 import { nodeStatusLabel } from "./node-chooser";
@@ -21,16 +23,48 @@ export type BusinessNodeExplorerItem = {
   latitude?: number;
 };
 
+/* The map opens on Gauteng. When a pin sits outside that view (a node in
+   another province), it zooms out just enough to show every pin. */
+const GAUTENG_VIEW = { west: 27.4, east: 28.9, south: -26.5, north: -25.3 };
+
+const FitToPins = ({ pins }: { pins: [number, number][] }) => {
+  const { map, isLoaded } = useMap();
+  const pinsKey = JSON.stringify(pins);
+  useEffect(() => {
+    if (!map || !isLoaded || pins.length === 0) return;
+    const outside = pins.some(
+      ([lng, lat]) =>
+        lng < GAUTENG_VIEW.west ||
+        lng > GAUTENG_VIEW.east ||
+        lat < GAUTENG_VIEW.south ||
+        lat > GAUTENG_VIEW.north,
+    );
+    if (!outside) return;
+    const lngs = pins.map(([lng]) => lng);
+    const lats = pins.map(([, lat]) => lat);
+    map.setMinZoom(3);
+    map.fitBounds(
+      [
+        [Math.min(...lngs), Math.min(...lats)],
+        [Math.max(...lngs), Math.max(...lats)],
+      ],
+      { padding: 60, maxZoom: 8.7, duration: 0 },
+    );
+  }, [map, isLoaded, pinsKey]);
+  return null;
+};
+
 /* Business Nodes, Creative Direction Blueprint Page 02: the map is the
    central functional feature, and its relationship with the node list is
    explicit. Hovering or focusing a node highlights its marker (and vice
    versa), and selecting either opens that node's page. On mobile the list
    comes first as the straightforward alternative to a small map. */
-export const BusinessNodeExplorer = ({
+const BusinessNodeExplorerView = ({
   nodes,
 }: {
   nodes: BusinessNodeExplorerItem[];
 }) => {
+  const w = useWording();
   const [activeId, setActiveId] = useState<string | null>(null);
   const mapped = nodes.filter(
     (node) => node.longitude !== undefined && node.latitude !== undefined,
@@ -49,6 +83,9 @@ export const BusinessNodeExplorer = ({
             cooperativeGestures
           >
             <MapControls position="top-right" />
+            <FitToPins
+              pins={mapped.map((node) => [node.longitude!, node.latitude!])}
+            />
             {mapped.map((node) => {
               const active = activeId === node.id;
               const live = node.propertyCount > 0;
@@ -92,14 +129,11 @@ export const BusinessNodeExplorer = ({
             })}
           </Map>
         </div>
-        <p className="type-emphasis">
-          Gold markers show business nodes with live ACOSA accommodation. Select
-          a marker or a business node to view accommodation in that area.
-        </p>
+        <p className="type-emphasis">{w.maps.explorerHint}</p>
       </div>
 
       <nav
-        aria-label="Business nodes"
+        aria-label={w.screenReader.nodeList}
         className="relative z-10 order-1 lg:order-2"
       >
         <ul role="list" className="flex flex-col gap-2">
@@ -135,7 +169,8 @@ export const BusinessNodeExplorer = ({
                         {node.name}
                       </span>
                       <span className="text-muted-foreground text-xs">
-                        {node.city} · {nodeStatusLabel(node.propertyCount)}
+                        {node.city} ·{" "}
+                        {nodeStatusLabel(node.propertyCount, w.maps)}
                       </span>
                     </span>
                   </span>
@@ -152,3 +187,5 @@ export const BusinessNodeExplorer = ({
     </div>
   );
 };
+
+export const BusinessNodeExplorer = withWording(BusinessNodeExplorerView);

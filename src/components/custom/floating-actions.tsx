@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useWording, withWording } from "@/lib/wording-context";
 import { Button } from "../ui/button";
 import clsx from "clsx";
 import { ArrowUp, MessageCircle } from "lucide-react";
@@ -13,10 +14,11 @@ export type FloatingActionsProps = {
    Same Lucide icon as every other WhatsApp action on the site. On small
    screens it appears once the visitor scrolls past the hero, so it never
    sits on top of the hero's full-width buttons. */
-export const FloatingActions = ({
+const FloatingActionsView = ({
   whatsappHref,
   whatsappLabel,
 }: FloatingActionsProps) => {
+  const w = useWording();
   const [scrollY, setScrollY] = useState(0);
   const [backToTopOverNavy, setBackToTopOverNavy] = useState(false);
 
@@ -65,7 +67,7 @@ export const FloatingActions = ({
         )}
       >
         <ArrowUp className="size-5" />
-        <span className="sr-only">Scroll back to top</span>
+        <span className="sr-only">{w.screenReader.scrollTop}</span>
       </Button>
       {whatsappHref && (
         <Button
@@ -93,3 +95,5 @@ export const FloatingActions = ({
     </div>
   );
 };
+
+export const FloatingActions = withWording(FloatingActionsView);

@@ -1,4 +1,6 @@
 // src/components/custom/property-detail.tsx
+import { fill } from "@/lib/wording-defaults";
+import { useWording, withWording } from "@/lib/wording-context";
 import type { ReactNode } from "react";
 import { ArrowDown, MapPin, Star } from "lucide-react";
 import { tagIcon } from "@/lib/tag-icons";
@@ -30,6 +32,9 @@ export type PropertyDetailProperty = {
   phone: string;
   email: string;
   website?: string;
+  /** Editable wording (Settings > Website wording), already filled in. */
+  whatsappMessage?: string;
+  emailSubject?: string;
   /** The property's business node, pinned on the location map. */
   mapPin?: SaMapPin;
 };
@@ -37,6 +42,7 @@ export type PropertyDetailProperty = {
 export type PropertyDetailTag = {
   name: string;
   icon: string;
+  iconSvg?: string;
 };
 
 export type PropertyDetailTestimonial = {
@@ -69,7 +75,7 @@ const DetailBlock = ({
 );
 
 const Chip = ({ tag }: { tag: PropertyDetailTag }) => {
-  const Icon = tagIcon(tag.icon);
+  const Icon = tagIcon(tag.icon, tag.iconSvg);
   return (
     <li className="bg-card text-foreground/85 border-border inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm">
       <Icon className="text-gold-ink size-4 shrink-0" aria-hidden="true" />
@@ -78,7 +84,7 @@ const Chip = ({ tag }: { tag: PropertyDetailTag }) => {
   );
 };
 
-export const PropertyDetail = ({
+const PropertyDetailView = ({
   property,
   essentials,
   perfectFor,
@@ -87,17 +93,22 @@ export const PropertyDetail = ({
   testimonials,
   children,
 }: PropertyDetailProps) => {
+  const w = useWording();
   const location = [property.businessNodeLabel, property.provinceLabel]
     .filter(Boolean)
     .join(", ");
   const whatsappHref = property.whatsapp
     ? whatsappLink(
         property.whatsapp,
-        propertyEnquiryWhatsappMessage(property.name),
+        property.whatsappMessage ??
+          propertyEnquiryWhatsappMessage(property.name),
       )
     : "";
   const emailHref = property.email
-    ? mailtoLink(property.email, `Enquiry via ACOSA: ${property.name}`)
+    ? mailtoLink(
+        property.email,
+        property.emailSubject ?? `Enquiry via ACOSA: ${property.name}`,
+      )
     : "";
   const tracking = { propertyId: property.id, propertyName: property.name };
 
@@ -137,7 +148,7 @@ export const PropertyDetail = ({
             className="text-foreground inline-flex w-fit items-center gap-2 text-sm font-semibold no-underline lg:hidden"
           >
             <span className="decoration-gold underline decoration-2 underline-offset-[6px]">
-              Enquire directly with the property
+              {w.propertyPage.enquireDirectlyLink}
             </span>
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
@@ -146,11 +157,11 @@ export const PropertyDetail = ({
         {/* ---- Key business attributes ---- */}
         {essentials.length > 0 && (
           <ul
-            aria-label="Business traveller essentials"
+            aria-label={w.screenReader.essentialsList}
             className="bg-card border-border grid grid-cols-2 gap-px overflow-hidden rounded-xl border sm:grid-cols-3"
           >
             {essentials.map((tag) => {
-              const Icon = tagIcon(tag.icon);
+              const Icon = tagIcon(tag.icon, tag.iconSvg);
               return (
                 <li
                   key={tag.name}
@@ -168,7 +179,7 @@ export const PropertyDetail = ({
         )}
 
         {/* ---- About ---- */}
-        <DetailBlock title="About this property">
+        <DetailBlock title={w.propertyPage.aboutHeading}>
           <div className="rich-text prose prose-sm text-muted-foreground md:prose-base max-w-none [&_p]:mb-4 [&_p]:text-base [&_p]:leading-relaxed md:[&_p]:text-lg">
             {children}
           </div>
@@ -176,10 +187,10 @@ export const PropertyDetail = ({
 
         {/* ---- 3. Practical proof ---- */}
         {facilities.length > 0 && (
-          <DetailBlock title="Facilities">
+          <DetailBlock title={w.propertyPage.facilitiesHeading}>
             <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
               {facilities.map((tag) => {
-                const Icon = tagIcon(tag.icon);
+                const Icon = tagIcon(tag.icon, tag.iconSvg);
                 return (
                   <li
                     key={tag.name}
@@ -198,7 +209,7 @@ export const PropertyDetail = ({
         )}
 
         {perfectFor.length > 0 && (
-          <DetailBlock title="Perfect for">
+          <DetailBlock title={w.propertyPage.perfectForHeading}>
             <ul className="flex flex-wrap gap-2">
               {perfectFor.map((tag) => (
                 <Chip key={tag.name} tag={tag} />
@@ -208,7 +219,7 @@ export const PropertyDetail = ({
         )}
 
         {nearby.length > 0 && (
-          <DetailBlock title="Nearby convenience">
+          <DetailBlock title={w.propertyPage.nearbyHeading}>
             <ul className="flex flex-wrap gap-2">
               {nearby.map((tag) => (
                 <Chip key={tag.name} tag={tag} />
@@ -218,14 +229,16 @@ export const PropertyDetail = ({
         )}
 
         {(property.address || property.mapUrl) && (
-          <DetailBlock title="Location">
+          <DetailBlock title={w.propertyPage.locationHeading}>
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               {property.mapPin && (
                 <figure className="surface-warm border-border order-last w-full max-w-56 shrink-0 rounded-xl border p-3 sm:order-none">
                   <SaMap pins={[property.mapPin]} className="text-navy" />
                   {property.mapPin.label && (
                     <figcaption className="text-muted-foreground mt-1 text-center text-xs">
-                      {property.mapPin.label}, South Africa
+                      {fill(w.propertyPage.mapCaption, {
+                        node: property.mapPin.label,
+                      })}
                     </figcaption>
                   )}
                 </figure>
@@ -242,7 +255,7 @@ export const PropertyDetail = ({
                 )}
                 {property.mapUrl && (
                   <CtaLink
-                    label="View on Google Maps"
+                    label={w.propertyPage.googleMapsLink}
                     href={property.mapUrl}
                     variant="link"
                     icon="external"
@@ -257,7 +270,7 @@ export const PropertyDetail = ({
         )}
 
         {testimonials.length > 0 && (
-          <DetailBlock title="Guest reviews">
+          <DetailBlock title={w.propertyPage.reviewsHeading}>
             <div className="flex flex-col gap-4">
               {testimonials.map((testimonial, index) => (
                 <figure
@@ -268,7 +281,9 @@ export const PropertyDetail = ({
                     <span
                       className="text-gold flex items-center gap-0.5"
                       role="img"
-                      aria-label={`Rated ${testimonial.rating} out of 5`}
+                      aria-label={fill(w.screenReader.rating, {
+                        rating: String(testimonial.rating),
+                      })}
                     >
                       {Array.from({ length: testimonial.rating }, (_, i) => (
                         <Star
@@ -299,16 +314,16 @@ export const PropertyDetail = ({
       >
         <div className="bg-card border-border flex flex-col gap-6 rounded-xl border p-6 shadow-[0_24px_50px_-34px_rgb(5_10_60/0.45)] md:p-7">
           <div className="flex flex-col gap-2">
-            <p className="eyebrow">Direct enquiry</p>
-            <h2 className="type-h3">Enquire with {property.name}</h2>
-            <p className="type-small">
-              Your enquiry goes directly to the property, not to ACOSA.
-            </p>
+            <p className="eyebrow">{w.propertyPage.enquiryEyebrow}</p>
+            <h2 className="type-h3">
+              {fill(w.propertyPage.enquiryHeading, { property: property.name })}
+            </h2>
+            <p className="type-small">{w.propertyPage.enquiryNote}</p>
           </div>
           <div className="flex flex-col gap-3">
             {emailHref && (
               <CtaLink
-                label="Email the property"
+                label={w.propertyPage.emailButton}
                 href={emailHref}
                 variant="primary"
                 icon="email"
@@ -319,7 +334,7 @@ export const PropertyDetail = ({
             )}
             {whatsappHref && (
               <CtaLink
-                label="WhatsApp the property"
+                label={w.propertyPage.whatsappButton}
                 href={whatsappHref}
                 variant={emailHref ? "secondary" : "primary"}
                 icon="whatsapp"
@@ -331,7 +346,9 @@ export const PropertyDetail = ({
             )}
             {property.phone && (
               <CtaLink
-                label={`Call ${property.phone}`}
+                label={fill(w.propertyPage.callButton, {
+                  phone: property.phone,
+                })}
                 href={`tel:${property.phone.replace(/\s/g, "")}`}
                 variant="secondary"
                 icon="phone"
@@ -343,7 +360,7 @@ export const PropertyDetail = ({
           </div>
           {property.website && (
             <CtaLink
-              label="Visit the property website"
+              label={w.propertyPage.websiteButton}
               href={property.website}
               variant="link"
               icon="external"
@@ -357,13 +374,11 @@ export const PropertyDetail = ({
         {/* Contacting ACOSA, kept visually separate from the property. */}
         <div className="border-border flex flex-col gap-2 rounded-xl border border-dashed p-5">
           <p className="text-foreground text-sm font-semibold">
-            Not sure this is the right fit?
+            {w.propertyPage.helpHeading}
           </p>
-          <p className="type-small">
-            ACOSA can help you compare suitable options.
-          </p>
+          <p className="type-small">{w.propertyPage.helpText}</p>
           <CtaLink
-            label="Ask ACOSA"
+            label={w.propertyPage.helpButton}
             href="/contact"
             variant="link"
             trackingKey="property_ask_acosa_click"
@@ -375,3 +390,5 @@ export const PropertyDetail = ({
     </div>
   );
 };
+
+export const PropertyDetail = withWording(PropertyDetailView);

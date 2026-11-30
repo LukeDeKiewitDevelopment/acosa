@@ -1,4 +1,6 @@
 import { ArrowRight } from "lucide-react";
+import { WORDING_DEFAULTS, fill, type Wording } from "@/lib/wording-defaults";
+import { useWording, withWording } from "@/lib/wording-context";
 import { cn } from "@/lib/utils";
 
 export type NodeChooserItem = {
@@ -9,20 +11,25 @@ export type NodeChooserItem = {
   propertyCount: number;
 };
 
-export function nodeStatusLabel(count: number) {
-  if (count === 0) return "Growing network";
-  return `${count} ACOSA ${count === 1 ? "property" : "properties"}`;
+export function nodeStatusLabel(
+  count: number,
+  maps: Wording["maps"] = WORDING_DEFAULTS.maps,
+) {
+  if (count === 0) return maps.nodeStatusNone;
+  if (count === 1) return maps.nodeStatusOne;
+  return fill(maps.nodeStatusMany, { count: String(count) });
 }
 
 /* Typographic node selection: each node is a discrete, clearly clickable
    choice that leads to accommodation in that area. */
-export const NodeChooser = ({
+const NodeChooserView = ({
   items,
   className,
 }: {
   items: NodeChooserItem[];
   className?: string;
 }) => {
+  const w = useWording();
   if (items.length === 0) return null;
   return (
     <ul
@@ -49,7 +56,7 @@ export const NodeChooser = ({
                   {node.city}
                   <span aria-hidden="true">·</span>
                   <span className={cn(live && "text-gold-ink font-semibold")}>
-                    {nodeStatusLabel(node.propertyCount)}
+                    {nodeStatusLabel(node.propertyCount, w.maps)}
                   </span>
                 </span>
               </span>
@@ -64,3 +71,5 @@ export const NodeChooser = ({
     </ul>
   );
 };
+
+export const NodeChooser = withWording(NodeChooserView);

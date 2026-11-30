@@ -555,3 +555,34 @@
   font-weight: 600;
   background-color: color-mix(in srgb, currentColor 7%, transparent);
 }
+
+/* Terms & Conditions and Privacy Policy text (written in the editor). Matches
+   the spacing these pages had when they were hand-built: 2rem between numbered
+   parts, 0.75rem inside a part. */
+.legal-text article > * + * {
+  margin-top: 0.75rem;
+}
+.legal-text article > h2 {
+  @apply type-h2;
+}
+.legal-text article > h2:not(:first-child) {
+  margin-top: 2rem;
+}
+.legal-text article > h3 {
+  @apply text-lg font-semibold;
+}
+.legal-text article > ul + h3 {
+  margin-top: 1rem;
+}
+.legal-text article > h3 + ul {
+  margin-top: 0.5rem;
+}
+.legal-text article > p {
+  @apply text-foreground/80 leading-relaxed;
+}
+.legal-text article > ul {
+  @apply text-foreground/80 list-disc space-y-1 pl-6 leading-relaxed;
+}
+.legal-text article a {
+  @apply underline underline-offset-4;
+}

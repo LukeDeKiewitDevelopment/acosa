@@ -8,10 +8,7 @@ import {
   whatsappLink,
   mailtoLink,
   isConfiguredContactValue,
-  PROPERTY_APPLICATION_EMAIL_BODY,
-  PROPERTY_APPLICATION_EMAIL_SUBJECT,
-  BUSINESS_ACCOMMODATION_EMAIL_BODY,
-  BUSINESS_ACCOMMODATION_EMAIL_SUBJECT,
+  getWording,
 } from "@/lib/content";
 import { SectionHeader } from "@/components/custom/section-header";
 import { CtaLink } from "@/components/custom/cta-link";
@@ -19,6 +16,7 @@ import { IconMark } from "@/components/custom/icon-mark";
 import { TextLink } from "@/components/custom/text-link";
 import { BedDouble, Building2, CircleHelp, House } from "lucide-react";
 
+const w = await getWording();
 // Each route's icon identifies the enquiry type, matched on its CMS title.
 const routeIcon = (title: string) =>
   /list|property/i.test(title)
@@ -38,6 +36,7 @@ const page = await getEntry("contactPage", "contact");
 if (!page) throw new Error("Contact page content not found");
 const settings = await getSiteSettings();
 const uiCopy = settings.data.uiCopy.contact;
+const messages = (await getWording()).messages;
 const { hero, contactRoutes } = page.data;
 const seo = page.data.seo;
 const helpHeadingIndex = hero.heading.toLowerCase().lastIndexOf("help");
@@ -73,14 +72,14 @@ const routeHref = (
       ? mailtoLink(
           configuredEmail,
           applicationRequest
-            ? PROPERTY_APPLICATION_EMAIL_SUBJECT
+            ? messages.applicationEmailSubject
             : requirementsRequest
-              ? BUSINESS_ACCOMMODATION_EMAIL_SUBJECT
-              : subject || "General ACOSA Enquiry",
+              ? messages.bookingEmailSubject
+              : subject || messages.generalEmailSubject,
           applicationRequest
-            ? PROPERTY_APPLICATION_EMAIL_BODY
+            ? messages.applicationEmailBody
             : requirementsRequest
-              ? BUSINESS_ACCOMMODATION_EMAIL_BODY
+              ? messages.bookingEmailBody
               : undefined,
         )
       : "/contact"
@@ -93,18 +92,18 @@ const routeHref = (
 const bookingWhatsappHref = routeHref(
   "whatsapp",
   undefined,
-  "Hi ACOSA, I'm looking for business accommodation and would appreciate assistance.",
+  messages.contactWhatsappMessage,
 );
 const bookingRequirementsHref = routeHref(
   "email",
-  BUSINESS_ACCOMMODATION_EMAIL_SUBJECT,
+  messages.bookingEmailSubject,
   undefined,
   false,
   true,
 );
 const propertyApplicationHref = routeHref(
   "email",
-  PROPERTY_APPLICATION_EMAIL_SUBJECT,
+  messages.applicationEmailSubject,
   undefined,
   true,
 );
@@ -114,9 +113,8 @@ const linkedin = settings.data.socialLinks.find((social) =>
 ---
 
 <Layout
-  title={seo?.title || "Contact ACOSA"}
-  description={seo?.description ||
-    "Get in touch with ACOSA about business accommodation in South Africa."}
+  title={seo?.title || w.otherPages.contactFallbackTitle}
+  description={seo?.description || w.otherPages.contactFallbackDescription}
   ogImage={ogImageUrl}
 >
   <section class="surface-navy relative isolate overflow-hidden">

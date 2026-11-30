@@ -1,3 +1,4 @@
+import { WORDING, fill } from "./wording-defaults.ts";
 export type PropertySearchFields = {
   name: string;
   propertyTypeLabel: string;
@@ -7,11 +8,12 @@ export type PropertySearchFields = {
   locationAddress: string;
 };
 
-export function propertyEnquiryWhatsappMessage(propertyName: string): string {
+export function propertyEnquiryWhatsappMessage(
+  propertyName: string,
+  template: string = WORDING.messages.fields.propertyWhatsappMessage.value,
+): string {
   const cleanedName = propertyName.trim();
-  return cleanedName
-    ? `Hi, I found ${cleanedName} on ACOSA and would like to enquire about accommodation.`
-    : "Hi, I found this property on ACOSA and would like to enquire about accommodation.";
+  return fill(template, { property: cleanedName || "this property" });
 }
 
 function normalizeSearchText(value: string): string {

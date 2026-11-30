@@ -6,6 +6,7 @@ import {
   siX,
   siYoutube,
 } from "simple-icons";
+import { useWording, withWording } from "@/lib/wording-context";
 import { getCurrentYear } from "@/lib/get-current-year";
 import { StaticAcosaImage, type StaticAcosaImageProps } from "./image";
 import { Mail, MessageCircle } from "lucide-react";
@@ -77,7 +78,7 @@ function resolveSocialSlug(label: string, url: string): string | null {
   );
 }
 
-export const Footer = ({
+const FooterView = ({
   logo,
   description,
   columns: configuredColumns,
@@ -85,6 +86,7 @@ export const Footer = ({
   emailHref,
   whatsappHref,
 }: FooterProps) => {
+  const w = useWording();
   const currentYear = getCurrentYear();
   const defaultColumns: FooterColumn[] = [
     {
@@ -242,9 +244,11 @@ export const Footer = ({
           <small className="text-xs">
             &copy; {currentYear} ACOSA. All rights reserved.
           </small>
-          <small className="text-xs">We open doors to amazing places.</small>
+          <small className="text-xs">{w.general.footerTagline}</small>
         </div>
       </div>
     </footer>
   );
 };
+
+export const Footer = withWording(FooterView);

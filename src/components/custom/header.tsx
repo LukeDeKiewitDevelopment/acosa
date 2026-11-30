@@ -1,4 +1,6 @@
 import { ChevronDown } from "lucide-react";
+import { fill } from "@/lib/wording-defaults";
+import { useWording, withWording } from "@/lib/wording-context";
 import { Button } from "../ui/button";
 import {
   DropdownMenu,
@@ -43,7 +45,8 @@ const navLinkClassName =
 const activeIndicator =
   "text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-gold";
 
-export const Header = ({ logo, navItems, currentPath }: HeaderProps) => {
+const HeaderView = ({ logo, navItems, currentPath }: HeaderProps) => {
+  const w = useWording();
   return (
     <header
       data-slot="header"
@@ -53,7 +56,7 @@ export const Header = ({ logo, navItems, currentPath }: HeaderProps) => {
         data-slot="header-content"
         className="container-page flex h-16 items-center justify-between gap-6 lg:h-18"
       >
-        <a href="/" aria-label="ACOSA home" className="shrink-0">
+        <a href="/" aria-label={w.screenReader.homeLink} className="shrink-0">
           {logo ? (
             <StaticAcosaImage
               fetchPriority="high"
@@ -66,7 +69,7 @@ export const Header = ({ logo, navItems, currentPath }: HeaderProps) => {
             <span className="font-heading text-xl font-bold">ACOSA</span>
           )}
         </a>
-        <nav data-slot="header-navigation" aria-label="Main">
+        <nav data-slot="header-navigation" aria-label={w.screenReader.mainMenu}>
           <ul className="hidden items-center xl:flex">
             {navItems?.map((navItem) => {
               const active = isActivePath(navItem.href, currentPath);
@@ -92,7 +95,9 @@ export const Header = ({ logo, navItems, currentPath }: HeaderProps) => {
                             size="icon-xs"
                             type="button"
                             className="text-foreground/60 hover:text-foreground mr-1 size-6"
-                            aria-label={`Open ${navItem.label} menu`}
+                            aria-label={fill(w.screenReader.openMenuNamed, {
+                              menu: navItem.label,
+                            })}
                           >
                             <ChevronDown className="size-3.5" />
                           </Button>
@@ -104,7 +109,9 @@ export const Header = ({ logo, navItems, currentPath }: HeaderProps) => {
                                 href={navItem.href}
                                 className="w-full text-sm font-medium no-underline"
                               >
-                                View all {navItem.label}
+                                {fill(w.general.viewAllInMenu, {
+                                  menu: navItem.label,
+                                })}
                               </a>
                             </DropdownMenuItem>
                             {navItem.subItems.map((subItem) => (
@@ -149,7 +156,7 @@ export const Header = ({ logo, navItems, currentPath }: HeaderProps) => {
               href="/business-nodes"
               data-acosa-track="header_find_accommodation"
             >
-              Find Accommodation
+              {w.general.findAccommodationButton}
             </a>
           </Button>
           <MobileMenu
@@ -162,3 +169,5 @@ export const Header = ({ logo, navItems, currentPath }: HeaderProps) => {
     </header>
   );
 };
+
+export const Header = withWording(HeaderView);

@@ -1,4 +1,6 @@
 ---
+import { wordingFor, fill } from "@/lib/content";
+import { provinceLabel } from "@/lib/provinces";
 import { getImage, Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Layout from "@/layouts/Layout.astro";
@@ -7,9 +9,7 @@ import {
   getSiteSettings,
   resolveCtaLink,
   buildNodeSummaries,
-  LISTING_WHATSAPP_MESSAGE,
-  PROPERTY_APPLICATION_EMAIL_BODY,
-  PROPERTY_APPLICATION_EMAIL_SUBJECT,
+  getWording,
 } from "@/lib/content";
 import { Section } from "@/components/custom/section";
 import { SectionHeader } from "@/components/custom/section-header";
@@ -41,6 +41,7 @@ import { ReachRings } from "@/components/custom/map-graphics";
 import { PropertiesNodeMap } from "@/components/custom/properties-node-map";
 import { SectionNav } from "@/components/custom/section-nav";
 
+const w = await getWording();
 export const prerender = true;
 
 /* For Properties — Creative Direction Blueprint, Page 07 (highest visual
@@ -67,20 +68,26 @@ const {
 } = page.data;
 const settings = await getSiteSettings();
 const uiCopy = settings.data.uiCopy.listYourProperty;
-const mapNodes = await buildNodeSummaries("gauteng");
+const messages = (await getWording()).messages;
+const mapNodes = await buildNodeSummaries();
 const mappedValueNodes = mapNodes.filter(
   (node): node is typeof node & { longitude: number; latitude: number } =>
     node.longitude !== undefined && node.latitude !== undefined,
 );
+const mapProvinces = [
+  ...new Set(mappedValueNodes.map((node) => node.province)),
+];
+const mapRegionLabel =
+  mapProvinces.length === 1 ? provinceLabel(mapProvinces[0]) : "South African";
 const ctaOptions = {
   email: settings.data.enquiryEmail,
   whatsappNumber: settings.data.defaultWhatsapp,
-  whatsappMessage: LISTING_WHATSAPP_MESSAGE,
+  whatsappMessage: messages.listingWhatsappMessage,
 };
 const applicationOptions = {
   ...ctaOptions,
-  emailSubject: PROPERTY_APPLICATION_EMAIL_SUBJECT,
-  emailBody: PROPERTY_APPLICATION_EMAIL_BODY,
+  emailSubject: messages.applicationEmailSubject,
+  emailBody: messages.applicationEmailBody,
 };
 const heroPrimaryHref = resolveCtaLink(hero.primaryCta.link, ctaOptions);
 const heroSecondaryHref = resolveCtaLink(hero.secondaryCta.link, ctaOptions);
@@ -149,11 +156,10 @@ const ogImageUrl = seo?.ogImage
 ---
 
 <Layout
-  title={seo?.title || "List Your Property | ACOSA"}
-  description={seo?.description ||
-    "Apply to list your property with ACOSA and reach vetted business travellers."}
+  title={seo?.title || w.listYourPropertyPage.fallbackTitle}
+  description={seo?.description || w.listYourPropertyPage.fallbackDescription}
   ogImage={ogImageUrl}
-  whatsappMessage={LISTING_WHATSAPP_MESSAGE}
+  whatsappMessage={messages.listingWhatsappMessage}
 >
   {/* 01 — Desire: the hero sells the opportunity. */}
   <Hero
@@ -164,7 +170,7 @@ const ogImageUrl = seo?.ogImage
     heading={hero.heading}
     body={hero.body}
     image={hero.image}
-    imageAlt="An independent accommodation host welcoming a business traveller"
+    imageAlt={w.listYourPropertyPage.heroPhoto}
     imageClassName="object-[62%_center] sm:object-[60%_center] lg:object-[58%_center] motion-safe:animate-[acosa-zoom_10s_ease-out_both]"
     primaryCta={{ label: hero.primaryCta.label, href: heroPrimaryHref }}
     secondaryCta={{
@@ -175,6 +181,7 @@ const ogImageUrl = seo?.ogImage
   />
 
   <SectionNav
+    wording={wordingFor(w, "screenReader")}
     client:load
     items={[
       { id: "why-list", label: uiCopy.whoWeWorkWithNav },
@@ -199,7 +206,7 @@ const ogImageUrl = seo?.ogImage
               format="webp"
               quality={75}
               loading="lazy"
-              alt="An independent accommodation owner preparing her guesthouse"
+              alt={w.listYourPropertyPage.whoWeWorkWithPhoto}
               widths={[480, 800, 1200, 1408]}
               sizes="(min-width: 768px) 58vw, 100vw"
               class="bg-muted aspect-[4/3] w-full rounded-xl object-cover"
@@ -210,7 +217,7 @@ const ogImageUrl = seo?.ogImage
                 format="webp"
                 quality={75}
                 loading="lazy"
-                alt="A relaxed guest lounge opening onto a terrace with mountain views"
+                alt={w.listYourPropertyPage.whoWeWorkWithSecondPhoto}
                 widths={[400, 800]}
                 sizes="(min-width: 1024px) 20vw, 40vw"
                 class="ring-background absolute bottom-0 left-0 block aspect-4/3 w-[44%] rounded-xl object-cover ring-8"
@@ -293,15 +300,16 @@ const ogImageUrl = seo?.ogImage
               format="webp"
               quality={75}
               loading="lazy"
-              alt="A property owner reviewing his ACOSA listing"
+              alt={w.listYourPropertyPage.valuePhoto}
               widths={[480, 800, 1200, 1408]}
               sizes="(min-width: 768px) 55vw, 100vw"
               class="aspect-[4/3] w-full rounded-xl object-cover object-[55%_center] lg:aspect-video"
             />
             <div class="ring-background absolute right-0 bottom-0 w-[52%] overflow-hidden rounded-xl ring-4 sm:w-[48%] sm:ring-8">
               <PropertiesNodeMap
+                wording={wordingFor(w, "maps", "screenReader")}
                 nodes={mappedValueNodes}
-                regionLabel="Gauteng"
+                regionLabel={mapRegionLabel}
                 compact
               />
             </div>
@@ -343,7 +351,7 @@ const ogImageUrl = seo?.ogImage
               format="webp"
               quality={75}
               loading="lazy"
-              alt="A business traveller unpacking in a guesthouse room"
+              alt={w.listYourPropertyPage.curationPhoto}
               widths={[480, 800, 1200, 1408]}
               sizes="(min-width: 1024px) 50vw, 100vw"
               class="aspect-4/3 w-full rounded-xl object-cover object-[60%_center] lg:aspect-5/4"
@@ -357,7 +365,7 @@ const ogImageUrl = seo?.ogImage
               format="webp"
               quality={75}
               loading="lazy"
-              alt="A professional hospitality team preparing a property"
+              alt={w.listYourPropertyPage.curationSecondPhoto}
               widths={[400, 800]}
               sizes="(min-width: 1024px) 20vw, 40vw"
               class="ring-navy absolute -right-3 -bottom-10 block aspect-4/3 w-[42%] rounded-xl object-cover object-[45%_center] ring-8 lg:-right-8"
@@ -429,7 +437,7 @@ const ogImageUrl = seo?.ogImage
               <summary class="text-foreground focus-visible:outline-ring flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-sm font-semibold focus-visible:outline-2">
                 <span class="flex items-center gap-2.5">
                   <Info className="text-gold-ink size-4" aria-hidden="true" />
-                  Good to know
+                  {w.listYourPropertyPage.goodToKnow}
                 </span>
                 <ChevronDown
                   className="size-4 transition-transform duration-200 group-open:rotate-180"
@@ -526,7 +534,7 @@ const ogImageUrl = seo?.ogImage
               >
                 {partner && (
                   <p class="bg-gold text-navy absolute -top-3 left-7 rounded-md px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.12em] uppercase md:left-8">
-                    Partner offer
+                    {w.listYourPropertyPage.partnerOffer}
                   </p>
                 )}
                 <h3 class="type-h3">{plan.tier}</h3>
@@ -540,7 +548,9 @@ const ogImageUrl = seo?.ogImage
                 </p>
                 {perMonth && (
                   <p class="text-gold-ink -mt-2 text-sm font-semibold">
-                    Works out to {perMonth} a month.
+                    {fill(w.listYourPropertyPage.perMonth, {
+                      amount: perMonth,
+                    })}
                   </p>
                 )}
                 <p class="type-small border-border border-t pt-5">
@@ -580,7 +590,7 @@ const ogImageUrl = seo?.ogImage
               format="webp"
               quality={75}
               loading="lazy"
-              alt="A guesthouse room prepared for guests"
+              alt={w.listYourPropertyPage.updatesPhoto}
               widths={[480, 800, 1200, 1408]}
               sizes="(min-width: 768px) 50vw, 100vw"
               class="aspect-4/3 h-full w-full rounded-xl object-cover object-[58%_center] md:aspect-auto"
@@ -591,7 +601,7 @@ const ogImageUrl = seo?.ogImage
                 format="webp"
                 quality={75}
                 loading="lazy"
-                alt="A welcoming property entrance with an open front door"
+                alt={w.listYourPropertyPage.updatesSecondPhoto}
                 widths={[400, 800]}
                 sizes="(min-width: 1024px) 20vw, 40vw"
                 class="ring-background absolute right-0 bottom-0 block aspect-4/3 w-[40%] rounded-xl object-cover ring-8"
@@ -621,7 +631,9 @@ const ogImageUrl = seo?.ogImage
         {
           listingUpdatesSection.refreshIncludes.length > 0 && (
             <div class="flex flex-col gap-3">
-              <p class="eyebrow-accent">A refresh can include</p>
+              <p class="eyebrow-accent">
+                {w.listYourPropertyPage.refreshHeading}
+              </p>
               <ul class="grid gap-3 sm:grid-cols-3">
                 {listingUpdatesSection.refreshIncludes.map((item) => {
                   const Icon = refreshIcon(item);
@@ -654,7 +666,7 @@ const ogImageUrl = seo?.ogImage
             format="webp"
             quality={75}
             loading="lazy"
-            alt="A host welcoming a returning business guest"
+            alt={w.listYourPropertyPage.joinPhoto}
             widths={[480, 800, 1200, 1408]}
             sizes="(min-width: 768px) 50vw, 100vw"
             class="aspect-4/3 w-full rounded-xl object-cover object-[50%_center] md:sticky md:top-28 md:aspect-4/5"
@@ -731,8 +743,7 @@ const ogImageUrl = seo?.ogImage
             />
           </div>
           <p class="type-small">
-            We'll email you the official application form and explain the next
-            steps.
+            {w.listYourPropertyPage.applicationNote}
           </p>
         </div>
       </div>

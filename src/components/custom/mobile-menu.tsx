@@ -1,4 +1,6 @@
 import { Menu } from "lucide-react";
+import { fill } from "@/lib/wording-defaults";
+import { useWording } from "@/lib/wording-context";
 import {
   Sheet,
   SheetContent,
@@ -33,11 +35,16 @@ export const MobileMenu = ({
   navItems,
   currentPath,
 }: MobileMenuProps) => {
+  const w = useWording();
   const currentYear = getCurrentYear();
   return (
     <Sheet>
       <SheetTrigger asChild className="flex xl:hidden">
-        <Button variant="ghost" size="icon" aria-label="Open menu">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={w.screenReader.openMenu}
+        >
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>
@@ -57,7 +64,10 @@ export const MobileMenu = ({
             </a>
           </SheetTitle>
         </SheetHeader>
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5">
+        <nav
+          aria-label={w.screenReader.mobileMenu}
+          className="flex-1 overflow-y-auto px-5"
+        >
           <ul className="flex flex-col">
             {navItems?.map((navItem) => {
               const active = isActivePath(navItem.href, currentPath);
@@ -83,7 +93,9 @@ export const MobileMenu = ({
                                 href={navItem.href}
                                 className="text-sm font-medium"
                               >
-                                View all {navItem.label}
+                                {fill(w.general.viewAllInMenu, {
+                                  menu: navItem.label,
+                                })}
                               </a>
                             </li>
                             {navItem.subItems.map((subItem) => (
@@ -120,7 +132,7 @@ export const MobileMenu = ({
               href="/business-nodes"
               data-acosa-track="menu_find_accommodation"
             >
-              Find Accommodation
+              {w.general.findAccommodationButton}
             </a>
           </Button>
           <small className="text-muted-foreground text-xs">

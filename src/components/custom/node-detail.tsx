@@ -1,4 +1,6 @@
 // src/components/custom/node-detail.tsx
+import { fill } from "@/lib/wording-defaults";
+import { useWording, withWording } from "@/lib/wording-context";
 import type { ReactNode } from "react";
 import { PropertyGrid, type PropertyCardItem } from "./property-card";
 import { CtaLink } from "./cta-link";
@@ -40,7 +42,7 @@ export type NodeDetailProps = {
   children?: ReactNode;
 };
 
-export const NodeDetail = ({
+const NodeDetailView = ({
   node,
   properties,
   highlights,
@@ -48,6 +50,7 @@ export const NodeDetail = ({
   whatsappHref,
   children,
 }: NodeDetailProps) => {
+  const w = useWording();
   return (
     <>
       {/* ---- Properties ---- */}
@@ -55,19 +58,16 @@ export const NodeDetail = ({
         <div className="flex flex-col gap-10">
           <SectionHeader
             eyebrow={`${node.name}, ${node.provinceLabel}`}
-            title={`Find your stay in ${node.name}.`}
+            title={fill(w.nodePage.propertiesHeading, { node: node.name })}
           />
           {properties.length > 0 ? (
             <PropertyGrid items={properties} />
           ) : (
             <div className="surface-warm border-border flex flex-col items-start gap-5 rounded-xl border p-8 md:flex-row md:items-center md:justify-between md:p-10">
               <div className="flex flex-col gap-2">
-                <p className="type-h3">
-                  Our first ACOSA properties are coming soon.
-                </p>
+                <p className="type-h3">{w.nodePage.noPropertiesHeading}</p>
                 <p className="type-lead">
-                  Need accommodation in {node.name} now? ACOSA can help you
-                  explore suitable options.
+                  {fill(w.nodePage.noPropertiesText, { node: node.name })}
                 </p>
               </div>
             </div>
@@ -96,13 +96,15 @@ export const NodeDetail = ({
         <div className="relative z-10">
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
             <div className="flex flex-col gap-6">
-              <h2 className="type-h2 text-white">Working in {node.name}?</h2>
+              <h2 className="type-h2 text-white">
+                {fill(w.nodePage.workingHeading, { node: node.name })}
+              </h2>
               <div className="rich-text prose [&_h2]:font-heading [&_h3]:font-heading max-w-none text-base leading-relaxed text-white/85 md:text-lg [&_h1]:hidden [&_h2]:text-xl [&_h2]:text-white [&_h3]:text-lg [&_h3]:text-white [&_p]:mb-4 [&_p]:text-base [&_p]:leading-relaxed md:[&_p]:text-lg [&_strong]:text-white">
                 {children}
               </div>
               {node.mapUrl && (
                 <CtaLink
-                  label="View on Google Maps"
+                  label={w.nodePage.googleMapsLink}
                   href={node.mapUrl}
                   variant="link"
                   icon="location"
@@ -117,7 +119,7 @@ export const NodeDetail = ({
               {highlights.length > 0 && (
                 <div className="flex flex-col gap-4">
                   <p className="eyebrow-accent">
-                    Why travellers choose {node.name}
+                    {fill(w.nodePage.highlightsHeading, { node: node.name })}
                   </p>
                   <ul className="divide-gold/50 border-gold/50 flex flex-col divide-y border-y">
                     {highlights.map((highlight) => (
@@ -140,10 +142,10 @@ export const NodeDetail = ({
               )}
               {nearby.length > 0 && (
                 <div className="flex flex-col gap-4">
-                  <p className="eyebrow-accent">Nearby convenience</p>
+                  <p className="eyebrow-accent">{w.nodePage.nearbyHeading}</p>
                   <ul className="flex flex-wrap gap-2">
                     {nearby.map((item) => {
-                      const Icon = tagIcon(item.icon);
+                      const Icon = tagIcon(item.icon, item.iconSvg);
                       return (
                         <li
                           key={item.name}
@@ -165,14 +167,12 @@ export const NodeDetail = ({
 
           <div className="border-gold mt-10 grid gap-6 border-t-2 pt-8 md:grid-cols-[1fr_auto] md:items-center md:gap-8">
             <div className="flex max-w-2xl flex-col gap-2">
-              <h2 className="type-h3 text-white">Need assistance?</h2>
-              <p className="type-lead text-white/85">
-                Tell ACOSA where you need to be and what matters for your stay.
-              </p>
+              <h2 className="type-h3 text-white">{w.nodePage.helpHeading}</h2>
+              <p className="type-lead text-white/85">{w.nodePage.helpText}</p>
             </div>
             {whatsappHref && (
               <CtaLink
-                label="Message ACOSA"
+                label={w.nodePage.helpButton}
                 href={whatsappHref}
                 variant="secondary"
                 icon="whatsapp"
@@ -187,3 +187,5 @@ export const NodeDetail = ({
     </>
   );
 };
+
+export const NodeDetail = withWording(NodeDetailView);

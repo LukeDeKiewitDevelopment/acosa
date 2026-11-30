@@ -1,4 +1,6 @@
 import { getCollection, getEntry, getEntries } from "astro:content";
+import { WORDING, WORDING_DEFAULTS, type Wording } from "./wording-defaults";
+import { tagIconFields } from "./tag-icon-svg";
 import type { CollectionEntry } from "astro:content";
 import { getImage } from "astro:assets";
 import { PROPERTY_TYPES } from "../content.config";
@@ -7,6 +9,7 @@ import type { PropertyCardItem } from "@/components/custom/property-card";
 
 export { PROVINCES, PROPERTY_TYPES } from "../content.config";
 export { provinceLabel } from "./provinces";
+export { fill } from "./wording-defaults";
 export type Property = CollectionEntry<"properties">;
 export type BusinessNode = CollectionEntry<"businessNodes">;
 export type Testimonial = CollectionEntry<"testimonials">;
@@ -102,7 +105,7 @@ export async function buildPropertyListingItems(
         shortDescription: property.data.shortDescription,
         essentials: essentials.map((tag) => ({
           name: tag.data.name,
-          icon: tag.data.icon,
+          ...tagIconFields(tag.data.icon),
         })),
         image: {
           src: img.src,
@@ -133,24 +136,33 @@ export async function getPopularNodes(): Promise<BusinessNode[]> {
 }
 
 export async function getNodesByProvince(
-  province: string,
+  province?: string,
 ): Promise<BusinessNode[]> {
   return getCollection(
     "businessNodes",
-    (entry) => entry.data.published && entry.data.province === province,
+    (entry) =>
+      entry.data.published &&
+      (province === undefined || entry.data.province === province),
   );
 }
 
-/** Marker positions for the Gauteng node map (longitude, latitude). */
-export const NODE_MAP_COORDINATES: Record<string, [number, number]> = {
-  bryanston: [28.0227, -26.0575],
-  sandton: [28.0567, -26.1076],
-  edenvale: [28.1525, -26.1438],
-  midrand: [28.1284, -25.9895],
-  "pretoria-east": [28.327, -25.776],
-  centurion: [28.1894, -25.8603],
-  rosslyn: [28.1, -25.633],
-};
+/**
+ * A node's map pin as [longitude, latitude], read from the editor's "Map pin"
+ * box. Google Maps copies coordinates as "latitude, longitude"; a pair pasted
+ * the other way round is accepted too (South African latitudes are negative,
+ * longitudes positive). Anything unreadable means no pin.
+ */
+export function nodeCoordinates(
+  node: BusinessNode | undefined,
+): [number, number] | undefined {
+  const numbers = node?.data.mapPin.match(/-?\d+(?:\.\d+)?/g)?.map(Number);
+  if (!numbers || numbers.length !== 2) return undefined;
+  let [latitude, longitude] = numbers;
+  if (latitude > 0 && longitude < 0)
+    [latitude, longitude] = [longitude, latitude];
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return undefined;
+  return [longitude, latitude];
+}
 
 export type NodeSummary = {
   id: string;
@@ -173,7 +185,7 @@ export type NodeSummary = {
 
 /** Published nodes with their live-property counts, for node choosers. */
 export async function buildNodeSummaries(
-  province = "gauteng",
+  province?: string,
 ): Promise<NodeSummary[]> {
   const [nodes, properties] = await Promise.all([
     getNodesByProvince(province),
@@ -188,7 +200,7 @@ export async function buildNodeSummaries(
         format: "webp",
         quality: 75,
       });
-      const coordinates = NODE_MAP_COORDINATES[node.id];
+      const coordinates = nodeCoordinates(node);
       return {
         id: node.id,
         name: node.data.name,
@@ -267,8 +279,31 @@ export async function getSiteSettings() {
   const settings = await getEntry("siteSettings", "site");
   if (!settings)
     throw new Error("Site settings not found: src/content/settings/site.yaml");
+  // Pages read settings before building links, so the editable general
+  // email subject is in place for resolveCtaLink below.
+  generalEmailSubject = (await getWording()).messages.generalEmailSubject;
   return settings;
 }
+
+/** Website wording (Settings > Website wording), with defaults for empty boxes. */
+export async function getWording(): Promise<Wording> {
+  const entry = await getEntry("wording", "wording");
+  return entry ? (entry.data as Wording) : WORDING_DEFAULTS;
+}
+
+/** Only the wording groups a component needs, to keep page size down. */
+export function wordingFor<G extends keyof Wording>(
+  wording: Wording,
+  ...groups: G[]
+): Pick<Wording, G> {
+  return Object.fromEntries(groups.map((g) => [g, wording[g]])) as Pick<
+    Wording,
+    G
+  >;
+}
+
+let generalEmailSubject: string =
+  WORDING.messages.fields.generalEmailSubject.value;
 
 export async function getHomePage() {
   const page = await getEntry("homePage", "home");
@@ -315,7 +350,7 @@ export function resolveCtaLink(
     if (!isConfiguredContactValue(options.email)) return "/contact";
     return mailtoLink(
       options.email,
-      options.emailSubject ?? "General ACOSA Enquiry",
+      options.emailSubject ?? generalEmailSubject,
       options.emailBody,
     );
   }
@@ -326,101 +361,3 @@ export function resolveCtaLink(
   }
   return link;
 }
-
-export const DEFAULT_WHATSAPP_MESSAGE =
-  "Hi ACOSA, I'm looking for business accommodation and would appreciate some assistance.";
-
-export const LISTING_WHATSAPP_MESSAGE =
-  "Hi ACOSA, I'm interested in listing my property and would like some more information.";
-
-export const PROPERTY_APPLICATION_EMAIL_SUBJECT =
-  "ACOSA | Property Listing Application Request – [Property Name]";
-
-export const PROPERTY_APPLICATION_EMAIL_BODY = `Hello ACOSA Team,
-
-I am interested in listing my property with ACOSA and would like to request the official property application form.
-
-Property details
-
-Property / Establishment Name:
-
-Property Location (Suburb, City, Province):
-
-Accommodation Type (Guesthouse, Lodge, B&B, etc.):
-
-Number of Guest Rooms / Units:
-
-Website or Social Media Page (if available):
-
-Contact details
-
-Contact Person:
-
-Contact Number:
-
-Email Address:
-
-Please send me the official ACOSA Property Application Form and information about the next steps in the review and onboarding process.
-
-I understand that submitting this enquiry does not constitute an application approval or guarantee acceptance onto the ACOSA platform.
-
-Kind regards,
-
-[Your Name]`;
-
-export const BUSINESS_ACCOMMODATION_EMAIL_SUBJECT =
-  "ACOSA | Business Accommodation Enquiry – [Location / Company Name]";
-
-export const BUSINESS_ACCOMMODATION_EMAIL_BODY = `Hello ACOSA Team,
-
-I'm looking for suitable business accommodation and would appreciate assistance identifying relevant options.
-
-1. Accommodation requirements
-
-Preferred location / business node:
-
-Check-in date:
-
-Check-out date:
-
-Number of travellers:
-
-Number of rooms required:
-
-Approximate budget per room, per night:
-
-2. Business travel requirements
-
-Please indicate any essential requirements:
-
-Reliable Wi-Fi and workspace
-
-Secure parking
-
-Backup power
-
-Breakfast
-
-Extended-stay accommodation
-
-Other:
-
-3. Company and contact details
-
-Company name (if applicable):
-
-Contact person:
-
-Contact number:
-
-Email address:
-
-4. Additional information
-
-Please share any specific requirements, preferred proximity to a workplace or project site, or other information that may help ACOSA identify suitable accommodation.
-
-Thank you. I look forward to hearing from you.
-
-Kind regards,
-
-[Your Name]`;

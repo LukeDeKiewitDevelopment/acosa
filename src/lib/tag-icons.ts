@@ -29,7 +29,9 @@ import {
   Wifi,
   Zap,
   type LucideIcon,
+  type LucideProps,
 } from "lucide-react";
+import { createElement, forwardRef } from "react";
 
 /* Icons for the Keystatic tag collections (essentials, facilities, nearby
    convenience, perfect for). Each tag stores a Lucide icon name; this
@@ -67,8 +69,45 @@ const TAG_ICONS: Record<string, LucideIcon> = {
   zap: Zap,
 };
 
-export type IconTag = { name: string; icon: string };
+export type IconTag = { name: string; icon: string; iconSvg?: string };
 
-export function tagIcon(name: string | undefined): LucideIcon {
-  return (name && TAG_ICONS[name.trim().toLowerCase()]) || Check;
+export function isBuiltInTagIcon(name: string): boolean {
+  return name.trim().toLowerCase() in TAG_ICONS;
+}
+
+/* Any other Lucide icon arrives as SVG markup drawn at build time
+   (lib/tag-icon-svg.ts) and is shown with Lucide's usual outline. */
+const svgIcons = new Map<string, LucideIcon>();
+function svgIcon(svg: string): LucideIcon {
+  let Icon = svgIcons.get(svg);
+  if (!Icon) {
+    Icon = forwardRef<SVGSVGElement, LucideProps>(function TagSvgIcon(
+      { size = 24, strokeWidth = 2, className, ...rest },
+      ref,
+    ) {
+      return createElement("svg", {
+        ref,
+        xmlns: "http://www.w3.org/2000/svg",
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className: ["lucide", className].filter(Boolean).join(" "),
+        ...rest,
+        dangerouslySetInnerHTML: { __html: svg },
+      });
+    }) as unknown as LucideIcon;
+    svgIcons.set(svg, Icon);
+  }
+  return Icon;
+}
+
+export function tagIcon(name: string | undefined, svg?: string): LucideIcon {
+  const builtIn = name && TAG_ICONS[name.trim().toLowerCase()];
+  if (builtIn) return builtIn;
+  return svg ? svgIcon(svg) : Check;
 }

@@ -1,4 +1,5 @@
 ---
+import { getWording, wordingFor } from "@/lib/content";
 import { getEntry } from "astro:content";
 import { getImage, Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -25,6 +26,7 @@ import {
   Zap,
 } from "lucide-react";
 
+const w = await getWording();
 export const prerender = true;
 
 /* Why ACOSA? — Creative Direction Blueprint, Page 05.
@@ -98,9 +100,8 @@ const [experienceLead, ...experienceBody] = experienceSection.body
 ---
 
 <Layout
-  title={seo?.title || "Why ACOSA"}
-  description={seo?.description ||
-    "How ACOSA vets every property, and what ACOSA Approved means for business travellers."}
+  title={seo?.title || w.whyAcosaPage.fallbackTitle}
+  description={seo?.description || w.whyAcosaPage.fallbackDescription}
   ogImage={ogImageUrl}
 >
   <Hero
@@ -110,19 +111,20 @@ const [experienceLead, ...experienceBody] = experienceSection.body
     heading={hero.heading}
     body={hero.body}
     image={hero.image}
-    imageAlt="A guest preparing breakfast in a welcoming guesthouse"
+    imageAlt={w.whyAcosaPage.heroPhoto}
     imageClassName="object-[44%_center] sm:object-[42%_center] lg:object-[40%_center]"
     primaryCta={{ label: hero.cta.label, href: heroHref }}
   />
 
   <SectionNav
+    wording={wordingFor(w, "screenReader")}
     client:load
     items={[
-      { id: "experience", label: "Our experience" },
-      { id: "curation", label: "How we curate" },
-      { id: "acosa-approved", label: "ACOSA Approved" },
+      { id: "experience", label: w.whyAcosaPage.navExperience },
+      { id: "curation", label: w.whyAcosaPage.navCuration },
+      { id: "acosa-approved", label: w.whyAcosaPage.navApproved },
       ...(outcomeSection.image
-        ? [{ id: "outcome", label: "Explore ACOSA" }]
+        ? [{ id: "outcome", label: w.whyAcosaPage.navOutcome }]
         : []),
     ]}
   />
@@ -141,7 +143,7 @@ const [experienceLead, ...experienceBody] = experienceSection.body
               format="webp"
               quality={75}
               loading="lazy"
-              alt="A hospitality professional standing in a sunlit garden"
+              alt={w.whyAcosaPage.experiencePhoto}
               widths={[480, 800, 1200, 1408]}
               sizes="(min-width: 1024px) 45vw, 100vw"
               class="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_center]"
@@ -195,7 +197,7 @@ const [experienceLead, ...experienceBody] = experienceSection.body
               format="webp"
               quality={75}
               loading="lazy"
-              alt="A couple reviewing accommodation information together"
+              alt={w.whyAcosaPage.curationPhoto}
               widths={[480, 800, 1200, 1408]}
               sizes="(min-width: 1024px) 50vw, 100vw"
               class="aspect-4/3 w-full rounded-xl object-cover object-[60%_center]"
@@ -299,7 +301,7 @@ const [experienceLead, ...experienceBody] = experienceSection.body
               format="webp"
               quality={75}
               loading="lazy"
-              alt="A peaceful garden courtyard at a curated guesthouse"
+              alt={w.whyAcosaPage.approvedPhoto}
               widths={[480, 800, 1200, 1408]}
               sizes="(min-width: 1024px) 50vw, 100vw"
               class="absolute inset-0 h-full w-full object-cover object-[60%_center]"
@@ -320,7 +322,7 @@ const [experienceLead, ...experienceBody] = experienceSection.body
         image={outcomeSection.image}
         imagePosition="top"
         desktopAspectRatio="video"
-        imageAlt="A traveller relaxing at her guesthouse at the end of a work day"
+        imageAlt={w.whyAcosaPage.outcomePhoto}
         actions={[
           {
             label: outcomeSection.cta.label,

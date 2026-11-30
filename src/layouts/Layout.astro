@@ -1,4 +1,5 @@
 ---
+import { wordingFor } from "@/lib/content";
 import {
   Header,
   type HeaderLogo,
@@ -15,11 +16,7 @@ import {
   isConfiguredContactValue,
 } from "@/lib/content";
 import type { ImageMetadata } from "astro";
-import {
-  whatsappLink,
-  mailtoLink,
-  DEFAULT_WHATSAPP_MESSAGE,
-} from "@/lib/content";
+import { whatsappLink, mailtoLink, getWording } from "@/lib/content";
 
 const {
   title,
@@ -27,11 +24,14 @@ const {
   ogImage,
   jsonLd,
   noindex = false,
-  whatsappMessage = DEFAULT_WHATSAPP_MESSAGE,
+  whatsappMessage: whatsappMessageProp,
 } = Astro.props;
 
 const nodes = await getNodes();
 const settings = await getSiteSettings();
+const w = await getWording();
+const messages = w.messages;
+const whatsappMessage = whatsappMessageProp ?? messages.defaultWhatsappMessage;
 const configuredEmail = isConfiguredContactValue(settings.data.enquiryEmail)
   ? settings.data.enquiryEmail
   : "";
@@ -41,7 +41,7 @@ const configuredWhatsapp = isConfiguredContactValue(
   ? settings.data.defaultWhatsapp
   : "";
 const emailHref = configuredEmail
-  ? mailtoLink(configuredEmail, "General ACOSA Enquiry")
+  ? mailtoLink(configuredEmail, messages.generalEmailSubject)
   : "/contact";
 const whatsappHref = configuredWhatsapp
   ? whatsappLink(configuredWhatsapp, whatsappMessage)
@@ -278,6 +278,7 @@ const organisationSchema: Record<string, unknown> = {
 
   <body class="flex min-h-screen flex-col overflow-x-hidden antialiased">
     <Header
+      wording={wordingFor(w, "general", "screenReader")}
       navItems={navItems}
       logo={logo}
       currentPath={Astro.url.pathname.replace(/\/$/, "") || "/"}
@@ -287,6 +288,7 @@ const organisationSchema: Record<string, unknown> = {
       <slot />
     </main>
     <Footer
+      wording={wordingFor(w, "general")}
       columns={footerColumns}
       logo={logo}
       description={settings.data.footerDescription}
@@ -297,8 +299,9 @@ const organisationSchema: Record<string, unknown> = {
       client:load
     />
     <FloatingActions
+      wording={wordingFor(w, "screenReader")}
       whatsappHref={whatsappHref}
-      whatsappLabel={"WhatsApp ACOSA"}
+      whatsappLabel={w.general.whatsappButtonLabel}
       client:load
     />
     {gaMeasurementId && <script>import "@/scripts/analytics";</script>}

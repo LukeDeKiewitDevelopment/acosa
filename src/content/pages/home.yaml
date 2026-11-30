@@ -40,6 +40,12 @@ businessTravelSection:
     Reliable WiFi. A practical workspace. Secure parking. Backup power. A good breakfast. A quiet room after a long day. When you're travelling for work, the practical details matter. ACOSA helps you discover independent accommodation selected with those realities in mind.
   image: ../../assets/images/pages/business-traveller-workspace/image.jpg
   secondaryImage: ../../assets/images/pages/business-traveller-unpacking.png
+  essentials:
+    - reliable-wifi
+    - workspace-friendly
+    - secure-parking
+    - backup-power
+    - breakfast
   cta:
     label: Why ACOSA?
     link: /why-acosa

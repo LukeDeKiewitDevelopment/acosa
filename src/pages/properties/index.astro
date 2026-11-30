@@ -1,4 +1,5 @@
 ---
+import { getWording, wordingFor } from "@/lib/content";
 import Layout from "@/layouts/Layout.astro";
 import { Section } from "@/components/custom/section";
 import ClosingImageSection from "@/components/custom/closing-image-section.astro";
@@ -13,6 +14,7 @@ import { PropertiesMapHero } from "@/components/custom/properties-map-hero";
 import { PropertySearch } from "@/components/custom/property-search";
 import { SectionNav } from "@/components/custom/section-nav";
 
+const w = await getWording();
 export const prerender = true;
 
 /* Properties — Creative Direction Blueprint, Page 03.
@@ -23,7 +25,7 @@ export const prerender = true;
 const [items, nodes, mapNodes, settings] = await Promise.all([
   getPublishedProperties().then(buildPropertyListingItems),
   getNodes(),
-  buildNodeSummaries("gauteng"),
+  buildNodeSummaries(),
   getSiteSettings(),
 ]);
 const businessNodes = nodes.map((node) => ({
@@ -35,6 +37,7 @@ const directoryCopy = settings.data.directoryCopy.properties;
 
 <Layout title={directoryCopy.title} description={directoryCopy.description}>
   <PropertiesMapHero
+    wording={wordingFor(w, "maps", "screenReader")}
     eyebrow={directoryCopy.heroEyebrow}
     title={directoryCopy.heading}
     lead={directoryCopy.lead}
@@ -44,6 +47,7 @@ const directoryCopy = settings.data.directoryCopy.properties;
   />
 
   <SectionNav
+    wording={wordingFor(w, "screenReader")}
     client:load
     items={[
       { id: "property-search", label: directoryCopy.searchNavLabel },
@@ -56,7 +60,12 @@ const directoryCopy = settings.data.directoryCopy.properties;
     spacing="none"
     className="pt-10 pb-16 md:pt-12 md:pb-24 lg:pb-28"
   >
-    <PropertySearch client:load items={items} businessNodes={businessNodes} />
+    <PropertySearch
+      wording={wordingFor(w, "cards", "screenReader")}
+      client:load
+      items={items}
+      businessNodes={businessNodes}
+    />
   </Section>
   {
     directoryCopy.networkImage && (

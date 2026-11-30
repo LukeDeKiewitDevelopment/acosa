@@ -1,4 +1,7 @@
 ---
+import { wordingFor } from "@/lib/content";
+import { propertyEnquiryWhatsappMessage } from "@/lib/property-search";
+import { tagIconFields } from "@/lib/tag-icon-svg";
 import { render } from "astro:content";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -9,7 +12,9 @@ import {
   getTestimonialsForProperty,
   propertyTypeLabel,
   provinceLabel,
-  NODE_MAP_COORDINATES,
+  nodeCoordinates,
+  getWording,
+  fill,
 } from "@/lib/content";
 import { getEntry } from "astro:content";
 import { Section } from "@/components/custom/section";
@@ -19,6 +24,7 @@ import {
 } from "@/components/custom/property-gallery";
 import { PropertyDetail } from "@/components/custom/property-detail";
 
+const w = await getWording();
 export const prerender = true;
 
 export async function getStaticPaths() {
@@ -36,6 +42,8 @@ const { essentials, facilities, nearbyConvenience, perfectFor } =
 const testimonials = await getTestimonialsForProperty(property.id);
 const seo = property.data.seo;
 const businessNode = await getEntry(property.data.businessNode);
+const nodePin = nodeCoordinates(businessNode);
+const messages = w.messages;
 
 // Cast: seoFields() in content.config.ts types image() as ZodTypeAny, which
 // erases ImageMetadata from the inferred schema. The runtime value is one.
@@ -114,10 +122,14 @@ const slides: PropertyGallerySlide[] = await Promise.all(
 ---
 
 <Layout
-  title={seo?.title || `${property.data.name} | ACOSA`}
+  title={seo?.title ||
+    fill(w.propertyPage.fallbackTitle, { property: property.data.name })}
   description={seo?.description ||
     property.data.shortDescription ||
-    `${propertyTypeLabel(property.data.propertyType)} business accommodation at ${property.data.name}.`}
+    fill(w.propertyPage.fallbackDescription, {
+      type: propertyTypeLabel(property.data.propertyType),
+      property: property.data.name,
+    })}
   ogImage={ogImageUrl}
   jsonLd={propertySchema}
 >
@@ -128,18 +140,19 @@ const slides: PropertyGallerySlide[] = await Promise.all(
     containerClassName="relative"
   >
     <nav
-      aria-label="Breadcrumb"
+      aria-label={w.screenReader.breadcrumb}
       class="type-small mb-5 flex flex-wrap items-center gap-2"
     >
       <a
         href="/properties"
         class="text-muted-foreground hover:text-foreground no-underline"
-        >Properties</a
+        >{w.propertyPage.breadcrumbProperties}</a
       >
       <span aria-hidden="true">/</span>
       <span class="text-foreground">{property.data.name}</span>
     </nav>
     <PropertyGallery
+      wording={wordingFor(w, "propertyPage", "screenReader")}
       client:load
       slides={slides}
       propertyName={property.data.name}
@@ -151,6 +164,7 @@ const slides: PropertyGallerySlide[] = await Promise.all(
     className="pt-10 pb-16 md:pt-14 md:pb-24 lg:pt-16 lg:pb-28"
   >
     <PropertyDetail
+      wording={wordingFor(w, "propertyPage", "cards", "screenReader")}
       property={{
         id: property.id,
         name: property.data.name,
@@ -165,29 +179,36 @@ const slides: PropertyGallerySlide[] = await Promise.all(
         phone: property.data.contact.phone,
         email: property.data.contact.email,
         website: property.data.contact.website ?? undefined,
-        mapPin: NODE_MAP_COORDINATES[property.data.businessNode.id]
+        whatsappMessage: propertyEnquiryWhatsappMessage(
+          property.data.name,
+          messages.propertyWhatsappMessage,
+        ),
+        emailSubject: fill(messages.propertyEmailSubject, {
+          property: property.data.name,
+        }),
+        mapPin: nodePin
           ? {
-              longitude: NODE_MAP_COORDINATES[property.data.businessNode.id][0],
-              latitude: NODE_MAP_COORDINATES[property.data.businessNode.id][1],
+              longitude: nodePin[0],
+              latitude: nodePin[1],
               label: businessNode?.data.name,
             }
           : undefined,
       }}
       essentials={essentials.map((tag) => ({
         name: tag.data.name,
-        icon: tag.data.icon,
+        ...tagIconFields(tag.data.icon),
       }))}
       perfectFor={perfectFor.map((tag) => ({
         name: tag.data.name,
-        icon: tag.data.icon,
+        ...tagIconFields(tag.data.icon),
       }))}
       facilities={facilities.map((tag) => ({
         name: tag.data.name,
-        icon: tag.data.icon,
+        ...tagIconFields(tag.data.icon),
       }))}
       nearby={nearbyConvenience.map((tag) => ({
         name: tag.data.name,
-        icon: tag.data.icon,
+        ...tagIconFields(tag.data.icon),
       }))}
       testimonials={testimonials.map((testimonial) => ({
         reviewer: testimonial.data.reviewer,
