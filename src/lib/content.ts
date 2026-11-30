@@ -21,19 +21,7 @@ export function propertyTypeLabel(slug: string): string {
 
 /** All published properties (drafts excluded). Use this everywhere on the public site. */
 export async function getPublishedProperties(): Promise<Property[]> {
-  const properties = await getCollection(
-    "properties",
-    ({ data }) => data.published,
-  );
-  const eligibleProperties = await Promise.all(
-    properties.map(async (property) => {
-      const businessNode = await getEntry(property.data.businessNode);
-      return businessNode?.data.published ? property : null;
-    }),
-  );
-  return eligibleProperties.filter(
-    (property): property is Property => property !== null,
-  );
+  return getCollection("properties", ({ data }) => data.published);
 }
 
 export async function getFeaturedProperties(): Promise<Property[]> {
@@ -105,8 +93,8 @@ export async function buildPropertyListingItems(
         province: property.data.province,
         provinceLabel: provinceLabel(property.data.province),
         businessNode: property.data.businessNode.id,
-        businessNodeLabel:
-          businessNode?.data.name ?? property.data.businessNode.id,
+        // Empty when the node was deleted, so cards show only the province.
+        businessNodeLabel: businessNode?.data.name ?? "",
         locationAddress: property.data.location.address,
         propertyType: property.data.propertyType,
         propertyTypeLabel: propertyTypeLabel(property.data.propertyType),

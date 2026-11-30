@@ -100,10 +100,12 @@ export const PropertySearch = ({
     () =>
       uniqueOptions([
         ...businessNodes.map((node): [string, string] => [node.id, node.name]),
-        ...items.map((item): [string, string] => [
-          item.businessNode,
-          item.businessNodeLabel,
-        ]),
+        ...items
+          .filter((item) => item.businessNodeLabel)
+          .map((item): [string, string] => [
+            item.businessNode,
+            item.businessNodeLabel,
+          ]),
       ]),
     [businessNodes, items],
   );
