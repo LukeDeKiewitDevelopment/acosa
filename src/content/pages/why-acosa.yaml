@@ -3,7 +3,7 @@ hero:
   heading: Business accommodation shouldn't be a guessing game.
   body: >-
     A beautiful room doesn't necessarily make a property practical for someone travelling for work. ACOSA looks beyond the photographs to help corporate travellers discover independent accommodation selected with the realities of business travel in mind.
-  image: ../../assets/images/pages/why-acosa/hero.png
+  image: ../../assets/images/pages/why-acosa/hero/image.png
   cta:
     label: Find Accommodation
     link: /business-nodes
@@ -11,7 +11,7 @@ hero:
 experienceSection:
   eyebrow: BUILT FROM HOSPITALITY EXPERIENCE
   heading: More than 20 years of seeing what makes a stay work.
-  image: ../../assets/images/pages/why-acosa/experience-20-years.png
+  image: ../../assets/images/pages/why-acosa/experienceSection/image.png
   body: >-
     ACOSA grew from more than two decades of hands-on experience across guesthouses, lodges, hospitality management and consulting.
 
@@ -26,7 +26,7 @@ curationSection:
   heading: Someone has looked beyond the photographs.
   body: >-
     ACOSA isn't trying to list every accommodation establishment. Properties are reviewed before acceptance, with attention to practical factors that can influence a business stay.
-  image: ../../assets/images/pages/why-acosa/curation.png
+  image: ../../assets/images/pages/why-acosa/curationSection/image.png
   factorsInclude:
     - reliable high-speed WiFi
     - practical workspace
@@ -43,7 +43,7 @@ curationSection:
 
 approvedSection:
   heading: What does ACOSA Approved mean?
-  image: ../../assets/images/pages/why-acosa/approved-garden.png
+  image: ../../assets/images/pages/why-acosa/approvedSection/image.png
   body: >-
     ACOSA Approved indicates that a property has been reviewed by ACOSA and considered suitable for business travellers according to ACOSA's accommodation criteria. It is a curated suitability designation, not a formal industry certification.
 
@@ -56,7 +56,7 @@ outcomeSection:
   heading: Accommodation that understands why you're travelling.
   body: >-
     The right business stay supports the whole trip — from getting work done and leaving early when necessary to returning somewhere comfortable at the end of the day.
-  image: ../../assets/images/pages/acosa-library/ACOSA_12_Practical_Business_Stay.png
+  image: ../../assets/images/pages/why-acosa/outcomeSection/image.png
   cta:
     label: Find Your Stay
     link: /business-nodes

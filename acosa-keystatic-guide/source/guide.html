@@ -34,6 +34,8 @@ b, strong { font-weight: 600; }
 .rule { width: 22mm; height: 1.4mm; background: #d58d05; border-radius: 1mm; margin: 0 0 4mm; }
 .lead { font-size: 12.5pt; margin-bottom: 4mm; }
 section.pg { break-before: page; }
+section.pg.flow { break-before: auto; margin-top: 9mm; }
+h1, .rule { break-after: avoid; }
 a { color: #050a3c; }
 
 /* cover */
@@ -97,6 +99,7 @@ table.ref th { text-align: left; font: 700 11pt Montserrat; color: #050a3c; back
 table.ref td { vertical-align: top; padding: 1.6mm 2.5mm; border-bottom: 0.3mm solid #dbd3c9; background: #ffffff; }
 table.ref td:first-child { width: 36%; font-weight: 600; }
 table.ref tr { break-inside: avoid; }
+table.ref tr:first-child, h2, h3 { break-after: avoid; }
 h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 .toc li { padding: 0.55mm 0; font-size: 10.5pt; line-height: 1.3; }
 </style>
@@ -118,35 +121,37 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <div class="rule"></div>
   <ul class="toc">
     <li><a href="#start"><span class="n">1</span><span class="label">Start here</span></a></li>
-    <li><a href="#how"><span class="n">2</span><span class="label">How the website works</span></a></li>
+    <li><a href="#how"><span class="n">2</span><span class="label">How Keystatic works</span></a></li>
     <li><a href="#login"><span class="n">3</span><span class="label">Log in and log out</span></a></li>
     <li><a href="#around"><span class="n">4</span><span class="label">Find your way around</span></a></li>
     <li><a href="#saving"><span class="n">5</span><span class="label">Saving and going live</span></a></li>
-    <li><a href="#stops"><span class="n">6</span><span class="label">Boxes you must fill in</span></a></li>
-    <li><a href="#topbar"><span class="n">7</span><span class="label">The buttons at the top of an entry</span></a></li>
-    <li><a href="#lists"><span class="n">8</span><span class="label">Working with lists</span></a></li>
-    <li><a href="#richtext"><span class="n">9</span><span class="label">Long text and the formatting toolbar</span></a></li>
-    <li><a href="#change1"><span class="n">10</span><span class="label">Change a property: words and contact details</span></a></li>
-    <li><a href="#change2"><span class="n">11</span><span class="label">Change a property: photos and tags</span></a></li>
-    <li><a href="#propref"><span class="n">12</span><span class="label">Property: every box explained</span></a></li>
-    <li><a href="#addprop"><span class="n">13</span><span class="label">Add a new property</span></a></li>
-    <li><a href="#hide"><span class="n">14</span><span class="label">Hide or delete</span></a></li>
-    <li><a href="#nodes"><span class="n">15</span><span class="label">Business nodes</span></a></li>
-    <li><a href="#testimonials"><span class="n">16</span><span class="label">Testimonials</span></a></li>
-    <li><a href="#tags"><span class="n">17</span><span class="label">Tags and tag icons</span></a></li>
-    <li><a href="#photos"><span class="n">18</span><span class="label">Photos, image rules and SEO</span></a></li>
-    <li><a href="#pages"><span class="n">19</span><span class="label">Website pages: how they work</span></a></li>
-    <li><a href="#home"><span class="n">20</span><span class="label">Home Page</span></a></li>
-    <li><a href="#why"><span class="n">21</span><span class="label">Why ACOSA Page and For Companies Page</span></a></li>
-    <li><a href="#lyp"><span class="n">22</span><span class="label">List Your Property Page</span></a></li>
-    <li><a href="#contactpage"><span class="n">23</span><span class="label">Contact Page</span></a></li>
-    <li><a href="#legal"><span class="n">24</span><span class="label">Terms &amp; Conditions and Privacy Policy</span></a></li>
-    <li><a href="#settings1"><span class="n">25</span><span class="label">Site Settings: menu, footer, logos and contact details</span></a></li>
-    <li><a href="#settings2"><span class="n">26</span><span class="label">Site Settings: directory pages and interface wording</span></a></li>
-    <li><a href="#wording"><span class="n">27</span><span class="label">Website wording</span></a></li>
-    <li><a href="#notcms"><span class="n">28</span><span class="label">What the editor does not control</span></a></li>
-    <li><a href="#wrong"><span class="n">29</span><span class="label">If something goes wrong</span></a></li>
-    <li><a href="#cheat"><span class="n">30</span><span class="label">Quick reference</span></a></li>
+    <li><a href="#first"><span class="n">6</span><span class="label">Your first change</span></a></li>
+    <li><a href="#stops"><span class="n">7</span><span class="label">Boxes you must fill in</span></a></li>
+    <li><a href="#topbar"><span class="n">8</span><span class="label">The buttons at the top of an entry</span></a></li>
+    <li><a href="#lists"><span class="n">9</span><span class="label">Working with lists</span></a></li>
+    <li><a href="#richtext"><span class="n">10</span><span class="label">Long text and the formatting toolbar</span></a></li>
+    <li><a href="#change1"><span class="n">11</span><span class="label">Change a property: words and contact details</span></a></li>
+    <li><a href="#change2"><span class="n">12</span><span class="label">Change a property: photos and tags</span></a></li>
+    <li><a href="#propref"><span class="n">13</span><span class="label">Property: every box explained</span></a></li>
+    <li><a href="#addprop"><span class="n">14</span><span class="label">Add a new property</span></a></li>
+    <li><a href="#hide"><span class="n">15</span><span class="label">Hide or delete</span></a></li>
+    <li><a href="#nodes"><span class="n">16</span><span class="label">Business nodes</span></a></li>
+    <li><a href="#testimonials"><span class="n">17</span><span class="label">Testimonials</span></a></li>
+    <li><a href="#tags"><span class="n">18</span><span class="label">Tags and tag icons</span></a></li>
+    <li><a href="#photos"><span class="n">19</span><span class="label">Photos, image rules and SEO</span></a></li>
+    <li><a href="#pages"><span class="n">20</span><span class="label">Website pages: how they work</span></a></li>
+    <li><a href="#home"><span class="n">21</span><span class="label">Home Page</span></a></li>
+    <li><a href="#why"><span class="n">22</span><span class="label">Why ACOSA Page and For Companies Page</span></a></li>
+    <li><a href="#lyp"><span class="n">23</span><span class="label">List Your Property Page</span></a></li>
+    <li><a href="#contactpage"><span class="n">24</span><span class="label">Contact Page</span></a></li>
+    <li><a href="#legal"><span class="n">25</span><span class="label">Terms &amp; Conditions and Privacy Policy</span></a></li>
+    <li><a href="#settings1"><span class="n">26</span><span class="label">Site Settings: menu, footer, logos and contact details</span></a></li>
+    <li><a href="#settings2"><span class="n">27</span><span class="label">Site Settings: directory pages and interface wording</span></a></li>
+    <li><a href="#wording"><span class="n">28</span><span class="label">Website wording</span></a></li>
+    <li><a href="#notcms"><span class="n">29</span><span class="label">What the editor does not control</span></a></li>
+    <li><a href="#wrong"><span class="n">30</span><span class="label">If something goes wrong</span></a></li>
+    <li><a href="#words"><span class="n">31</span><span class="label">Words you will see</span></a></li>
+    <li><a href="#cheat"><span class="n">32</span><span class="label">Quick reference</span></a></li>
   </ul>
 </section>
 
@@ -155,6 +160,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <div class="rule"></div>
   <p class="lead">The ACOSA editor is where you run the ACOSA website: the words, photos, properties, business nodes, reviews, menus and footer. Its name is <b>Keystatic</b>. It holds content only, so you cannot change the design or the code from here.</p>
   <p>Everything on the website is yours to add, change, hide or delete. This guide shows how, and explains every box on every screen.</p>
+  <p><b>Where to begin:</b> read "How Keystatic works" (page <a class="pref" href="#how"></a>), then try "Your first change" (page <a class="pref" href="#first"></a>). Words you don't know are explained on page <a class="pref" href="#words"></a>.</p>
   <h2>Six things to know</h2>
   <ol class="rules">
     <li><b>Save makes it live.</b> Click <b>Save</b> when you finish. Visitors see the change about three minutes later.</li>
@@ -167,30 +173,41 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="how">
-  <h1>2. How the website works</h1>
+  <h1>2. How Keystatic works</h1>
   <div class="rule"></div>
-  <p class="lead">You don't need to understand the technology, but knowing what happens behind the scenes makes everything else in this guide easier.</p>
-  <h2>Three kinds of content</h2>
-  <ul>
-    <li><b>Entries</b>: properties, business nodes, testimonials and tags. These are lists: you can add, change, hide and delete them.</li>
-    <li><b>Pages</b>: Home, Why ACOSA, For Companies, List Your Property and Contact. The pages always exist; you change their words and photos.</li>
-    <li><b>Site Settings</b>: things that appear on every page, such as the top menu, footer, logos and ACOSA's contact details.</li>
-    <li><b>Website wording</b> (under Settings): the fixed wording, such as button names, small headings, photo descriptions and the pre-written emails and WhatsApp messages (page <a class="pref" href="#wording"></a>).</li>
-  </ul>
+  <p class="lead">You don't need to understand the technology. These few ideas explain what happens when you work in the editor, and they make the rest of this guide easier.</p>
+  <h2>What Keystatic is</h2>
+  <p><b>Keystatic</b> is the editor: the screens where you type words and choose photos. It does not hold the website itself. When you save, Keystatic hands your words and photos to the website, and the website updates itself.</p>
+  <h2>Where your content is kept</h2>
+  <p>Everything you write is kept as files, in the same place as the website's code. That place keeps a full history of every change: what was saved, and when. The history is how Luke can bring back something deleted by mistake.</p>
   <h2>What happens when you click Save</h2>
   <ol class="steps">
-    <li>The editor stores your change together with the website's files. Every change is kept in a history, which is how Luke can restore something deleted by mistake.</li>
-    <li>The website notices the change and rebuilds itself. This takes about a minute.</li>
+    <li>Keystatic stores your change with the website's files and adds it to the history.</li>
+    <li>The website notices the change and rebuilds itself.</li>
     <li>About three minutes after you clicked <b>Save</b>, visitors see the new version.</li>
     <li>If the rebuild ever fails, visitors keep seeing the last version that worked, and your change does not appear. Nothing breaks for visitors.</li>
   </ol>
+  <p>There is no preview and no second publish step. A save on a published entry or on a page goes straight to the website, so read your change before you click <b>Save</b>.</p>
+  <h2>Your login: Keystatic Cloud</h2>
+  <p>You sign in through <b>Keystatic Cloud</b>. It checks who you are and lets your saves reach the website's files. The account is yours alone, so do not share it.</p>
+  <h2>main</h2>
+  <p>The box at the top left of the editor says <b>main</b>. This is the copy of the content that the live website uses. Always leave it on <b>main</b>.</p>
+  <h2>Entries and pages</h2>
+  <ul>
+    <li><b>Entries</b>: properties, business nodes, testimonials and tags. These are lists: you can add, change, hide and delete them.</li>
+    <li><b>Pages</b>: Home, Why ACOSA, For Companies, List Your Property, Contact, Terms &amp; Conditions and Privacy Policy. The pages always exist; you change their words and photos.</li>
+    <li><b>Site Settings</b>: things that appear on every page, such as the top menu, footer, logos and ACOSA's contact details.</li>
+    <li><b>Website wording</b> (under Settings): the fixed wording, such as button names, small headings, photo descriptions and the pre-written emails and WhatsApp messages (page <a class="pref" href="#wording"></a>).</li>
+  </ul>
+  <h2>Unsaved changes stay on your computer</h2>
+  <p>If you leave a screen without saving, your changes are kept only in this browser on this computer. They are not on the website, and nobody else can see them. Save before you close the browser or change computers.</p>
   <h2>Hidden versus deleted</h2>
   <p>An entry with <b>Published</b> unticked is stored safely but not shown to visitors. A deleted entry is removed from the editor. Hide first if you might want it back.</p>
   <h2>Photos</h2>
   <p>Photos you upload with <b>Choose file</b> are stored with the website's files. The website makes its own smaller copies for fast loading.</p>
 </section>
 
-<section class="pg" id="login">
+<section class="pg flow" id="login">
   <h1>3. Log in and log out</h1>
   <div class="rule"></div>
   <h2>Log in</h2>
@@ -240,7 +257,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <div class="rule"></div>
   <figure><img src="img/header.png" alt="The top of an edit screen with the Save button"></figure>
   <p><span class="k">1</span><b>Save</b> keeps your changes and sends them to the website. When you add something new, this button says <b>Create</b>.</p>
-  <p>If you have changes that are not saved yet, an <b>Unsaved</b> label shows at the top of the screen.</p>
+  <p>If you have changes that are not saved yet, an <b>Unsaved</b> label shows at the top of the screen. After you click <b>Save</b>, wait until the <b>Unsaved</b> label disappears before you leave the screen. A save can take several seconds.</p>
   <p>If you leave without saving, the editor keeps your changes on this computer. Next time you open the entry, a message says <b>Restored draft from … ago</b> and the <b>Unsaved</b> label shows. Click <b>Save</b> to keep them, or <b>Reset changes</b> to remove them.</p>
   <figure class="w80"><img src="img/v5-unsaved.png" alt="The Unsaved label next to the buttons at the top of an entry"></figure>
   <h2>When does a change go live?</h2>
@@ -256,8 +273,30 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   </ol>
 </section>
 
+<section class="pg" id="first">
+  <h1>6. Your first change</h1>
+  <div class="rule"></div>
+  <p class="lead">Try the editor in two parts. Part A changes nothing on the website. Part B makes one small real change.</p>
+  <h2>Part A: practise without saving</h2>
+  <ol class="steps">
+    <li>Click <b>Properties</b> in the menu on the left, then click any property to open it.</li>
+    <li>Click at the end of the text in <b>Short summary</b> and type a word. The <b>Unsaved</b> label appears at the top.</li>
+    <li>Click <b>Reset changes</b> at the top of the screen (page <a class="pref" href="#topbar"></a>). Your word disappears. Nothing was saved, and the website did not change.</li>
+  </ol>
+  <h2>Part B: make a real change</h2>
+  <ol class="steps">
+    <li>Open the property you want to change.</li>
+    <li>Make one small change, for example correct a spelling mistake in <b>Short summary</b>.</li>
+    <li>Click <b>Save</b>. Wait until the <b>Unsaved</b> label disappears.</li>
+    <li>Wait about three minutes. Open <b>www.acosa.co.za</b> in a new browser tab, refresh the page, find the property and check your change.</li>
+  </ol>
+  <h2>Practise safely on a hidden property</h2>
+  <p>To try bigger things, such as photos, tags or lists, make a practice property. Click <b>Properties</b>, then <b>Add</b>. Fill in the red-star boxes (page <a class="pref" href="#stops"></a>) and leave <b>Published live</b> unticked. Visitors never see it, so you can try anything on it. When you are finished, delete it (page <a class="pref" href="#hide"></a>).</p>
+  <div class="careful"><span class="t">Good to know</span>Do not practise on the website pages (Home, Contact and the others) or Site Settings. They have no Published box, so every save there goes straight to the website.</div>
+</section>
+
 <section class="pg" id="stops">
-  <h1>6. Boxes you must fill in</h1>
+  <h1>7. Boxes you must fill in</h1>
   <div class="rule"></div>
   <p class="lead">A box with a red star <b>*</b> next to its name must have something in it. The editor will not save until every red-star box is filled in.</p>
   <ul>
@@ -276,7 +315,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="topbar">
-  <h1>7. The buttons at the top of an entry</h1>
+  <h1>8. The buttons at the top of an entry</h1>
   <div class="rule"></div>
   <p>Properties, business nodes, testimonials and tags all have this row of buttons. Point at a button to see its name.</p>
   <figure><img src="img/header2.png" alt="The top bar of an entry with seven numbered buttons"></figure>
@@ -286,16 +325,16 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td><span class="k">2</span>Reset changes</td><td>Clears every change since your last save, straight away, without asking. Grey when there is nothing to clear.</td></tr>
     <tr><td><span class="k">3</span>Delete entry…</td><td>Deletes the entry for good, after you confirm. See page <a class="pref" href="#hide"></a>.</td></tr>
     <tr><td><span class="k">4</span>Copy entry</td><td>Copies everything in this entry. No message appears.</td></tr>
-    <tr><td><span class="k">5</span>Paste entry</td><td>Fills this entry with what you copied from another entry of the same kind. A message <b>Entry pasted</b> appears with an <b>Undo</b> button. Everything is copied, including the name and the <b>Published live</b> tick, so check those. Click <b>Save</b> (or <b>Create</b>) to keep it. If you see "Failed to paste because clipboard access was denied", allow it and refresh. <b>Chrome:</b> icon left of the web address, <b>Site settings</b>, <b>Clipboard</b>: <b>Allow</b>. <b>Edge:</b> lock icon, <b>Permissions for this site</b>, <b>Clipboard</b>: <b>Allow</b>.</td></tr>
+    <tr><td><span class="k">5</span>Paste entry</td><td>Fills this entry with what you copied from another entry of the same kind. A message <b>Entry pasted</b> appears with an <b>Undo</b> button. Everything is copied, including the name and the <b>Published live</b> tick, so check those. Click <b>Save</b> (or <b>Create</b>) to keep it. If you see "Failed to paste because clipboard access was denied", allow clipboard access for this website, then refresh the page. In Chrome: click the icon to the left of the web address, click <b>Site settings</b> and set <b>Clipboard</b> to <b>Allow</b>. In Edge: click the lock icon in the address bar, click <b>Permissions for this site</b> and set <b>Clipboard</b> to <b>Allow</b>.</td></tr>
     <tr><td><span class="k">6</span>Duplicate entry…</td><td>Opens a new entry already filled with a copy of this one. Change the name and details, then click <b>Create</b>. Click <b>Save</b> first: <b>Save and duplicate</b> does not save your changes.</td></tr>
     <tr><td><span class="k">7</span>… (more)</td><td><b>View on GitHub</b>: shows the technical file behind the entry. You do not need it.</td></tr>
   </table>
-  <div class="row"><div style="flex:0 0 80mm"><figure><img src="img/v5-savedup.png" alt="The Save and duplicate entry box"><figcaption>What <b>Duplicate entry…</b> shows when you have unsaved changes.</figcaption></figure></div><div><div class="tip"><span class="t">Tip</span><b>Duplicate entry…</b> is the quickest way to add a property that is similar to one you have. The copy also takes the name and the <b>Published live</b> tick. Change the name, click <b>Regenerate</b> next to <b>URL slug</b> (on a copy the slug does not follow the name), untick <b>Published live</b>, then change the photos, contact details and tags.</div></div></div>
+  <div class="tip"><span class="t">Tip</span><b>Duplicate entry…</b> is the quickest way to add a property that is similar to one you have. The copy also takes the name and the <b>Published live</b> tick. Change the name, click <b>Regenerate</b> next to <b>URL slug</b> (on a copy the slug does not follow the name), untick <b>Published live</b>, then change the photos, contact details and tags.</div>
   <p class="small">The pages and Site Settings have <b>Reset</b>, <b>Copy entry</b>, <b>Paste entry</b>, <b>View on GitHub</b> and <b>Save</b>. They cannot be deleted or duplicated.</p>
 </section>
 
-<section class="pg" id="lists">
-  <h1>8. Working with lists</h1>
+<section class="pg flow" id="lists">
+  <h1>9. Working with lists</h1>
   <div class="rule"></div>
   <p>Many boxes hold a list of items: gallery photos, tags on a property, business highlights, the top menu, footer links, social links, and the lists on the website pages (for example <b>Assessment Factors</b>, <b>Pricing</b> or <b>Contact Routes</b>). They all work the same way.</p>
   <figure><img src="img/listdemo.png" alt="A list of gallery photos with the Add button, the dots to drag and the bin icon"></figure>
@@ -311,8 +350,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <p>An empty list shows <b>Empty list</b> with "Add the first item to see it here."</p>
 </section>
 
-<section class="pg" id="richtext">
-  <h1>9. Long text and the formatting toolbar</h1>
+<section class="pg flow" id="richtext">
+  <h1>10. Long text and the formatting toolbar</h1>
   <div class="rule"></div>
   <p><b>Full property description</b> on a property and <b>Description</b> on a business node have a toolbar above the text. Click in the text, then use the buttons.</p>
   <figure><img src="img/toolbar3.png" alt="The formatting toolbar"></figure>
@@ -324,22 +363,22 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>T with a line</td><td><b>Clear formatting</b>: removes bold, italic and so on from the selected words.</td></tr>
     <tr><td>Two list buttons</td><td><b>Bullet list</b> and <b>Numbered list</b>.</td></tr>
     <tr><td>Short line</td><td><b>Divider</b>: a line across the text.</td></tr>
-    <tr><td>Chain (link)</td><td>Select some words, then click it. A box called <b>Add link</b> opens: type the web address in <b>Link</b> and click <b>Save</b>. Click linked words to see three small buttons: <b>Edit</b>, the web address, and <b>Unlink</b> (removes the link).</td></tr>
+    <tr><td>Chain (link)</td><td>Select some words, then click it. A box called <b>Add link</b> opens: type the web address in <b>Link</b>, for example www.acosa.co.za/contact or /contact, and click <b>Save</b>. Click linked words to see three small buttons: <b>Edit</b>, the web address, and <b>Unlink</b> (removes the link).</td></tr>
     <tr><td>Quote marks</td><td><b>Quote</b>: shows the text as a quotation.</td></tr>
     <tr><td>&lt;&gt; (second one)</td><td><b>Code block</b>. You will not need it.</td></tr>
-    <tr><td>Grid</td><td><b>Table</b>: adds a table.</td></tr>
-    <tr><td>Picture</td><td><b>Image</b>: adds a photo inside the text.</td></tr>
+    <tr><td>Grid</td><td><b>Table</b>: adds a table with a heading row. Click into each cell to type; the Tab key does not move between cells. Click the small arrow in a cell for <b>Delete row</b>, <b>Delete column</b>, <b>Insert row below</b> and <b>Insert column right</b>.</td></tr>
+    <tr><td>Picture</td><td><b>Image</b>: adds a photo inside the text. Click the photo, then the first small button under it: a box called <b>Image details</b> opens, where you type its <b>Alt text</b>.</td></tr>
   </table>
   <div class="row" style="justify-content:flex-start"><figure style="flex:0 0 90mm"><img src="img/v5-addlink.png" alt="The Add link box with Text and Link"></figure><figure style="flex:0 0 80mm"><img src="img/v5-unlink.png" alt="The three buttons on a link, with Unlink showing"></figure></div>
-  <div class="tip"><span class="t">Tip</span>Photos inside the text show full width on the page. Click a photo, then the first small button under it, to add its <b>Alt text</b>. Tables, lists and quotes all show neatly on the website. On a phone, a wide table can be swiped sideways.</div></div>
+  <div class="tip"><span class="t">Tip</span>Photos inside the text show full width on the page. Tables, lists and quotes all show neatly on the website. On a phone, a wide table can be swiped sideways.</div></div>
 </section>
 
-<section class="pg" id="change1">
-  <h1>10. Change a property: words and contact details</h1>
+<section class="pg flow" id="change1">
+  <h1>11. Change a property: words and contact details</h1>
   <div class="rule"></div>
   <ol class="steps">
     <li>Click <b>Properties</b> in the menu on the left.</li>
-    <li>Find the property. The list shows the web address ending, for example <b>menlyn-boutique-hotel</b>. Type part of the name in the <b>Search</b> box <span class="k">1</span> to filter the list.</li>
+    <li>Find the property. The list shows the web address ending, for example <b>menlyn-boutique-hotel</b>. Type one word of that ending, for example <b>pitzer</b>, in the <b>Search</b> box <span class="k">1</span>. The full name with spaces finds nothing.</li>
   </ol>
   <figure><img src="img/proplist2.png" alt="The Properties list with the Search box and the Add button"></figure>
   <ol class="steps" style="counter-reset: s 2">
@@ -354,8 +393,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <figure><img src="img/contact3.png" alt="The Contact Details boxes of a property"></figure>
 </section>
 
-<section class="pg" id="change2">
-  <h1>11. Change a property: photos and tags</h1>
+<section class="pg flow" id="change2">
+  <h1>12. Change a property: photos and tags</h1>
   <div class="rule"></div>
   <h2>The main photo</h2>
   <p>Scroll to <b>Main hero image</b>. Click <b>Choose file</b> <span class="k">1</span> to pick a new photo from your computer. Then write one sentence in <b>Hero image alt text</b> <span class="k">2</span> that says what is in the photo.</p>
@@ -378,7 +417,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="propref">
-  <h1>12. Property: every box explained</h1>
+  <h1>13. Property: every box explained</h1>
   <div class="rule"></div>
   <p>A red star <b>*</b> means the box must be filled in before the editor will save (page <a class="pref" href="#stops"></a>).</p>
   <table class="ref">
@@ -405,13 +444,13 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>WhatsApp Number *</td><td>Powers the WhatsApp button on the property page. Digits only, for example 27721234567.</td></tr>
     <tr><td>Website</td><td>A link on the property page. Paste the full address, or leave it empty. If you leave out https://, the website adds it.</td></tr>
     <tr><td>Street Address</td><td>Shown in the location part of the property page, and searchable.</td></tr>
-    <tr><td>Google Maps Link</td><td>A map link on the property page. Must be a full address, or empty. In Google Maps: <b>Share</b>, then <b>Copy link</b>.</td></tr>
+    <tr><td>Google Maps Link</td><td>A map link on the property page. In Google Maps: <b>Share</b>, then <b>Copy link</b>, and paste it here. Leave it empty for no link.</td></tr>
     <tr><td>SEO</td><td><b>Page title</b> (if empty: "Property name | ACOSA"), <b>Meta description</b> and <b>Social share image</b>. See page <a class="pref" href="#photos"></a>.</td></tr>
   </table>
 </section>
 
 <section class="pg" id="addprop">
-  <h1>13. Add a new property</h1>
+  <h1>14. Add a new property</h1>
   <div class="rule"></div>
   <div class="tip"><span class="t">Before you start</span>Every property needs a business node. If the area is new, add the business node first (page <a class="pref" href="#nodes" style="color:#fff"></a>). To start from a similar property, open it and use <b>Duplicate entry…</b> (page <a class="pref" href="#topbar" style="color:#fff"></a>). A copy keeps the <b>Published live</b> tick, so untick it while you work.</div>
   <figure><img src="img/newprop.png" alt="The new property screen with the Create button and the Published live box unticked"></figure>
@@ -431,7 +470,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="hide">
-  <h1>14. Hide or delete</h1>
+  <h1>15. Hide or delete</h1>
   <div class="rule"></div>
   <h2>Hide it (you can bring it back)</h2>
   <p>For properties, business nodes and testimonials:</p>
@@ -462,7 +501,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="nodes">
-  <h1>15. Business nodes</h1>
+  <h1>16. Business nodes</h1>
   <div class="rule"></div>
   <p>A business node is a business district, for example Sandton or Umhlanga, with its own page listing its published properties. <b>Add a node:</b> <b>Business Nodes</b>, <b>Add</b>, fill in the boxes with <b>Published</b> unticked, <b>Create</b>. Tick <b>Published</b> and <b>Save</b> when it is ready.</p>
   <table class="ref">
@@ -484,7 +523,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="testimonials">
-  <h1>16. Testimonials</h1>
+  <h1>17. Testimonials</h1>
   <div class="rule"></div>
   <p>Testimonials are reviews. They show only on the property page of the property they are linked to. Click <b>Testimonials</b>, then <b>Add</b> for a new one, or click a name to change one.</p>
   <figure><img src="img/testi2.png" alt="A testimonial edit screen with Review, Rating, Property, Review Type and Published"></figure>
@@ -501,7 +540,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="tags">
-  <h1>17. Tags and tag icons</h1>
+  <h1>18. Tags and tag icons</h1>
   <div class="rule"></div>
   <p>Tags are shared labels. Changing a tag's <b>Name</b> or <b>Icon</b> changes it on every property that has it. Do not change its <b>Slug</b> or click <b>Regenerate</b>: every property loses the tag and you must add it to each one again. There are four groups: <b>Business Traveller Essentials</b>, <b>Facilities</b>, <b>Nearby Convenience</b> and <b>Perfect For</b>.</p>
   <h2>Add a tag</h2>
@@ -516,18 +555,18 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <figure><img src="img/tagedit.png" alt="A tag edit screen with Name, Slug and Icon"></figure>
 </section>
 
-<section class="pg" id="photos">
-  <h1>18. Photos, image rules and SEO</h1>
+<section class="pg flow" id="photos">
+  <h1>19. Photos, image rules and SEO</h1>
   <div class="rule"></div>
   <ul>
-    <li><b>Main photos and gallery photos:</b> landscape (wider than tall), at least 1600 by 900 pixels, JPG, PNG or WebP. Keep each file under 2 MB: the website makes its own smaller copies.</li>
+    <li><b>Main photos and gallery photos:</b> landscape (wider than tall), at least 1600 by 900 pixels, JPG, PNG or WebP. Keep each file under 2 MB: the website makes its own smaller copies. If a photo is bigger, make it smaller with Squoosh first (below).</li>
     <li><b>Social share image:</b> 1200 by 630 pixels.</li>
     <li><b>Logos:</b> SVG or PNG with a see-through background.</li>
     <li><b>Alt text:</b> one plain sentence that describes the photo, for example: <i>Reception area of Menlyn Boutique Hotel, Pretoria</i>.</li>
     <li><b>Choose file</b> picks a photo from your computer. <b>Remove</b> takes the photo away from that box. Main hero images and logos must always have a photo.</li>
   </ul>
   <h2>The SEO part</h2>
-  <p>Properties, business nodes and the five pages have an <b>SEO</b> part at the bottom. It controls how the page looks in Google and when the link is shared.</p>
+  <p>Properties, business nodes and the pages have an <b>SEO</b> part at the bottom (on Terms and Privacy: <b>Page title</b> and <b>Meta description</b> only). The two directory pages have theirs in Site Settings (page <a class="pref" href="#settings2"></a>). It controls how the page looks in Google and when the link is shared.</p>
   <figure><img src="img/seo2.png" alt="The SEO part with Page title, Meta description and Social share image"></figure>
   <table class="ref">
     <tr><th>Box</th><th>What it does</th></tr>
@@ -535,10 +574,27 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Meta description</td><td>The text under the title in Google and link previews. 120 to 160 characters.</td></tr>
     <tr><td>Social share image</td><td>The picture shown when the link is shared on WhatsApp, LinkedIn and so on.</td></tr>
   </table>
+  <h2>Make a photo smaller with Squoosh</h2>
+  <p>Squoosh is a free website made by Google. The photo stays on your computer: it is not sent anywhere. It works on one photo at a time.</p>
+  <div class="row">
+    <div>
+  <ol class="steps">
+    <li>Go to <b>squoosh.app</b> in your browser.</li>
+    <li>Drag the photo onto the pink circle. Or click the picture icon in the circle, choose the photo and click <b>Open</b>.</li>
+    <li>The photo opens with a panel on the right. Turn on <b>Resize</b> <span class="k">1</span>. The <b>Width</b> box <span class="k">2</span> now shows how wide the photo is.</li>
+    <li>If the width is more than 2400, click in the <b>Width</b> box, delete the number and type <b>2400</b>. The <b>Height</b> changes by itself. If the width is 2400 or less, turn <b>Resize</b> off again. Do not change any other setting.</li>
+    <li>Box <span class="k">3</span> shows the new file size. It must be under 2 MB (under 2000 kB).</li>
+    <li>Click the blue button at the bottom right <span class="k">4</span>. The smaller photo is saved on your computer, normally in the <b>Downloads</b> folder, as a .jpg file. Upload this new file in Keystatic.</li>
+    <li>For the next photo, click the <b>X</b> at the top left and start again.</li>
+  </ol>
+    </div>
+    <figure class="narrow" style="flex:0 0 55mm"><img src="img/squoosh.jpg" alt="Squoosh with a photo open: 1 Resize, 2 Width, 3 the new file size, 4 the download button"></figure>
+  </div>
+  <div class="careful"><span class="t">Two things to avoid</span>Do not click the download button at the bottom left: it saves the original, big photo. Do not use Squoosh for logos: the .jpg file it makes cannot have a see-through background.</div>
 </section>
 
-<section class="pg" id="pages">
-  <h1>19. Website pages: how they work</h1>
+<section class="pg flow" id="pages">
+  <h1>20. Website pages: how they work</h1>
   <div class="rule"></div>
   <p>Each page under <b>PAGES</b> is one long screen, split into parts with bold headings that match the parts of the page on the website, from top to bottom. <b>Hero</b> is the top of the page.</p>
   <table class="ref">
@@ -550,7 +606,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   </table>
   <h2>Buttons</h2>
   <figure><img src="img/homecta2.png" alt="A button on the Home Page with Button text and Destination"></figure>
-  <p>A button has two boxes. <b>Button text</b> or <b>Label</b> is what visitors read. <b>Destination</b> <span class="k">1</span> or <b>Link</b> is where it goes. Both must have something in them:</p>
+  <p>In the editor, buttons are often called <b>CTA</b>, <b>Primary CTA</b> or <b>Secondary CTA</b>. CTA means a button. A button has two boxes. <b>Button text</b> or <b>Label</b> is what visitors read. <b>Destination</b> <span class="k">1</span> or <b>Link</b> is where it goes. Both must have something in them:</p>
   <ul>
     <li>A page on the site: a site path such as <b>/contact</b>, <b>/properties</b>, <b>/business-nodes</b>, <b>/why-acosa</b>, <b>/for-companies</b> or <b>/list-your-property</b>.</li>
     <li><b>email</b>: opens an email to the <b>Enquiry Email</b> in Site Settings.</li>
@@ -558,8 +614,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   </ul>
 </section>
 
-<section class="pg" id="home">
-  <h1>20. Home Page</h1>
+<section class="pg flow" id="home">
+  <h1>21. Home Page</h1>
   <div class="rule"></div>
   <table class="ref">
     <tr><th>Part</th><th>Boxes</th></tr>
@@ -579,8 +635,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <figure><img src="img/home2.png" alt="The Home Page editor, Hero part"></figure>
 </section>
 
-<section class="pg" id="why">
-  <h1>21. Why ACOSA Page and For Companies Page</h1>
+<section class="pg flow" id="why">
+  <h1>22. Why ACOSA Page and For Companies Page</h1>
   <div class="rule"></div>
   <h2>Why ACOSA Page</h2>
   <table class="ref">
@@ -605,8 +661,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <p class="small">Lists work as on page <a class="pref" href="#lists"></a>. Buttons work as on page <a class="pref" href="#pages"></a>.</p>
 </section>
 
-<section class="pg" id="lyp">
-  <h1>22. List Your Property Page</h1>
+<section class="pg flow" id="lyp">
+  <h1>23. List Your Property Page</h1>
   <div class="rule"></div>
   <p>The page for property owners. There is no form on the website: the apply buttons open an email to the <b>Enquiry Email</b>, already filled in to ask ACOSA for the application form.</p>
   <table class="ref">
@@ -627,13 +683,13 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="contactpage">
-  <h1>23. Contact Page</h1>
+  <h1>24. Contact Page</h1>
   <div class="rule"></div>
   <table class="ref">
     <tr><th>Part</th><th>Boxes</th></tr>
     <tr><td>Hero</td><td>Eyebrow, Heading, Body, Hero Image. If the heading contains the word "help", that word is underlined in gold.</td></tr>
     <tr><td>Contact Routes</td><td>The ways to get in touch, for example "I need accommodation." Each route shows its <b>Title</b>, <b>Description</b>, <b>Details to include</b> (a list), <b>Note</b>, and a link made from <b>Learn more label</b> and <b>Learn more link</b>. <b>Number</b> only sets the order they appear in, 1 first. The icon is picked from the title: "list" or "property" shows a house, "company" or "team" a building, "accommodation" a bed, anything else a question mark.</td></tr>
-    <tr><td>Route buttons</td><td><b>CTA</b>, <b>Primary CTA</b> and <b>Secondary CTA</b> are <b>not shown on the website at the moment</b>, so leave them empty. If you do fill in a Label, also fill in its Link. The buttons under the routes take their wording from Site Settings, <b>Contact UI copy</b>.</td></tr>
+    <tr><td>Route buttons</td><td><b>CTA</b>, <b>Primary CTA</b> and <b>Secondary CTA</b> (each with Label, Link, WhatsApp Message and Email Subject) are <b>not shown on the website at the moment</b>, so leave them empty. If you do fill in a Label, also fill in its Link. The buttons under the routes take their wording from Site Settings, <b>Contact UI copy</b>.</td></tr>
     <tr><td>Footer</td><td><b>Not used by the website.</b> The footer on every page comes from Site Settings (page <a class="pref" href="#settings1"></a>).</td></tr>
     <tr><td>SEO</td><td>Page title, Meta description, Social share image.</td></tr>
   </table>
@@ -642,7 +698,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="legal">
-  <h1>24. Terms &amp; Conditions and Privacy Policy</h1>
+  <h1>25. Terms &amp; Conditions and Privacy Policy</h1>
   <div class="rule"></div>
   <p>Both pages are under <b>PAGES</b>: <b>Terms &amp; Conditions Page</b> and <b>Privacy Policy Page</b>. The page text works like a long description (page <a class="pref" href="#richtext"></a>): use <b>Heading 2</b> for each numbered part and <b>Heading 3</b> for smaller headings inside a part.</p>
   <table class="ref">
@@ -657,7 +713,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
 </section>
 
 <section class="pg" id="settings1">
-  <h1>25. Site Settings: menu, footer, logos and contact details</h1>
+  <h1>26. Site Settings: menu, footer, logos and contact details</h1>
   <div class="rule"></div>
   <p>Site Settings holds what shows on every page. A change here shows across the whole website, so check a few pages after you save.</p>
   <table class="ref">
@@ -673,10 +729,11 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   </table>
   <p class="small">The footer also shows "© year ACOSA. All rights reserved." by itself; the year updates automatically.</p>
 
+  <div class="row"><figure style="flex:0 0 112mm"><img src="img/v5-navitem.png" alt="Edit item box for a menu item, with Navigation label, Destination and Dropdown items"></figure><p style="flex:1;margin:0"><b>Main navigation</b>: click a menu item to change it. <b>Dropdown items</b> adds a drop-down list under it.</p></div>
 </section>
 
-<section class="pg" id="settings2">
-  <h1>26. Site Settings: directory pages and interface wording</h1>
+<section class="pg flow" id="settings2">
+  <h1>27. Site Settings: directory pages and interface wording</h1>
   <div class="rule"></div>
   <h2>Directory Page Content</h2>
   <p>The words and photos on the two directory pages, which list all nodes and all properties.</p>
@@ -685,15 +742,14 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Business Nodes Directory (the /business-nodes page)</td><td>Page title and meta description (for Google), hero heading, hero body, hero eyebrow, hero image, hero button and its link, section eyebrow and heading, and the assistance section (eyebrow, heading, body, image).</td></tr>
     <tr><td>Properties Directory (the /properties page)</td><td>Page title and meta description, page heading, page introduction, hero eyebrow, region label, the two in-page menu labels, and the network section (eyebrow, heading, body, image, button label and link).</td></tr>
   </table>
+  <figure><img src="img/ssdir.png" alt="The Directory Page Content part of Site Settings"></figure>
   <h2>Editable interface copy</h2>
   <p>Short labels used inside pages: the small in-page menus that jump to parts of a page, and some button and heading wording. They are grouped by page: <b>Home UI copy</b>, <b>Business nodes UI copy</b>, <b>Properties UI copy</b>, <b>For companies UI copy</b>, <b>List your property UI copy</b> and <b>Contact UI copy</b>. Each box is named after the label it controls, for example <b>Featured stays nav</b> or <b>WhatsApp CTA</b>. <b>Search nav</b> and <b>Network nav</b> under Properties UI copy are not used; the Properties page takes those labels from <b>Properties Directory</b>. All other fixed wording is in <b>Website wording</b> (page <a class="pref" href="#wording"></a>).</p>
   
-  <div class="row"><figure style="flex:0 0 112mm"><img src="img/v5-navitem.png" alt="Edit item box for a menu item, with Navigation label, Destination and Dropdown items"></figure><p style="flex:1;margin:0"><b>Main navigation</b> (page <a class="pref" href="#settings1"></a>): click a menu item to change it. <b>Dropdown items</b> adds a drop-down list under it.</p></div>
-  <figure><img src="img/ssdir.png" alt="The Directory Page Content part of Site Settings"></figure>
 </section>
 
-<section class="pg" id="wording">
-  <h1>27. Website wording</h1>
+<section class="pg flow" id="wording">
+  <h1>28. Website wording</h1>
   <div class="rule"></div>
   <div class="row"><p style="flex:1;margin:0"><b>Settings</b> &gt; <b>Website wording</b> holds the fixed wording the website uses: button names, small headings, notes, photo descriptions, the pre-written emails and WhatsApp messages, and labels for screen readers. Every box starts with the wording the website uses now. Change a box, click <b>Save</b>, and it changes everywhere it is used.</p></div>
   <figure style="width:158mm"><img src="img/v6-wording.png" alt="The top of Website wording, with the Emails and WhatsApp messages group"></figure>
@@ -710,8 +766,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <div class="careful"><span class="t">Good to know</span>Words in curly brackets, such as {property}, {node} or {count}, are filled in by the website. Keep them exactly as they are, brackets included. Some wording has two boxes, one for 1 and one for more than 1, for example "1 property" and "{count} properties". If you empty a box and save, the website goes back to the original wording. The box itself stays empty in the editor, which is normal.</div>
 </section>
 
-<section class="pg" id="notcms">
-  <h1>28. What the editor does not control</h1>
+<section class="pg flow" id="notcms">
+  <h1>29. What the editor does not control</h1>
   <div class="rule"></div>
   <p>These are part of the website's design and code. Changing them needs Luke.</p>
   <table class="ref">
@@ -723,8 +779,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   </table>
 </section>
 
-<section class="pg" id="wrong">
-  <h1>29. If something goes wrong</h1>
+<section class="pg flow" id="wrong">
+  <h1>30. If something goes wrong</h1>
   <div class="rule"></div>
   <h2>I made a mistake and have not saved yet</h2>
   <p>Click <b>Reset changes</b> (on pages and Site Settings: <b>Reset</b>) at the top of the screen. It clears everything since your last save.</p>
@@ -754,8 +810,31 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <div class="tip"><span class="t">Contact</span><span class="contact">Contact Luke, luke.dekiewit@yahoo.com, +27 73 878 2766</span></div>
 </section>
 
+<section class="pg flow" id="words">
+  <h1>31. Words you will see</h1>
+  <div class="rule"></div>
+  <table class="ref">
+    <tr><th>Word</th><th>What it means</th></tr>
+    <tr><td>Alt text</td><td>One plain sentence that says what is in a photo. Screen readers read it aloud, and Google uses it.</td></tr>
+    <tr><td>Business node</td><td>A business district, such as Sandton, with its own page listing its properties.</td></tr>
+    <tr><td>CTA</td><td>Short for "call to action". In the editor it means a button: its <b>Label</b> is the button text and its <b>Link</b> is where it goes.</td></tr>
+    <tr><td>Entry</td><td>One item in a list, such as one property, business node, review or tag.</td></tr>
+    <tr><td>Eyebrow</td><td>The small line of capital letters above a heading.</td></tr>
+    <tr><td>Hero</td><td>The big photo and heading at the top of a page.</td></tr>
+    <tr><td>Keystatic</td><td>The editor you use to change the website.</td></tr>
+    <tr><td>Keystatic Cloud</td><td>The service you sign in through. It lets your saves reach the website.</td></tr>
+    <tr><td>main</td><td>The copy of the content the live website uses. Always leave the box at the top left on <b>main</b>.</td></tr>
+    <tr><td>Meta description</td><td>The short text under the page title in Google results and link previews.</td></tr>
+    <tr><td>Published</td><td>The tick box that decides whether visitors can see an entry. On properties it is called <b>Published live</b>.</td></tr>
+    <tr><td>SEO</td><td>The part at the bottom of a screen that controls how the page looks in Google and when its link is shared.</td></tr>
+    <tr><td>Slug, URL slug</td><td>The end of a page's web address, for example <b>pitzer-suites</b>. Set it once.</td></tr>
+    <tr><td>Tag</td><td>A shared label, such as Reliable WiFi, that you attach to properties.</td></tr>
+    <tr><td>Unsaved</td><td>The label at the top of the screen that shows you have changes that are not saved yet.</td></tr>
+  </table>
+</section>
+
 <section class="pg" id="cheat">
-  <h1>30. Quick reference</h1>
+  <h1>32. Quick reference</h1>
   <div class="rule"></div>
   <div class="cols">
     <div>

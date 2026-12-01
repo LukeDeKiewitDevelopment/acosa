@@ -9,7 +9,7 @@ directoryCopy:
       options relevant to your destination rather than searching through
       hundreds of unrelated stays.
     heroEyebrow: FIND ACCOMMODATION BY LOCATION
-    heroImage: ../../assets/images/pages/business-nodes/hero.png
+    heroImage: ../../assets/images/pages/site-settings/directoryCopy/businessNodes/heroImage.png
     primaryCtaLabel: Explore Business Nodes
     primaryCtaLink: "#directory"
     directoryEyebrow: EXPLORE ACOSA'S BUSINESS NODES
@@ -19,7 +19,7 @@ directoryCopy:
     assistanceBody: >-
       Tell us where you need to be and what matters for your stay. ACOSA can
       help you explore suitable accommodation in the network.
-    assistanceImage: ../../assets/images/pages/acosa-library/ACOSA_06_Project_Team_Stay.png
+    assistanceImage: ../../assets/images/pages/site-settings/directoryCopy/businessNodes/assistanceImage.png
   properties:
     title: All Properties | ACOSA
     description: Browse vetted business accommodation properties across South Africa.
@@ -35,7 +35,7 @@ directoryCopy:
       We're building our accommodation network around quality, not simply
       quantity. New business nodes and carefully selected properties will be
       added as the ACOSA network expands.
-    networkImage: ../../assets/images/pages/business-nodes/south-africa-network.png
+    networkImage: ../../assets/images/pages/site-settings/directoryCopy/properties/networkImage.png
     networkCtaLabel: Explore Business Nodes
     networkCtaLink: /business-nodes
 uiCopy:

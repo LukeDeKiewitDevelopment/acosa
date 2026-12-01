@@ -1,7 +1,7 @@
 # ACOSA editor guide: claims and their sources
 
 Every statement in ACOSA-Editor-Guide.pdf about how the editor or website behaves, with where it was verified.
-Updated 1 Dec 2026, after testing every editor task on the live site (www.acosa.co.za/keystatic) on 30 Nov 2026.
+Updated 1 Dec 2026 (evening). Live editor tests on 30 Nov and 1 Dec 2026; page-photo tests in a local copy of the editor on 1 Dec.
 
 Sources: **Live** = done in the live editor and checked on GitHub and the live website. **Code** = this project's source (src/, keystatic.config.ts). **KS code** = node_modules/@keystatic/core 0.5.50. **Build** = local `astro build` of this project.
 
@@ -11,6 +11,8 @@ Sources: **Live** = done in the live editor and checked on GitHub and the live w
 | A failed rebuild keeps the last working version live | Not observed: no build failed during testing. Vercel behaviour, not seen in this project's logs. |
 | Typing a password at sign-in | Not tested on purpose (no passwords typed). |
 | Clipboard steps for Chrome and Edge | From Google and Microsoft support pages, not clicked in her browser. |
+| Shrinking a photo with Squoosh (squoosh.app): Resize, Width 2400, blue download button bottom right, saves a .jpg | Tested in the browser on 1 Dec 2026 with Squoosh's own sample photos (a .jpg and a .png): Height follows Width, the right-hand button saves a .jpg, defaults MozJPEG quality 75. Not tried on her computer. Squoosh says images never leave the device. |
+| Logos: Choose file and save | Choose file and Reset tested in the editor; never saved live. |
 | Keep photos under 2 MB | Advice. GitHub warns above 50 MiB and blocks above 100 MiB; no limit in this project's code. |
 
 ## Tested live (30 Nov 2026)
@@ -62,3 +64,21 @@ Sources: **Live** = done in the live editor and checked on GitHub and the live w
 | Light logo in top menu, dark logo in footer | Code: header.tsx, mobile-menu.tsx, footer.tsx |
 | Social icon chosen by platform name | Code: footer.tsx resolveSocialSlug |
 | Every field name and help text | keystatic.config.ts and Live |
+
+## Tested live (1 Dec 2026)
+| Guide claim | Result |
+|---|---|
+| Long text: link box (Text fills from the selected words), photo with Image details (File name, Alt text), table with heading row | Live: all showed on the property page |
+| Table: Tab does not move between cells; cell menu has Delete row, Delete column, Insert row below, Insert column right | Live |
+| List Search finds one word of the web-address ending, not the full name with spaces | Live: "pitzer" found, "Pitzer Suites" found nothing |
+| A slow save is lost if you leave before Unsaved disappears; the draft comes back | Live (For Companies) |
+| Feature on homepage, ACOSA Approved badge, published review with stars, tag icon, tag rename | Live |
+| Footer link, social link, directory wording, page button label, Pricing item, Contact route note save correctly | Live (GitHub commits checked). Saving pages broke the build because of the shared photo folder; undone by commit 10c6a57 |
+| Route buttons have Label, Link, WhatsApp Message and Email Subject | Live (Contact page) |
+
+## Verified in code and in a local copy (1 Dec 2026)
+| Claim | Source |
+|---|---|
+| Each page keeps its own photos; saving a page moves or overwrites no photo | keystatic.config.ts per-page folders; local editor saves of all six pages changed no photo file; full build passed |
+| A link typed without https:// inside long text still works | markdoc.config.mjs link transform; build output checked (www, /path, #anchor, mailto, https) |
+| Saving a page goes live with no preview | Keystatic has no preview step; observed on every save |

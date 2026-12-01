@@ -3,7 +3,7 @@ hero:
   heading: Finding the right stay shouldn't become another job.
   body: >-
     When you're arranging accommodation for someone else, the responsibility looks different. You need confidence that the location works, the practical requirements are covered, and the person you're sending will be comfortable, secure, and able to get on with the reason they're traveling. ACOSA helps make that search more manageable.
-  image: ../../assets/images/pages/corporate-booker/image.jpg
+  image: ../../assets/images/pages/for-companies/hero/image.jpg
   primaryCta:
     label: Email Your Requirements
     link: email
@@ -14,7 +14,7 @@ hero:
 whoWeHelpSection:
   heading: Built for the people behind the booking.
   body: "ACOSA can help:"
-  backgroundImage: ../../assets/images/pages/for-companies/who-we-help-2-13.png
+  backgroundImage: ../../assets/images/pages/for-companies/whoWeHelpSection/backgroundImage.png
   roles:
     - Executive Assistants
     - HR Teams
@@ -26,7 +26,7 @@ whoWeHelpSection:
 
 howAcosaHelpsSection:
   heading: Start with a more relevant shortlist.
-  backgroundImage: ../../assets/images/pages/whoWeWorkWithSection/secondaryImage.png
+  backgroundImage: ../../assets/images/pages/for-companies/howAcosaHelpsSection/backgroundImage.png
   features:
     - title: Search by Business Location
       body: Start where your traveller actually needs to work.
@@ -39,7 +39,7 @@ howAcosaHelpsSection:
 
 teamsAndProjectsSection:
   heading: Need accommodation for more than one traveller?
-  image: ../../assets/images/pages/acosa-library/ACOSA_06_Project_Team_Stay.png
+  image: ../../assets/images/pages/for-companies/teamsAndProjectsSection/image.png
   body: >-
     Arranging accommodation for a project team, travelling employees or colleagues staying for an extended period can involve more than simply finding available rooms. Tell ACOSA where your team needs to be, how many people are travelling and what matters for the stay. We'll help identify suitable options within the ACOSA network where possible.
   requirementsList:
@@ -58,7 +58,7 @@ teamsAndProjectsSection:
 finalCta:
   eyebrow: NEED HELP FINDING THE RIGHT STAY?
   heading: Tell us what your travellers need.
-  image: ../../assets/images/pages/for-companies/closing-cta.png
+  image: ../../assets/images/pages/for-companies/finalCta/image.png
   body: >-
     Whether you're placing one employee or coordinating accommodation for a team, we'll help you start with more relevant options.
   primaryCta:

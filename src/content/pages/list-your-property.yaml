@@ -6,7 +6,7 @@ hero:
     discovered by people whose accommodation needs match what you've built.
     ACOSA connects carefully selected independent accommodation providers with
     corporate travellers and the people who book for them.
-  image: ../../assets/images/pages/hero/image.png
+  image: ../../assets/images/pages/list-your-property/hero/image.png
   primaryCta:
     label: Apply to List Your Property
     link: /list-your-property#apply
@@ -20,8 +20,8 @@ whoWeWorkWithSection:
     ACOSA is for independent accommodation providers who care about the guest
     experience, operate professionally, and understand what business
     travellers need from a stay.
-  image: ../../assets/images/pages/whoWeWorkWithSection/image.png
-  secondaryImage: ../../assets/images/pages/whoWeWorkWithSection/secondaryImage.png
+  image: ../../assets/images/pages/list-your-property/whoWeWorkWithSection/image.png
+  secondaryImage: ../../assets/images/pages/list-your-property/whoWeWorkWithSection/secondaryImage.png
   properties:
     - Care about the quality of the guest experience
     - Operate professionally
@@ -37,7 +37,7 @@ valueSection:
   body: >-
     An ACOSA listing helps a more relevant audience discover your property and
     understand why it may suit their stay.
-  image: ../../assets/images/pages/valueSection/image.png
+  image: ../../assets/images/pages/list-your-property/valueSection/image.png
   includes:
     - title: Professionally Curated Property Profile
       detail: >-
@@ -82,8 +82,8 @@ curationSection:
     Every property is reviewed before being accepted onto ACOSA. We look beyond
     attractive photographs to consider the practical details that can influence
     a business stay.
-  image: ../../assets/images/pages/curationSection/image.png
-  secondaryImage: ../../assets/images/pages/curationSection/secondaryImage.png
+  image: ../../assets/images/pages/list-your-property/curationSection/image.png
+  secondaryImage: ../../assets/images/pages/list-your-property/curationSection/secondaryImage.png
   criteria:
     - Reliable WiFi
     - Workspace
@@ -116,7 +116,7 @@ promotionalVisibilitySection:
   note: >-
     Promotional inclusion does not constitute property-specific social-media
     management and does not guarantee reach, enquiries or bookings.
-  image: ../../assets/images/pages/promotionalVisibilitySection/image.png
+  image: ../../assets/images/pages/list-your-property/promotionalVisibilitySection/image.png
   cta:
     label: View Pricing
     link: /list-your-property#pricing
@@ -152,11 +152,11 @@ listingUpdatesSection:
     - replacing gallery images
     - updating descriptive copy
     - adding significant new facilities
-  image: ../../assets/images/pages/listingUpdatesSection/image.png
-  secondaryImage: ../../assets/images/pages/listingUpdatesSection/secondaryImage.png
+  image: ../../assets/images/pages/list-your-property/listingUpdatesSection/image.png
+  secondaryImage: ../../assets/images/pages/list-your-property/listingUpdatesSection/secondaryImage.png
 howToJoinSection:
   eyebrow: JOIN ACOSA
-  image: ../../assets/images/pages/howToJoinSection/image.png
+  image: ../../assets/images/pages/list-your-property/howToJoinSection/image.png
   steps:
     - number: '01'
       title: Apply

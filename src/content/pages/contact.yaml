@@ -3,7 +3,7 @@ hero:
   heading: How can we help?
   body: >-
     Whether you're looking for a business stay, arranging accommodation for a team, or exploring a property listing, choose the route that fits. We're here to help you take the next step.
-  image: ../../assets/images/pages/contact/doorway-background.png
+  image: ../../assets/images/pages/contact/hero/image.png
 
 contactRoutes:
   - number: "1"

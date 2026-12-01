@@ -3,7 +3,7 @@ hero:
   heading: Find a stay that works as hard as you do.
   body: >-
     Business travel asks more of accommodation than a comfortable bed. ACOSA connects business travellers and corporate accommodation bookers with carefully selected independent properties in key South African business nodes — making it easier to find a stay suited to the realities of travelling for work.
-  image: ../../assets/images/pages/contact/doorway-background.png
+  image: ../../assets/images/pages/home/hero/image.png
   overlayOpacity: 65
   primaryCta:
     label: Find Accommodation
@@ -38,8 +38,8 @@ businessTravelSection:
   heading: Not every place to stay is a good place to stay for business.
   body: >-
     Reliable WiFi. A practical workspace. Secure parking. Backup power. A good breakfast. A quiet room after a long day. When you're travelling for work, the practical details matter. ACOSA helps you discover independent accommodation selected with those realities in mind.
-  image: ../../assets/images/pages/business-traveller-workspace/image.jpg
-  secondaryImage: ../../assets/images/pages/business-traveller-unpacking.png
+  image: ../../assets/images/pages/home/businessTravelSection/image.jpg
+  secondaryImage: ../../assets/images/pages/home/businessTravelSection/secondaryImage.png
   essentials:
     - reliable-wifi
     - workspace-friendly
@@ -55,7 +55,7 @@ businessNodesSection:
   heading: Stay closer to where business takes you.
   body: >-
     When you're travelling for work, where you stay can be just as important as the room itself. ACOSA organises accommodation around key business nodes, helping you start your search where you actually need to be.
-  backgroundImage: ../../assets/images/pages/south-africa-flag-map.png
+  backgroundImage: ../../assets/images/pages/home/businessNodesSection/backgroundImage.png
   cta:
     label: View All Business Nodes
     link: /business-nodes
@@ -71,8 +71,8 @@ corporateBookersSection:
   heading: The traveller isn't always the person doing the searching.
   body: >-
     ACOSA also helps the people responsible for arranging business accommodation — from executive assistants and HR teams to operations, procurement and project coordinators. Whether you're placing one colleague or arranging accommodation for a team, start with a more relevant shortlist.
-  image: ../../assets/images/pages/corporate-booker/image.jpg
-  secondaryImage: ../../assets/images/pages/corporate-booker/photo-overlay-2-5.png
+  image: ../../assets/images/pages/home/corporateBookersSection/image.jpg
+  secondaryImage: ../../assets/images/pages/home/corporateBookersSection/secondaryImage.png
   primaryCta:
     label: Accommodation for Your Team
     link: /for-companies
@@ -84,7 +84,7 @@ humanAssistanceSection:
   heading: Can't find quite what you need?
   body: >-
     Tell us where you need to be, who you're booking for and what matters for the stay. If the right option isn't immediately obvious, ACOSA can help you explore suitable accommodation within our network.
-  image: ../../assets/images/brand/logos/light/image.png
+  image: ../../assets/images/pages/home/humanAssistanceSection/image.png
   cta:
     label: WhatsApp ACOSA
     link: whatsapp
@@ -94,7 +94,7 @@ propertyOwnersSection:
   heading: Reach the people you actually want to host.
   body: >-
     If you've built an independent accommodation experience that works exceptionally well for business travellers, ACOSA gives you a more focused way to be discovered by them — and by the people responsible for placing them.
-  image: ../../assets/images/pages/acosa-library/ACOSA_11_Independent_Hospitality.png
+  image: ../../assets/images/pages/home/propertyOwnersSection/image.png
   primaryCta:
     label: List Your Property
     link: /list-your-property
@@ -107,7 +107,7 @@ closingSection:
   heading: A better business stay works beyond working hours.
   body: >-
     The right accommodation gives you somewhere practical to work, somewhere comfortable to return to, and one less thing to think about while you're away.
-  image: ../../assets/images/pages/end-of-workday/image.jpg
+  image: ../../assets/images/pages/home/closingSection/image.jpg
   cta:
     label: Find Your Stay
     link: /business-nodes

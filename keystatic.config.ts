@@ -562,8 +562,8 @@ export default config({
             body: fields.text({ label: "Body", multiline: true }),
             image: fields.image({
               label: "Hero Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             overlayOpacity: fields.integer({
               label: "Overlay Opacity (%)",
@@ -607,8 +607,8 @@ export default config({
             body: fields.text({ label: "Body", multiline: true }),
             image: fields.image({
               label: "Founder photo",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
           },
           { label: "Founder trust strip" },
@@ -650,13 +650,13 @@ export default config({
             }),
             image: fields.image({
               label: "Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             secondaryImage: fields.image({
               label: "Secondary image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             essentials: fields.array(
               fields.relationship({
@@ -689,8 +689,8 @@ export default config({
             }),
             backgroundImage: fields.image({
               label: "Section background image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             cta: ctaFields("CTA"),
           },
@@ -725,13 +725,13 @@ export default config({
             }),
             image: fields.image({
               label: "Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             secondaryImage: fields.image({
               label: "Secondary image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             primaryCta: ctaFields("Primary CTA"),
             secondaryCta: ctaFields("Secondary CTA"),
@@ -751,8 +751,8 @@ export default config({
             }),
             image: fields.image({
               label: "Section image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             cta: ctaFields("CTA"),
           },
@@ -772,8 +772,8 @@ export default config({
             }),
             image: fields.image({
               label: "Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             primaryCta: ctaFields("Primary CTA"),
             secondaryCta: ctaFields("Secondary CTA"),
@@ -794,8 +794,8 @@ export default config({
             }),
             image: fields.image({
               label: "Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/home",
+              publicPath: "../../assets/images/pages/home/",
             }),
             cta: ctaFields("CTA"),
           },
@@ -824,8 +824,8 @@ export default config({
             }),
             image: fields.image({
               label: "Hero Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/why-acosa",
+              publicPath: "../../assets/images/pages/why-acosa/",
             }),
             cta: fields.object(
               {
@@ -857,8 +857,8 @@ export default config({
             }),
             image: fields.image({
               label: "Experience image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/why-acosa",
+              publicPath: "../../assets/images/pages/why-acosa/",
             }),
           },
           { label: "Experience" },
@@ -877,8 +877,8 @@ export default config({
             }),
             image: fields.image({
               label: "Curation Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/why-acosa",
+              publicPath: "../../assets/images/pages/why-acosa/",
             }),
             factorsInclude: fields.array(
               fields.text({
@@ -908,8 +908,8 @@ export default config({
             }),
             image: fields.image({
               label: "Approved image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/why-acosa",
+              publicPath: "../../assets/images/pages/why-acosa/",
             }),
             cta: fields.object(
               {
@@ -940,8 +940,8 @@ export default config({
             }),
             image: fields.image({
               label: "Outcome Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/why-acosa",
+              publicPath: "../../assets/images/pages/why-acosa/",
             }),
             cta: fields.object(
               {
@@ -982,8 +982,8 @@ export default config({
             }),
             image: fields.image({
               label: "Hero Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/for-companies",
+              publicPath: "../../assets/images/pages/for-companies/",
             }),
             primaryCta: fields.object(
               {
@@ -1026,8 +1026,8 @@ export default config({
             }),
             backgroundImage: fields.image({
               label: "Section background image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/for-companies",
+              publicPath: "../../assets/images/pages/for-companies/",
             }),
             roles: fields.array(
               fields.text({ label: "Role", validation: { isRequired: true } }),
@@ -1047,8 +1047,8 @@ export default config({
             }),
             backgroundImage: fields.image({
               label: "Section background image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/for-companies",
+              publicPath: "../../assets/images/pages/for-companies/",
             }),
             features: fields.array(
               fields.object({
@@ -1078,8 +1078,8 @@ export default config({
             }),
             image: fields.image({
               label: "Team Stay Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/for-companies",
+              publicPath: "../../assets/images/pages/for-companies/",
             }),
             body: fields.text({
               label: "Body",
@@ -1139,8 +1139,8 @@ export default config({
             }),
             image: fields.image({
               label: "Closing image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/for-companies",
+              publicPath: "../../assets/images/pages/for-companies/",
             }),
             primaryCta: fields.object(
               {
@@ -1194,8 +1194,8 @@ export default config({
             }),
             image: fields.image({
               label: "Hero Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/contact",
+              publicPath: "../../assets/images/pages/contact/",
             }),
           },
           { label: "Hero" },
@@ -1350,8 +1350,8 @@ export default config({
             }),
             image: fields.image({
               label: "Hero Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             primaryCta: fields.object(
               {
@@ -1396,13 +1396,13 @@ export default config({
             }),
             image: fields.image({
               label: "Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             secondaryImage: fields.image({
               label: "Supporting image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             properties: fields.array(
               fields.text({
@@ -1433,8 +1433,8 @@ export default config({
             }),
             image: fields.image({
               label: "Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             includes: fields.array(
               fields.object({
@@ -1470,13 +1470,13 @@ export default config({
             }),
             image: fields.image({
               label: "Curation Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             secondaryImage: fields.image({
               label: "Supporting Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             criteria: fields.array(
               fields.text({
@@ -1528,8 +1528,8 @@ export default config({
             note: fields.text({ label: "Note", multiline: true }),
             image: fields.image({
               label: "Section Image (optional)",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             cta: fields.object(
               {
@@ -1611,13 +1611,13 @@ export default config({
             ),
             image: fields.image({
               label: "Section Image (optional)",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             secondaryImage: fields.image({
               label: "Supporting image (optional)",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
           },
           { label: "Listing Updates" },
@@ -1627,8 +1627,8 @@ export default config({
             eyebrow: fields.text({ label: "Eyebrow" }),
             image: fields.image({
               label: "How to Join Image",
-              directory: "src/assets/images/pages",
-              publicPath: "../../assets/images/pages/",
+              directory: "src/assets/images/pages/list-your-property",
+              publicPath: "../../assets/images/pages/list-your-property/",
             }),
             steps: fields.array(
               fields.object({
@@ -1792,8 +1792,8 @@ export default config({
                 }),
                 heroImage: fields.image({
                   label: "Business nodes hero image",
-                  directory: "src/assets/images/pages",
-                  publicPath: "../../assets/images/pages/",
+                  directory: "src/assets/images/pages/site-settings",
+                  publicPath: "../../assets/images/pages/site-settings/",
                 }),
                 primaryCtaLabel: fields.text({
                   label: "Business nodes hero button",
@@ -1819,8 +1819,8 @@ export default config({
                 }),
                 assistanceImage: fields.image({
                   label: "Assistance section image",
-                  directory: "src/assets/images/pages",
-                  publicPath: "../../assets/images/pages/",
+                  directory: "src/assets/images/pages/site-settings",
+                  publicPath: "../../assets/images/pages/site-settings/",
                 }),
               },
               { label: "Business Nodes Directory" },
@@ -1856,8 +1856,8 @@ export default config({
                 }),
                 networkImage: fields.image({
                   label: "Network section image",
-                  directory: "src/assets/images/pages",
-                  publicPath: "../../assets/images/pages/",
+                  directory: "src/assets/images/pages/site-settings",
+                  publicPath: "../../assets/images/pages/site-settings/",
                 }),
                 networkCtaLabel: fields.text({ label: "Network CTA label" }),
                 networkCtaLink: fields.text({ label: "Network CTA link" }),
