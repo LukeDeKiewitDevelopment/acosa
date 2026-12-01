@@ -157,7 +157,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <p>Everything on the website is yours to add, change, hide or delete. This guide shows how, and explains every box on every screen.</p>
   <h2>Six things to know</h2>
   <ol class="rules">
-    <li><b>Save makes it live.</b> Click <b>Save</b> when you finish. Visitors see the change about two minutes later.</li>
+    <li><b>Save makes it live.</b> Click <b>Save</b> when you finish. Visitors see the change about three minutes later.</li>
     <li><b>The Published tick box decides what shows.</b> Ticked: visitors can see it. Unticked: hidden, so you can work on it in private.</li>
     <li><b>A red star * means the box must be filled in.</b> The editor will not save until it is (page <a class="pref" href="#stops"></a>).</li>
     <li><b>Delete is permanent.</b> If you are not sure, untick <b>Published</b> to hide it instead (page <a class="pref" href="#hide"></a>).</li>
@@ -181,7 +181,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <ol class="steps">
     <li>The editor stores your change together with the website's files. Every change is kept in a history, which is how Luke can restore something deleted by mistake.</li>
     <li>The website notices the change and rebuilds itself. This takes about a minute.</li>
-    <li>About two minutes after you clicked <b>Save</b>, visitors see the new version.</li>
+    <li>About three minutes after you clicked <b>Save</b>, visitors see the new version.</li>
     <li>If the rebuild ever fails, visitors keep seeing the last version that worked, and your change does not appear. Nothing breaks for visitors.</li>
   </ol>
   <h2>Hidden versus deleted</h2>
@@ -211,6 +211,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
         <li>Click <b>Log out</b> <span class="k">1</span></li>
       </ol>
       <p class="small">The same menu has <b>Account</b>, for your own account details.</p>
+      <p class="small">Log out only closes the editor. If you click <b>Log in with Keystatic Cloud</b> afterwards, it may let you straight back in without a password.</p>
     </div>
     <figure class="narrow" style="flex:0 0 62mm"><img src="img/usermenu.png" alt="The user menu with Account and Log out"></figure>
   </div>
@@ -240,15 +241,16 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <figure><img src="img/header.png" alt="The top of an edit screen with the Save button"></figure>
   <p><span class="k">1</span><b>Save</b> keeps your changes and sends them to the website. When you add something new, this button says <b>Create</b>.</p>
   <p>If you have changes that are not saved yet, an <b>Unsaved</b> label shows at the top of the screen.</p>
+  <p>If you leave without saving, the editor keeps your changes on this computer. Next time you open the entry, a message says <b>Restored draft from … ago</b> and the <b>Unsaved</b> label shows. Click <b>Save</b> to keep them, or <b>Reset changes</b> to remove them.</p>
   <figure class="w80"><img src="img/v5-unsaved.png" alt="The Unsaved label next to the buttons at the top of an entry"></figure>
   <h2>When does a change go live?</h2>
-  <p>After you click <b>Save</b>, the website rebuilds itself and visitors see the change <b>about two minutes later</b>. There is no separate publish step.</p>
+  <p>After you click <b>Save</b>, the website rebuilds itself and visitors see the change <b>about three minutes later</b>. There is no separate publish step.</p>
   <h2>The Published tick box</h2>
   <p>On a property it is called <b>Published live</b>. On business nodes and testimonials it is called <b>Published</b>. Ticked: visitors can see it. Unticked: hidden. Hidden properties and nodes have no page on the website.</p>
   <figure class="w90"><img src="img/published.png" alt="The Published live tick box, unticked, with its help text"></figure>
   <h2>Check the live website</h2>
   <ol class="steps">
-    <li>Wait about two minutes after you click <b>Save</b>.</li>
+    <li>Wait about three minutes after you click <b>Save</b>.</li>
     <li>Open <b>www.acosa.co.za</b> in a new browser tab and refresh the page.</li>
     <li>Find the page you changed and check it.</li>
   </ol>
@@ -270,7 +272,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <p>Scroll through the screen and look for a red-star box that is empty. Fill it in, then click <b>Save</b> again.</p>
   <h2>To remove something</h2>
   <p>To remove an item from a list, use its bin icon (page <a class="pref" href="#lists"></a>). Don't just empty its boxes.</p>
-  <div class="tip"><span class="t">Good to know</span>Deleting a tag is safe: it simply disappears from the properties that had it.</div>
+  <div class="tip"><span class="t">Good to know</span>Deleting a tag is safe: it simply disappears from the properties that had it. In the editor its short name stays on those properties; remove it with the bin next time you edit them.</div>
 </section>
 
 <section class="pg" id="topbar">
@@ -284,11 +286,11 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td><span class="k">2</span>Reset changes</td><td>Clears every change since your last save, straight away, without asking. Grey when there is nothing to clear.</td></tr>
     <tr><td><span class="k">3</span>Delete entry…</td><td>Deletes the entry for good, after you confirm. See page <a class="pref" href="#hide"></a>.</td></tr>
     <tr><td><span class="k">4</span>Copy entry</td><td>Copies everything in this entry. No message appears.</td></tr>
-    <tr><td><span class="k">5</span>Paste entry</td><td>Fills this entry with what you copied from another entry of the same kind. A message <b>Entry pasted</b> appears with an <b>Undo</b> button. Everything is copied, including the name and the <b>Published live</b> tick, so check those. Click <b>Save</b> (or <b>Create</b>) to keep it. If you see "Failed to paste because clipboard access was denied", allow clipboard access for this website in your browser settings.</td></tr>
-    <tr><td><span class="k">6</span>Duplicate entry…</td><td>Opens a new entry already filled with a copy of this one. Change the name and details, then click <b>Create</b>. If you have unsaved changes, it first asks you to <b>Save and duplicate</b>.</td></tr>
+    <tr><td><span class="k">5</span>Paste entry</td><td>Fills this entry with what you copied from another entry of the same kind. A message <b>Entry pasted</b> appears with an <b>Undo</b> button. Everything is copied, including the name and the <b>Published live</b> tick, so check those. Click <b>Save</b> (or <b>Create</b>) to keep it. If you see "Failed to paste because clipboard access was denied", allow it and refresh. <b>Chrome:</b> icon left of the web address, <b>Site settings</b>, <b>Clipboard</b>: <b>Allow</b>. <b>Edge:</b> lock icon, <b>Permissions for this site</b>, <b>Clipboard</b>: <b>Allow</b>.</td></tr>
+    <tr><td><span class="k">6</span>Duplicate entry…</td><td>Opens a new entry already filled with a copy of this one. Change the name and details, then click <b>Create</b>. Click <b>Save</b> first: <b>Save and duplicate</b> does not save your changes.</td></tr>
     <tr><td><span class="k">7</span>… (more)</td><td><b>View on GitHub</b>: shows the technical file behind the entry. You do not need it.</td></tr>
   </table>
-  <div class="row"><div style="flex:0 0 80mm"><figure><img src="img/v5-savedup.png" alt="The Save and duplicate entry box"><figcaption>What <b>Duplicate entry…</b> shows when you have unsaved changes.</figcaption></figure></div><div><div class="tip"><span class="t">Tip</span><b>Duplicate entry…</b> is the quickest way to add a property that is similar to one you have. The copy also takes the name and the <b>Published live</b> tick. Change the name first (the <b>URL slug</b> follows) and untick <b>Published live</b>, then change the photos, contact details and tags.</div></div></div>
+  <div class="row"><div style="flex:0 0 80mm"><figure><img src="img/v5-savedup.png" alt="The Save and duplicate entry box"><figcaption>What <b>Duplicate entry…</b> shows when you have unsaved changes.</figcaption></figure></div><div><div class="tip"><span class="t">Tip</span><b>Duplicate entry…</b> is the quickest way to add a property that is similar to one you have. The copy also takes the name and the <b>Published live</b> tick. Change the name, click <b>Regenerate</b> next to <b>URL slug</b> (on a copy the slug does not follow the name), untick <b>Published live</b>, then change the photos, contact details and tags.</div></div></div>
   <p class="small">The pages and Site Settings have <b>Reset</b>, <b>Copy entry</b>, <b>Paste entry</b>, <b>View on GitHub</b> and <b>Save</b>. They cannot be deleted or duplicated.</p>
 </section>
 
@@ -301,11 +303,11 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><th>To do this</th><th>Do this</th></tr>
     <tr><td><span class="k">1</span>Add an item</td><td>Click <b>Add</b>. A box called <b>Add item</b> opens. Fill it in and click the blue button at the bottom of the box. <b>Cancel</b> closes it without adding.</td></tr>
     <tr><td>Change an item</td><td>Click the item. A box called <b>Edit item</b> opens. Make the change and click <b>Done</b>.</td></tr>
-    <tr><td><span class="k">2</span>Change the order</td><td>Drag the item up or down by the six dots on its left.</td></tr>
+    <tr><td><span class="k">2</span>Change the order</td><td>Drag the item up or down by the six dots on its left. If it stops short, drag again.</td></tr>
     <tr><td><span class="k">3</span>Remove an item</td><td>Click the bin icon on its right. It is removed straight away, without a question.</td></tr>
   </table>
 
-  <div class="row"><div><div class="careful"><span class="t">Good to know</span><b>Done</b> only closes the small box. Click <b>Save</b> at the top of the screen to keep your list changes. If you removed something by mistake, click <b>Reset changes</b> before you save. Fill in every box of a new item (see page <a class="pref" href="#stops"></a>).</div></div><figure style="flex:0 0 96mm"><img src="img/v5-additem.png" alt="The Add item box for a text list, with Cancel and Add"><figcaption>The <b>Add item</b> box for a list of single lines, such as Assessment Factors.</figcaption></figure></div>
+  <div class="row"><div><div class="careful"><span class="t">Good to know</span><b>Done</b> only closes the small box. Click <b>Save</b> at the top of the screen to keep your list changes. If you removed something by mistake, click <b>Reset changes</b> before you save. <b>Edit item</b> changes count at once; it has no Cancel. Fill in every box of a new item (see page <a class="pref" href="#stops"></a>).</div></div><figure style="flex:0 0 96mm"><img src="img/v5-additem.png" alt="The Add item box for a text list, with Cancel and Add"><figcaption>The <b>Add item</b> box for a list of single lines, such as Assessment Factors.</figcaption></figure></div>
   <p>An empty list shows <b>Empty list</b> with "Add the first item to see it here."</p>
 </section>
 
@@ -362,7 +364,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <h2>The gallery</h2>
   <div class="row">
     <div>
-      <p>Under <b>Gallery Images</b>, click a photo's name to open it.</p>
+      <p>Under <b>Gallery Images</b>, click a photo's row (its <b>Alt text</b>, or <b>Image</b>) to open it.</p>
       <p><span class="k">1</span><b>Choose file</b> replaces the photo.</p>
       <p><span class="k">2</span><b>Alt text</b>: one sentence about the photo.</p>
       <p><span class="k">3</span>Click <b>Done</b>, then <b>Save</b> at the top.</p>
@@ -371,7 +373,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <figure style="flex:0 0 117mm"><img src="img/galleryitem3.png" alt="The Edit item box for a gallery photo, with Choose file, Alt text and Done"><figcaption>The photo preview is left out of this picture.</figcaption></figure>
   </div>
   <h2>Tags</h2>
-  <p>Each tag group, for example <b>Facilities</b>, lists the tags this property has. Click <b>Add</b> <span class="k">1</span>, choose the tag from the list and click <b>Done</b>. The bin icon removes a tag from this property. Click <b>Save</b> when you finish.</p>
+  <p>Each tag group, for example <b>Facilities</b>, lists the tags this property has. Click <b>Add</b> <span class="k">1</span>, type one word (<i>work</i>, not <i>work desk</i>), pick the tag and click <b>Add</b>. <b>… is required</b> means you did not pick one. A tag added twice shows twice. The bin icon removes a tag from this property. Click <b>Save</b> when you finish.</p>
   <figure><img src="img/essentials2.png" alt="The Facilities list on a property with the Add button"></figure>
 </section>
 
@@ -401,7 +403,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Email Address</td><td>The email button on the property page sends to this address.</td></tr>
     <tr><td>Phone Number</td><td>Shown as a <b>Call</b> button on the property page. Include the country code.</td></tr>
     <tr><td>WhatsApp Number *</td><td>Powers the WhatsApp button on the property page. Digits only, for example 27721234567.</td></tr>
-    <tr><td>Website</td><td>A link on the property page. Must be a full address starting with https://, or empty.</td></tr>
+    <tr><td>Website</td><td>A link on the property page. Paste the full address, or leave it empty. If you leave out https://, the website adds it.</td></tr>
     <tr><td>Street Address</td><td>Shown in the location part of the property page, and searchable.</td></tr>
     <tr><td>Google Maps Link</td><td>A map link on the property page. Must be a full address, or empty. In Google Maps: <b>Share</b>, then <b>Copy link</b>.</td></tr>
     <tr><td>SEO</td><td><b>Page title</b> (if empty: "Property name | ACOSA"), <b>Meta description</b> and <b>Social share image</b>. See page <a class="pref" href="#photos"></a>.</td></tr>
@@ -436,7 +438,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <ol class="steps">
     <li>Open the entry.</li>
     <li>Untick <b>Published live</b> <span class="k">1</span> (or <b>Published</b>).</li>
-    <li>Click <b>Save</b>. About two minutes later it is gone from the website, but still kept in the editor.</li>
+    <li>Click <b>Save</b>. About three minutes later it is gone from the website, but still kept in the editor.</li>
   </ol>
   <figure class="w80"><img src="img/published.png" alt="The Published live tick box"></figure>
   <h2>Delete it (gone for good)</h2>
@@ -453,7 +455,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   </div>
   <div class="careful"><span class="t">Before you delete</span>
   <ul style="margin-bottom:0">
-    <li><b>Tag:</b> it disappears from every property that had it. Tags have no Published box, so deleting it, or removing it from each property, is how you stop a tag showing.</li>
+    <li><b>Tag:</b> it disappears from every property that had it. Tags have no Published box, so deleting it, or removing it from each property, is how you stop a tag showing. Its short name stays on those properties in the editor; remove it with the bin when you next edit them.</li>
     <li><b>Business node:</b> move its properties to another node first. Otherwise they lose their node name and map pin.</li>
     <li><b>Property:</b> its testimonials stop showing. Link them to another property or delete them.</li>
   </ul></div>
@@ -476,7 +478,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
     <tr><td>Business Highlights</td><td>Fact cards on the node page, under "Why travellers choose". Each has a <b>Highlight</b> (red star, under 30 characters) and a <b>Detail</b>. Add them like any list (page <a class="pref" href="#lists"></a>).</td></tr>
     <tr><td>Google Maps Link</td><td>The map link on the node page. If empty, the website makes a Google Maps search for the node name, city and province.</td></tr>
     <tr><td>Show Nearby Convenience</td><td>Ticked: the node page shows the Nearby convenience labels of its properties. Untick to hide them.</td></tr>
-    <tr><td>Map pin</td><td>Where the node's pin sits on the website maps and its properties' pages. In Google Maps on a computer, right-click the centre of the area, click the numbers at the top of the menu to copy them (for example -26.1076, 28.0567) and paste them here. Empty: no pin. The Business Nodes map shows the whole country. A pin's name shows when you point at it or zoom in.</td></tr>
+    <tr><td>Map pin</td><td>Where the node's pin sits on the website maps and its properties' pages. In Google Maps on a computer, right-click the centre of the area, click the numbers at the top of the menu to copy them (for example -26.1076, 28.0567) and paste them here. Empty or unreadable: no pin. The Business Nodes map shows the whole country. Point at a pin or zoom in to see its name.</td></tr>
     <tr><td>SEO</td><td>Page title, meta description and share image (page <a class="pref" href="#photos"></a>).</td></tr>
   </table>
 </section>
@@ -518,7 +520,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <h1>18. Photos, image rules and SEO</h1>
   <div class="rule"></div>
   <ul>
-    <li><b>Main photos and gallery photos:</b> landscape (wider than tall), at least 1600 by 900 pixels, JPG, PNG or WebP.</li>
+    <li><b>Main photos and gallery photos:</b> landscape (wider than tall), at least 1600 by 900 pixels, JPG, PNG or WebP. Keep each file under 2 MB: the website makes its own smaller copies.</li>
     <li><b>Social share image:</b> 1200 by 630 pixels.</li>
     <li><b>Logos:</b> SVG or PNG with a see-through background.</li>
     <li><b>Alt text:</b> one plain sentence that describes the photo, for example: <i>Reception area of Menlyn Boutique Hotel, Pretoria</i>.</li>
@@ -732,7 +734,8 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
   <p>Click <b>Undo</b> in the <b>Entry pasted</b> message, or <b>Reset changes</b> before you save.</p>
   <h2>My change does not show on the website</h2>
   <ul>
-    <li>Wait about two minutes, then refresh the page.</li>
+    <li>Wait about three minutes, then refresh the page.</li>
+    <li>Check that any link you changed has no spaces in it. A link with spaces stops the website updating.</li>
     <li>Check that you clicked <b>Save</b> (or <b>Create</b>) and that the <b>Unsaved</b> label is gone.</li>
     <li>Check that <b>Published live</b> or <b>Published</b> is ticked.</li>
     <li>Check that the box at the top left says <b>main</b>.</li>
@@ -765,7 +768,7 @@ h3.sec { font: 700 12pt Montserrat; margin: 4mm 0 1mm; color: #050a3c; }
         <li><b>Show something:</b> tick <b>Published</b>, <b>Save</b>.</li>
         <li><b>Delete something:</b> <b>Delete entry…</b>, <b>Yes, delete</b>.</li>
         <li><b>Undo before saving:</b> <b>Reset changes</b>.</li>
-        <li><b>Add to a list:</b> <b>Add</b>, fill in, <b>Done</b>, <b>Save</b>.</li>
+        <li><b>Add to a list:</b> <b>Add</b>, fill in, <b>Add</b>, <b>Save</b>.</li>
         <li><b>Reorder a list:</b> drag by the dots.</li>
         <li><b>Remove from a list:</b> the bin icon, then <b>Save</b>.</li>
         <li><b>Feature on the home page:</b> tick <b>Feature on homepage</b>.</li>

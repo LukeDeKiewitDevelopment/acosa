@@ -9,18 +9,26 @@ import { PROVINCES, type ProvinceSlug } from "@/lib/provinces";
 // ---------------------------------------------------------------------------
 type ImageCtx = { image: () => z.ZodTypeAny };
 
-const validUrlString = z.string().refine(
-  (value) => {
-    if (!value) return true;
-    try {
-      new URL(value);
-      return true;
-    } catch {
-      return false;
-    }
-  },
-  { message: "Must be a valid URL string" },
-);
+// Keystatic accepts links typed without "https://" (e.g. www.example.co.za),
+// but new URL() rejects them and the whole build fails. Add it here.
+const validUrlString = z
+  .string()
+  .transform((value) => {
+    const link = value.trim();
+    return link && !/^[a-z][a-z\d+.-]*:/i.test(link) ? `https://${link}` : link;
+  })
+  .refine(
+    (value) => {
+      if (!value) return true;
+      try {
+        new URL(value);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    { message: "Must be a valid URL string" },
+  );
 
 function seoFields({ image }: ImageCtx) {
   return z.object({
