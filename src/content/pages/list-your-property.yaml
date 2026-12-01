@@ -18,8 +18,8 @@ whoWeWorkWithSection:
   heading: Built for properties that take hospitality seriously.
   body: >-
     ACOSA is for independent accommodation providers who care about the guest
-    experience, operate professionally, and understand what business travellers
-    need from a stay.
+    experience, operate professionally, and understand what business
+    travellers need from a stay.
   image: ../../assets/images/pages/whoWeWorkWithSection/image.png
   secondaryImage: ../../assets/images/pages/whoWeWorkWithSection/secondaryImage.png
   properties:
@@ -127,7 +127,7 @@ pricingSection:
     - tier: Standard Listing
       price: R499
       period: /month
-      detail: Per physical establishment. ZZTEST
+      detail: Per physical establishment.
     - tier: ACOSA Partner Rate
       price: R389
       period: /month
