@@ -1,69 +1,64 @@
 # ACOSA editor guide: claims and their sources
 
 Every statement in ACOSA-Editor-Guide.pdf about how the editor or website behaves, with where it was verified.
-Sources: **Screen** = seen in the live Keystatic editor (screenshots folder). **KS config** = keystatic.config.ts. **KS code** = node_modules/@keystatic/core. **Schema** = src/content.config.ts. **Astro** = node_modules/astro/dist/content. File paths below are under src/ unless stated.
+Updated 1 Dec 2026, after testing every editor task on the live site (www.acosa.co.za/keystatic) on 30 Nov 2026.
+
+Sources: **Live** = done in the live editor and checked on GitHub and the live website. **Code** = this project's source (src/, keystatic.config.ts). **KS code** = node_modules/@keystatic/core 0.5.50. **Build** = local `astro build` of this project.
 
 ## Not verified (flagged)
 | Claim | Status |
 |---|---|
-| Changes go live "a few minutes" after Save | From CONTENT_GUIDE.txt only. Not timed. |
-| Website rebuilds on save and a failed rebuild keeps the last working version live | Inferred: Keystatic commits to GitHub, site deploys on Vercel (astro.config.mjs adapter, .vercel dir). Vercel keeping the previous production deployment on a failed build is from Vercel community reports, not your project's logs. |
-| "15 minutes" wait before assuming the site is stuck | My threshold, not measured. |
-| Resize photos to about 2000 px wide | My advice. No limit exists in code. |
-| Delete confirmation box wording | KS code (keystatic-core-ui.js, AlertDialog "Delete entry"). Not clicked on screen. |
-| "Entry created", "Entry pasted" + Undo, "Save and duplicate" | KS code. Not seen on screen. |
-| Link / Unlink in the toolbar | KS code. Not clicked on screen. |
-| "Reset" label on pages | Seen on Site Settings only (DOM labels). Assumed same on the five pages. |
-| Tables / images inside descriptions display correctly | @astrojs/markdoc renders them; styling never checked on the live site. |
-| Add button on a list opens a box | Gallery and tag lists seen on screen. Text-only lists (e.g. Assessment Factors) not opened. |
-| Search box filters lists | Box seen; never typed in. |
+| A failed rebuild keeps the last working version live | Not observed: no build failed during testing. Vercel behaviour, not seen in this project's logs. |
+| Typing a password at sign-in | Not tested on purpose (no passwords typed). |
+| Clipboard steps for Chrome and Edge | From Google and Microsoft support pages, not clicked in her browser. |
+| Keep photos under 2 MB | Advice. GitHub warns above 50 MiB and blocks above 100 MiB; no limit in this project's code. |
 
-## Verified against code
+## Tested live (30 Nov 2026)
+| Guide claim | Result |
+|---|---|
+| Visitors see a change about three minutes after Save | Live: timed on seven saves, 1 to 4 minutes, most about 3 |
+| Restored draft message after leaving without saving | Live: "Restored draft from N seconds ago", Unsaved label shown |
+| Reset changes / Reset clears everything without asking | Live: property, Home Page, Site Settings, Terms, Privacy, For Companies |
+| Paste entry copies everything incl. name and Published; Undo works | Live |
+| Duplicate entry: copy keeps name and Published; slug becomes "-copy" | Live |
+| Save and duplicate does not save the unsaved changes | Live: tested twice, no commit, change stayed as a local draft |
+| Slug does not follow the name on a copy; Regenerate fixes it | Live |
+| URL slug must be unique blocks a duplicate slug | Live |
+| Delete entry box: "Are you sure? This action cannot be undone." | Live: property, node, testimonial, tag |
+| Hide: untick Published, page gone from website | Live: property page returned 404, removed from list |
+| Main photo and gallery: Choose file, Alt text, Add, Remove, Done | Live, checked on GitHub |
+| Gallery rows show Alt text, or "Image" | Live |
+| Drag by the six dots reorders; a quick drag can stop short | Live, order checked on GitHub |
+| Bin removes a list item at once, no question | Live |
+| Edit item box: changes apply at once, no Cancel, Escape does not undo | Live (Site Settings menu item) |
+| Add item box: Cancel / Add; nested Dropdown items work | Live |
+| Tags: search matches dashed short names; "… is required" if not picked; duplicates allowed and shown twice | Live + Code (property-detail.tsx has no de-duplication) |
+| Deleting a tag in use is safe on the website; short name stays on the property in the editor | Live: The Wild Olive page kept working; Code: lib/content.ts existingEntries |
+| Tag icon from lucide.dev shows on the website | Live (bike icon) |
+| SEO title, meta description, share image used on the page | Live |
+| Business node: highlights, description, map pin on the Business Nodes map | Live |
+| Unreadable map pin: no pin, no error | Code: lib/content.ts nodeCoordinates returns undefined |
+| Show Nearby Convenience shows/hides nearby labels on the node page | Live (Centurion, reverted) |
+| Testimonial rating above 5: "Rating must be at most 5" | Live |
+| Empty required box blocks Save: "Label must not be empty" | Live (For Companies) |
+| Long text: typing, bold, bullet list, Ctrl+Z | Live (Terms, Privacy) |
+| Empty Website wording box: website uses the built-in wording; box shows empty | Live (back-to-top label, restored) |
+| Log out returns to "Log in with Keystatic Cloud"; clicking it signed straight back in | Live |
+
+## Verified against code and build
 | Guide claim | Source |
 |---|---|
-| Empty text boxes are removed from the saved file | KS code index-e205248e.js, text() serialize: `value === '' ? undefined` |
-| Missing required field breaks the build | Schema (z.string() without optional/default on headings, bodies, CTA label/link, list items, names, settings); Astro utils.js throws InvalidContentEntryDataError |
-| Property Business node must be chosen | KS config relationship has no isRequired; Schema `businessNode: reference("businessNodes")` required |
-| Deleting a tag still used breaks the build | Astro runtime.js getEntry returns undefined for missing entries; lib/content.ts and pages/properties/[slug].astro read `tag.data.name` |
-| Deleted node: property loses node name and map pin, no crash | pages/properties/[slug].astro `businessNode?.data.name ?? ""`; lib/content.ts falls back to node id |
-| Deleted property: its testimonials stop showing | lib/content.ts getTestimonialsForProperty filters by property id |
-| Testimonials only on the linked property's page; unlinked ones shown nowhere | Only pages/properties/[slug].astro uses testimonials; getGeneralTestimonials unused |
-| Rating 0 hides stars | components/custom/property-detail.tsx `testimonial.rating > 0` |
-| Review Type not shown | Field unused in all templates |
-| Hidden properties/nodes have no page | [slug].astro and [node].astro getStaticPaths use published-only lists |
-| Feature on homepage needs published; section hidden when none | lib/content.ts getFeaturedProperties; pages/index.astro `featuredItems.length > 0` |
-| Approval score not shown | property-detail.tsx and [slug].astro comments; no score rendered |
-| ACOSA Approved badge on cards and page, links to Why ACOSA | property-card.tsx, property-detail.tsx ApprovedBadge href /why-acosa#acosa-approved; why-acosa id="acosa-approved" |
-| Province shown on cards/page; province filter appears with 2+ provinces | property-card.tsx, property-search.tsx `showProvince = provinceOptions.length > 1` |
-| Search covers name, type, province, node, address; filters are province, node, type; tags are not filters | lib/property-search.ts, components/custom/property-search.tsx |
-| Cards show first three essentials | property-card.tsx `slice(0, isFeature ? 6 : 3)` |
-| Short summary: property page, single-card list, Google fallback | property-detail.tsx, property-card.tsx (PropertyGrid feature layout when 1 item), [slug].astro description fallback |
-| Hero image is first gallery slide; alt falls back to name | [slug].astro slideSources |
-| Email/Phone/WhatsApp/Website/Address/Map link on property page; Contact Person unused | property-detail.tsx; contactName unused |
-| Website and map links must be full addresses | Schema validUrlString |
-| Page title fallback "Name \| ACOSA" for properties and nodes | [slug].astro, [node].astro |
-| Map pins only for 7 nodes | lib/content.ts NODE_MAP_COORDINATES |
-| Node page: description, highlights, map link fallback search, city | [node].astro, node-detail.tsx |
-| Popular Business Node unused | getPopularNodes never called |
-| Home lists every published node | pages/index.astro getNodes() |
-| Home shows 5 fixed essentials by slug | pages/index.astro ESSENTIAL_IDS |
-| Founder trust strip, Why ACOSA Preview unused; Property owner CTA is fallback | pages/index.astro (no reference; `propertyOwnersSection.heading \|\| ownerCta.heading`) |
-| Tag icons: 29 names, others show a tick | lib/tag-icons.ts TAG_ICONS, tagIcon() fallback Check |
-| No forms on the website; apply buttons open an email requesting the form | No `<form>` except property search; lib/content.ts PROPERTY_APPLICATION_EMAIL_* |
-| Application Form Intro unused | formIntro not referenced |
-| Contact routes: Number = order only; icon from title words; route CTAs unused; "help" underlined | pages/contact/index.astro routeIcon(), --reveal-index, helpHeadingIndex |
-| Contact Page Footer group unused; footer from Site Settings | footer.* not referenced; layouts/Layout.astro passes settings to Footer |
-| Footer built-in links when no columns; copyright line automatic | components/custom/footer.tsx defaultColumns, getCurrentYear |
-| Menu: Business Nodes auto dropdown; built-in menu when empty | layouts/Layout.astro navItems |
-| Light logo in top menu, dark logo in footer | header.tsx, mobile-menu.tsx logo.light; footer.tsx logo.dark |
-| Default WhatsApp powers WhatsApp buttons incl. floating; email/whatsapp link values | Layout.astro, floating-actions.tsx, lib/content.ts resolveCtaLink |
-| Main Phone Number unused | settings phone never read |
-| LinkedIn button on Contact uses Social links | pages/contact/index.astro |
-| Social icon chosen by platform name | footer.tsx resolveSocialSlug |
-| Search nav / Network nav unused | uiCopy.properties.* never read |
-| Terms and Privacy not editable | pages/terms, pages/privacy are hard-coded .astro |
-| Fixed headings on node and property pages | node-detail.tsx, property-detail.tsx |
-| Every field name and help text | KS config and Screen |
-| Top bar buttons, Delete entry…, Unsaved label, Reset disabled when no changes | Screen (tooltips, DOM labels) + KS code |
-| List drag dots, bin removes without asking | Screen + KS code (onRemoveKey, no dialog) |
-| Contact details shown in screenshots | Screen, unblurred as requested |
+| Link without https:// still works; a link that cannot be opened is left out instead of breaking the build | Code: src/content.config.ts validUrlString; Build with bad social and Website links passed, footer showed no empty link |
+| Keystatic accepts such links | KS code: isValidURL only runs sanitizeUrl |
+| Empty text boxes are removed from the saved file | KS code: text() serialize `value === '' ? undefined` |
+| Deleted node: property loses node name and map pin, no crash | Code: pages/properties/[slug].astro, lib/content.ts |
+| Deleted property: its testimonials stop showing | Code: lib/content.ts getTestimonialsForProperty |
+| Testimonials only on the linked property's page | Code: pages/properties/[slug].astro |
+| Rating 0 hides stars; Review Type not shown | Code: property-detail.tsx |
+| Hidden properties and nodes have no page | Code: getStaticPaths use published-only lists; Live 404 |
+| Popular Business Node and Main Phone Number not used | Code: getPopularNodes never called; settings phone never read |
+| Home essentials come from Home Page > Essentials shown | Code: pages/index.astro; Live list add/remove (reset) |
+| Terms and Privacy text editable in PAGES | Code: pages/terms and pages/privacy read termsPage/privacyPage |
+| Light logo in top menu, dark logo in footer | Code: header.tsx, mobile-menu.tsx, footer.tsx |
+| Social icon chosen by platform name | Code: footer.tsx resolveSocialSlug |
+| Every field name and help text | keystatic.config.ts and Live |
