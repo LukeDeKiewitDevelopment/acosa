@@ -9,9 +9,10 @@ directoryCopy:
       options relevant to your destination rather than searching through
       hundreds of unrelated stays.
     heroEyebrow: FIND ACCOMMODATION BY LOCATION
-    heroImage: ../../assets/images/pages/site-settings/directoryCopy/businessNodes/heroImage.png
+    heroImage: >-
+      ../../assets/images/pages/site-settings/directoryCopy/businessNodes/heroImage.png
     primaryCtaLabel: Explore Business Nodes
-    primaryCtaLink: "#directory"
+    primaryCtaLink: '#directory'
     directoryEyebrow: EXPLORE ACOSA'S BUSINESS NODES
     directoryHeading: Find accommodation where you need to do business.
     assistanceEyebrow: HERE TO HELP
@@ -19,7 +20,8 @@ directoryCopy:
     assistanceBody: >-
       Tell us where you need to be and what matters for your stay. ACOSA can
       help you explore suitable accommodation in the network.
-    assistanceImage: ../../assets/images/pages/site-settings/directoryCopy/businessNodes/assistanceImage.png
+    assistanceImage: >-
+      ../../assets/images/pages/site-settings/directoryCopy/businessNodes/assistanceImage.png
   properties:
     title: All Properties | ACOSA
     description: Browse vetted business accommodation properties across South Africa.
@@ -35,7 +37,8 @@ directoryCopy:
       We're building our accommodation network around quality, not simply
       quantity. New business nodes and carefully selected properties will be
       added as the ACOSA network expands.
-    networkImage: ../../assets/images/pages/site-settings/directoryCopy/properties/networkImage.png
+    networkImage: >-
+      ../../assets/images/pages/site-settings/directoryCopy/properties/networkImage.png
     networkCtaLabel: Explore Business Nodes
     networkCtaLink: /business-nodes
 uiCopy:
@@ -66,7 +69,7 @@ uiCopy:
     selfServiceLabel: Self-service discovery
     assistedLabel: Assisted enquiry
     teamsEyebrow: Teams & project stays
-    requirementsIntro: "To help us understand what you need, please include:"
+    requirementsIntro: 'To help us understand what you need, please include:'
   listYourProperty:
     whoWeWorkWithNav: Who we work with
     includedNav: What's included
@@ -74,7 +77,7 @@ uiCopy:
     visibilityNav: Visibility
     pricingNav: Pricing
     joinNav: How to join
-    worksWithIntro: "ACOSA works with properties that:"
+    worksWithIntro: 'ACOSA works with properties that:'
     whyAcosaLabel: Why ACOSA?
     whyAcosaLink: /why-acosa#acosa-approved
     listingSupportEyebrow: LISTING SUPPORT
@@ -83,7 +86,9 @@ uiCopy:
     routesEyebrow: Choose the right route
     routesHeading: Which option applies to you?
     readyHeading: Ready to get in touch?
-    readyBody: Share the relevant details above so we can direct your enquiry appropriately.
+    readyBody: >-
+      Share the relevant details above so we can direct your enquiry
+      appropriately.
     bookingCta: Email Your Booking Requirements
     applicationCta: Request Your Property Application
     whatsappCta: WhatsApp ACOSA
@@ -160,14 +165,13 @@ logos:
     image: ../../assets/images/brand/logos/dark/image.png
     alt: ACOSA Logo
 footerDescription: >-
-  ACOSA connects business travellers and corporate accommodation bookers with carefully selected independent properties in key South African business nodes.
-defaultWhatsapp: "+27 76 519 0092"
+  ACOSA connects business travellers and corporate accommodation bookers with
+  carefully selected independent properties in key South African business nodes.
+defaultWhatsapp: +27 76 519 0092
 enquiryEmail: info@acosa.co.za
-phone: "+27 76 519 0092"
+phone: +27 76 519 00929
 socialLinks:
   - label: LinkedIn
     url: https://www.linkedin.com/company/acosaza/
   - label: Facebook
     url: https://www.facebook.com/ACOSA
-  # - label: Instagram
-  #   url: https://www.instagram.com/acosa
