@@ -79,9 +79,24 @@ Sources: **Live** = seen in the live editor at www.acosa.co.za/keystatic. **Live
 | Google Maps map pin: right-click, numbers at the top of the menu, click to copy | Web: support.google.com/maps/answer/18539; matches the editor's Map pin help text |
 | Google Maps link: Share, then Copy link | Web: support.google.com/maps/answer/7101463; matches the editor's help text |
 
+## Added 2 Dec 2026, afternoon
+| Guide claim | Source |
+|---|---|
+| Screenshots | All 34 screens recaptured live (light mode) at full resolution: the editor rendered at 2x and 4 tiles stitched into 1600 x 1094. Each was compared with its earlier capture to confirm it is the same screen. Nothing was saved while capturing; the delete box was cancelled and the edit boxes were closed without changes. |
+| Province filter shows only when published properties span more than one province | property-search.tsx (showProvince = provinceOptions.length > 1) |
+| Properties search looks in name, property type, province, business node and street address only | lib/property-search.ts matchesPropertySearchQuery |
+| Card shows first 3 essentials; single wide card shows up to 6 | property-card.tsx (slice(0, isFeature ? 6 : 3)) |
+| Approved badge links to /why-acosa#acosa-approved on the property page only; not a link on cards | property-detail.tsx 140; property-card.tsx 95 |
+| Business Nodes map shows names at zoom 7.5 and up, or for the pin or list item under the pointer; clicking a pin opens the node page | business-node-explorer.tsx (LABEL_ZOOM, activeId, onClick) |
+
+## Live logo test, 2 Dec 2026
+| Test | Result |
+|---|---|
+| Re-upload the identical light logo (SHA-256 836b5f2e..., 1101119 bytes, read from the editor's own copy) and click Save | Keystatic did not count it as a change (no Unsaved label). Save produced no commit: origin/main stayed at ad20f47 and the logo hash is unchanged. So a live logo save could not be tested without changing the logo file. Saving a different logo is tested in the local copy only (see above). |
+
 ## Not verified
 | Claim | Status |
 |---|---|
 | A failed rebuild keeps the last working version live | Not promised in the guide. Builds did fail during testing on 1 Dec (about 15:30 to 16:03); what visitors saw then was not recorded. |
 | Squoosh and Google Maps steps on Vanessa's own computer | Tested in Claude's browser only. |
-| Saving a logo live | Tested only in the local copy (see above). |
+| Saving a different logo live | Tested only in the local copy. The live re-upload of the same file made no commit (see above). |

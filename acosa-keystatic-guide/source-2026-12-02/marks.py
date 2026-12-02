@@ -1,5 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont
-S='/home/claude/shots3/'; O='/home/claude/build2/img/'
+S='/home/claude/shots4/'
+DY={'04-property-photo.png':3,'05-gallery.png':4,'07-text-tags.png':3,'09-contact.png':3,'10-seo.png':-3,'12-node-map.png':5,'17-home-section.png':-1,'18-home-button.png':1}; O='/home/claude/build2/img/'
 GOLD=(213,141,5); NAVY=(5,10,60)
 FONT=ImageFont.truetype('/home/claude/build2/fonts/Poppins-Bold.ttf',22)
 SC=2
@@ -26,7 +27,7 @@ FIGS = {
  'testi': ('14-testimonial.png', [(2,(229,110,764,135)),(3,(229,263,764,320)),(4,(229,413,378,437)),(5,(229,490,764,515))]),
  'tag': ('15-tag.png', [(2,(229,90,776,115)),(3,(697,152,776,177)),(4,(229,229,776,254))]),
  'home': ('16-home.png', [(1,(8,284,182,306)),(2,(229,198,764,222)),(3,(229,259,764,332)),(4,(229,369,308,393))]),
- 'homesection': ('17-home-section.png', [(2,(229,64,764,90)),(4,(229,283,308,307))]),
+ 'homesection': ('17-home-section.png', [(1,(229,64,764,90)),(2,(229,283,308,307))]),
  'button': ('18-home-button.png', [(2,(229,324,764,349)),(3,(229,402,764,427))]),
  'list': ('19-lyp-pricing.png', [(1,(229,215,270,239)),(2,(229,258,764,284)),(3,(236,262,250,280)),(4,(729,260,752,282))]),
  'edititem': ('20-edit-item.png', [(5,(175,233,626,257))]),
@@ -44,22 +45,32 @@ FIGS = {
  'squoosh': ('13-squoosh.png', [(2,(742,106,780,128)),(3,(653,226,778,252)),(4,(596,492,726,528)),(5,(738,482,794,538)),(6,(12,12,58,54))]),
 }
 BELOW={'buttons'}
+ABOVE={('additem',7),('text',2),('list',2),('menu',2)}
+CORNERN={('home',1)}
+BELOWN={('delete',3),('delete',4)}
 CORNER={'squoosh','dash','branch'}
 def make(fid):
     src, marks = FIGS[fid]
-    im = Image.open(S+src).convert('RGB').resize((1600,1094), Image.LANCZOS)
+    im = Image.open(S+src).convert('RGB')
+    assert im.size==(1600,1094), src
+    dy=DY.get(src,0)
+    sh=lambda x0,y1: dy if (x0>=200 and y1>50) else 0
+    marks=[(n,(x0,y0-sh(x0,y1),x1,y1-sh(x0,y1))) for n,(x0,y0,x1,y1) in marks]
     d = ImageDraw.Draw(im)
     for n,(x0,y0,x1,y1) in marks:
         d.rounded_rectangle((x0*SC-3,y0*SC-3,x1*SC+3,y1*SC+3), radius=8, outline=GOLD, width=5)
     for n,(x0,y0,x1,y1) in marks:
         r=19
-        if fid in BELOW or y1 < 42: cx=(x0+x1)*SC//2; cy=y1*SC+r+8          # header buttons: under
+        if (fid,n) in BELOWN: cx=(x0+x1)*SC//2; cy=y1*SC+r+8
+        elif (fid,n) in ABOVE: cx=(x0+x1)*SC//2; cy=y0*SC-r-8
+        elif fid in BELOW or y1 < 42: cx=(x0+x1)*SC//2; cy=y1*SC+r+8          # header buttons: under
+        elif (fid,n) in CORNERN: cx=max(r+2,x0*SC-6); cy=max(r+2,y0*SC-6)
         elif x0 < 20 and fid not in CORNER: cx=x1*SC+r+8; cy=(y0+y1)*SC//2  # menu item: right of it
         elif fid in CORNER or x0*SC-r-12 < r: cx=max(r+2,x0*SC-6); cy=max(r+2,y0*SC-6)
         else: cx=x0*SC-r-10; cy=(y0+y1)*SC//2                               # field: left of it, label stays clear
         d.ellipse((cx-r,cy-r,cx+r,cy+r), fill=GOLD, outline=(255,255,255), width=3)
         d.text((cx,cy+1), str(n), fill=NAVY, font=FONT, anchor='mm')
-    im.save(O+fid+'.jpg', quality=88, optimize=True, progressive=False)
+    im.save(O+fid+'.jpg', quality=92, optimize=True, progressive=False)
 if __name__=='__main__':
     for f in FIGS: make(f)
     print(len(FIGS),'figures')

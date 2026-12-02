@@ -120,7 +120,7 @@ print('\n== 8. Screenshots ==')
 figs = re.findall(r'<img src="img/([^"]+\.jpg)"', src)
 sizes = {Image.open(B/'img'/f).size for f in figs}
 res(sizes == {(1600, 1094)}, f'{len(figs)} screenshots at 182 mm (full width), light mode, unblurred full screen (by eye)')
-print('INFO the files are 1600 px wide, doubled from 800 px browser captures, so real detail is about 112 dpi at 182 mm (editor text prints at about 7 pt)')
+print('INFO the screenshots are real 1600 px captures (browser rendered at 2x, 4 tiles stitched), about 223 dpi at 182 mm')
 unused = sorted(set(re.findall(r"^ '([a-z]+)':", (B/'marks.py').read_text(), flags=re.M)) - {f[:-4] for f in figs})
 res(not unused, 'every marked screenshot is used' + ('' if not unused else ': unused ' + ', '.join(unused)))
 # markers match a step number in the same task
