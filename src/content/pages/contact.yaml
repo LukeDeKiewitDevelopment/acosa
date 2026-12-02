@@ -2,11 +2,12 @@ hero:
   eyebrow: WELCOME TO ACOSA
   heading: How can we help?
   body: >-
-    Whether you're looking for a business stay, arranging accommodation for a team, or exploring a property listing, choose the route that fits. We're here to help you take the next step.
+    Whether you're looking for a business stay, arranging accommodation for a
+    team, or exploring a property listing, choose the route that fits. We're
+    here to help you take the next step.
   image: ../../assets/images/pages/contact/hero/image.png
-
 contactRoutes:
-  - number: "1"
+  - number: '1'
     title: I need accommodation.
     description: Looking for a business stay for yourself?
     details:
@@ -14,8 +15,10 @@ contactRoutes:
       - Check-in and check-out dates
       - Number of guests
       - Essential amenities or requirements
-
-  - number: "2"
+    cta: {}
+    primaryCta: {}
+    secondaryCta: {}
+  - number: '2'
     title: I'm booking for a company or team.
     description: Tell us where, when, and for how many travellers.
     details:
@@ -23,8 +26,10 @@ contactRoutes:
       - Number of travellers and rooms required
       - Travel dates and length of stay
       - Budget and any special requirements
-
-  - number: "3"
+    cta: {}
+    primaryCta: {}
+    secondaryCta: {}
+  - number: '3'
     title: I want to list my property.
     description: Interested in reaching ACOSA's corporate accommodation audience?
     details:
@@ -35,22 +40,27 @@ contactRoutes:
     note: We'll send you the official application form and explain the next steps.
     learnMoreLabel: Learn About Listing with ACOSA
     learnMoreLink: /list-your-property
-
-  - number: "4"
+    cta: {}
+    primaryCta: {}
+    secondaryCta: {}
+  - number: '4'
     title: Something else?
     description: For general enquiries.
     details:
       - Brief description of your enquiry
       - Relevant property, location or service (if applicable)
       - Your name and contact details
-
+    cta: {}
+    primaryCta: {}
+    secondaryCta: {}
 footer:
   business:
     heading: ACOSA
-    tagline: Curated Business Accommodation
+    tagline: Curated Business Accommodation TEST
     description: >-
-      ACOSA connects business travellers and corporate accommodation bookers with carefully selected independent properties in key South African business nodes.
-
+      ACOSA connects business travellers and corporate accommodation bookers
+      with carefully selected independent properties in key South African
+      business nodes.
   sections:
     - title: Explore
       links:
@@ -62,7 +72,6 @@ footer:
           link: /why-acosa
         - label: For Companies
           link: /for-companies
-
     - title: For Accommodation Providers
       links:
         - label: List Your Property
@@ -71,16 +80,14 @@ footer:
           link: email
         - label: WhatsApp ACOSA
           link: whatsapp
-
   legal:
     - label: Terms & Conditions
       link: /terms
     - label: Privacy Policy
       link: /privacy
-
-  copyright: "© 2026 ACOSA. All rights reserved."
-
+  copyright: © 2026 ACOSA. All rights reserved.
 seo:
   title: Contact ACOSA
   description: >-
-    Contact ACOSA for business accommodation enquiries, corporate bookings, or property listing applications. Reach us via WhatsApp or email.
+    Contact ACOSA for business accommodation enquiries, corporate bookings, or
+    property listing applications. Reach us via WhatsApp or email.
