@@ -56,7 +56,7 @@ ul li { margin-bottom: 1mm; }
 ul li::marker { color: #d58d05; }
 
 figure { margin: 2mm 0 3mm; break-inside: avoid; }
-figure img { width: 137mm; margin: 0 auto; display: block; border: 0.5pt solid #cfc6b4; border-radius: 1.5mm; }
+figure img { width: 182mm; margin: 0 auto; display: block; border: 0.5pt solid #cfc6b4; border-radius: 1.5mm; }
 figure.half img { width: 100%; }
 figcaption { font: 500 8pt/1.35 Poppins; color: #8a5a00; margin-top: 1.2mm; }
 

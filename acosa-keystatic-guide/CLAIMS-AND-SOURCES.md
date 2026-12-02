@@ -33,6 +33,25 @@ Sources: **Live** = seen in the live editor at www.acosa.co.za/keystatic. **Live
 | Logos: Choose file replaces the logo; website uses the new one | Local 2 Dec: test PNG uploaded to Light Logo and saved (file replaced in place, site.yaml unchanged), `astro build` completed and the home page used the new 600 × 200 logo. Not saved live. |
 | Directory pages in Site Settings, with Business nodes hero image, Assistance section image, Network section image | Live 2 Dec; keystatic.config.ts |
 
+## Checked in the local copy of the editor, 2 Dec 2026 (nothing saved live; all reverted)
+| Guide claim | Result |
+|---|---|
+| A purple Unsaved label appears at the top, next to the buttons | Local: typed in Property name; label at the top left of the buttons. Gone after Reset changes. |
+| An empty required box blocks Save; the box turns red with a message | Local: emptied Property name, clicked Save: red box, "Property name must not be empty", nothing written (git clean). |
+| After Create, the new entry opens with "Entry created"; the button is Save | Keystatic 0.5.50 code (keystatic-core-ui.js: router.push to the item page, toast "Entry created"). Local test created the file, but the dev server reloaded the page, so the redirect was not seen. |
+| Changing a tag's slug makes the tag disappear from every property | Local: renamed reliable-wifi; properties kept the old slug; build passed; pitzer-suites, cornerhouse-on-conan and the-wild-olive-guesthouse pages lost "Reliable WiFi" (live pitzer-suites page has it). |
+
+## Code checks added 2 Dec 2026 (origin/main b920813)
+| Guide claim | Source |
+|---|---|
+| Short summary: under the name on the property page; on the card when a list has one property; Google description when Meta description is empty | property-detail.tsx 143; property-card.tsx 132 and PropertyGridView; properties/[slug].astro 128 |
+| Contact route icon from the Title: list/property house, company/team building, accommodation bed, else question mark | contact/index.astro routeIcon |
+| "help" in the Contact hero heading underlined in gold; none if the heading has no "help" | contact/index.astro helpHeadingIndex |
+| Home Property owner CTA used only where the matching Property owners box is empty | index.astro ownerHeading, body, button labels |
+| Business Nodes automatic drop-down only while Destination is /business-nodes and Dropdown items is empty | Layout.astro navItems |
+| Properties UI copy Search nav and Network nav not used | Code (brief, 1 Dec) |
+| Long-text Image: Image details box with File name and Alt text | Live 1 Dec |
+
 ## Website behaviour (Code, origin/main b920813)
 | Guide claim | Source |
 |---|---|
