@@ -1,0 +1,96 @@
+== 1. Purpose point 3: every content task has a section with 2+ steps ==
+PASS Property: change words and contact details: "Change a property's words and contact details" p.7, 12 steps, 4 screenshot(s)
+PASS Property: change main photo and gallery: "Change a property's photos" p.10, 10 steps, 3 screenshot(s)
+PASS Property: add or remove tags: "Add or remove a property's tags" p.12, 6 steps, 2 screenshot(s)
+PASS Property: add a new property: "Add a new property" p.7, 6 steps, 1 screenshot(s)
+PASS Property: approve and feature: "Publish, approve and feature a property" p.13, 5 steps, 1 screenshot(s)
+PASS Property: hide, show or delete: "Hide, show or delete an entry" p.14, 6 steps, 1 screenshot(s)
+PASS Node: add / change / map pin: "Add or change a business node and its map pin" p.15, 6 steps, 1 screenshot(s)
+PASS Testimonial: add and link / hide / delete: "Add, hide or delete a review" p.16, 6 steps, 1 screenshot(s)
+PASS Tag: add / rename or icon / remove: "Add, rename or remove a tag" p.16, 5 steps, 1 screenshot(s)
+PASS Pages: words or a photo: "Change words or a photo on a page" p.17, 5 steps, 1 screenshot(s)
+PASS Pages: a list and a button: "Change a list or a button on a page" p.18, 10 steps, 3 screenshot(s)
+PASS Pages: Terms or Privacy text: "Change the Terms or Privacy text" p.19, 5 steps, 1 screenshot(s)
+PASS Site Settings: menu and drop-downs: "Change the menu" p.20, 7 steps, 2 screenshot(s)
+PASS Site Settings: footer links: "Change the footer links" p.21, 7 steps, 2 screenshot(s)
+PASS Site Settings: logos: "Change the logos" p.22, 4 steps, 1 screenshot(s)
+PASS Site Settings: social links and contact details: "Change contact details and social links" p.23, 7 steps, 2 screenshot(s)
+PASS Site Settings: directory pages: "Change the Business Nodes and Properties pages" p.24, 3 steps, 1 screenshot(s)
+PASS Website wording: "Change a message or label in Website wording" p.25, 3 steps, 1 screenshot(s)
+PASS SEO: "Help Google and link previews" p.25, 4 steps, 1 screenshot(s)
+PASS mentions "business node"
+PASS mentions "Map pin"
+PASS mentions "Dropdown items"
+PASS mentions "Rating"
+PASS mentions "Icon"
+PASS mentions "Regenerate"
+
+== 2. Required chapter content ==
+PASS How Keystatic works: all present
+PASS Find your way around: all present
+PASS Mistakes can be fixed: all present
+PASS Your first change: all present
+PASS You run the website: all present
+PASS End chapters: all present
+
+== 3. Out-of-date editor help texts are corrected in the guide ==
+PASS Approval Score: "does not show it"
+PASS Popular Business Node: "does not use it"
+PASS Enquiry Email: "website has no forms"
+PASS Default WhatsApp Number: "floats on every page"
+PASS testimonial Property: "does not show reviews without a property"
+
+== 4. Editor box labels (keystatic.config.ts) named in the guide, or left out on purpose ==
+PASS properties: 36 labels, all named or listed
+PASS businessNodes: 16 labels, all named or listed
+PASS testimonials: 10 labels, all named or listed
+INFO Site Settings, page and Website wording boxes (about 300) are covered by group with the rules for each kind of box; not checked one by one.
+
+== 5. Banned content ==
+PASS sign-in words: 1 sentence(s), allowed (in When to contact Luke): 1
+PASS no em dashes or double dashes
+PASS no en dashes in the guide text
+PASS no American spellings
+PASS no diagrams
+
+== 6. Luke only for emergencies ==
+   - Written for Vanessa, content owner of ACOSA December 2026 Contents Start here How Keystatic works Find your way around Mistakes can be fixed
+   - The pictures show Luke's name at the bottom left, because he took them.
+   - Luke can usually bring it back from the history, so tell him quickly.
+   - You deleted something by mistake Contact Luke straight away.
+   - When to contact Luke You run the website yourself.
+   - Contact Luke only in an emergency: The website is down, or looks broken for everyone.
+   - Luke de Kiewit Email: luke.
+PASS 7 sentences name Luke (start note, delete, chapter 9 and 10 only)
+PASS Luke contact details present
+
+== 7. PDF ==
+PASS A4 page size (595.3 x 841.9 pt)
+PASS 28 pages (limit 30)
+PASS all fonts embedded: CPJQII+Poppins-Semi-Bold emb=yes, DPVHXF+Poppins-Bold emb=yes, HDGQXH+Montserrat-Bold emb=yes, UTEHVE+Montserrat-Ultra-Bold emb=yes, UZTMDC+Poppins-Medium emb=yes, XJHXHJ+Montserrat-Semi-Bold emb=yes, YIHGEP+Poppins emb=yes
+PASS internal links resolve
+
+== 8. Screenshots ==
+PASS 34 screenshots, all 1600 px wide = 297 dpi at 137 mm, light mode, unblurred full screen (by eye)
+PASS every marked screenshot is used
+PASS marker numbers checked against step numbers in the same part (failures listed above if any)
+
+== 9. Layout: page fill and stranded headings ==
+PASS page fill (min 66% except cover, contents, last) and stranded headings checked; failures listed above if any
+
+== 10. Reading level ==
+INFO 392 sentences, average 11.3 words, 27 over 20 words, 8 over 25 words
+   long: ACOSA website editor guide Your guide to editing the ACOSA website How to change the words, photos, properties, business nodes, reviews and settings on www.acos
+   long: Change a property's photos Photos should be landscape (wider than tall), at least about 1600 × 900 pixels, JPG, PNG or WebP, and under 2 MB.
+   long: ( Remove takes the photo away, but this box is required.) In Hero image alt text , describe the photo in a few words, for example "Pool and garden at Pitzer Sui
+   long: ( Popular Business Node says it is used on the home page, but the website does not use it at the moment.) Google Maps Link : in Google Maps, find the area, clic
+   long: A few boxes are not used by the website at the moment: the founder trust strip and the Why ACOSA preview on the Home Page, the application form introduction on 
+   long: Change a list or a button on a page A list, for example Pricing To add an item, click Add , fill in the Add item box and click Add .
+   long: Default WhatsApp Number : used for every ACOSA WhatsApp button, including the round one that floats on every page (the help text mentions only the home and cont
+   long: Change a message or label in Website wording Website wording holds the small texts of the website: the ready-made email and WhatsApp messages, button words, lab
+
+== Not proven by this script ==
+- That Vanessa finds it clear and feels confident.
+- Each factual sentence against its source: done by hand against the brief, section 8, and the checks made on 2 Dec (listed in the report).
+
+RESULT: 0 failure(s)

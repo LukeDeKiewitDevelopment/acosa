@@ -1,0 +1,74 @@
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url(fonts/Montserrat-Bold.ttf); }
+@font-face { font-family: "Montserrat"; font-weight: 800; src: url(fonts/Montserrat-ExtraBold.ttf); }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url(fonts/Montserrat-SemiBold.ttf); }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url(fonts/Poppins-Regular.ttf); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: italic; src: url(fonts/Poppins-Italic.ttf); }
+@font-face { font-family: "Poppins"; font-weight: 500; src: url(fonts/Poppins-Medium.ttf); }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url(fonts/Poppins-SemiBold.ttf); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url(fonts/Poppins-Bold.ttf); }
+
+@page {
+  size: A4;
+  margin: 15mm 14mm 16mm 14mm;
+  background: #faf8f4;
+  @bottom-left { content: "ACOSA website editor guide"; font: 500 7.5pt Poppins; color: #8a5a00; }
+  @bottom-right { content: counter(page); font: 600 8pt Poppins; color: #050a3c; }
+}
+@page cover { margin: 0; background: #050a3c; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page contents { @bottom-left { content: none; } @bottom-right { content: none; } }
+
+html { font-family: Poppins; font-size: 9.4pt; line-height: 1.45; color: #1d2240; }
+body { margin: 0; counter-reset: ch; }
+p { margin: 0 0 2.2mm; }
+strong, b { font-weight: 600; color: #050a3c; }
+a { color: #8a5a00; text-decoration: none; }
+
+.cover { page: cover; height: 297mm; position: relative; color: #fff; break-after: page; }
+.cover .band { position: absolute; left: 0; right: 0; top: 0; height: 6mm; background: #d58d05; }
+.cover .logo { position: absolute; left: 22mm; top: 32mm; width: 80mm; background: #fff; border-radius: 4mm; padding: 6mm 8mm; }
+.cover .logo img { width: 100%; display: block; }
+.cover h1 { position: absolute; left: 22mm; right: 22mm; top: 105mm; font: 800 30pt/1.15 Montserrat; margin: 0; color: #fff; }
+.cover .sub { position: absolute; left: 22mm; right: 30mm; top: 160mm; font: 400 13pt/1.5 Poppins; color: #e9e6ff; }
+.cover .who { position: absolute; left: 22mm; bottom: 28mm; font: 500 10pt/1.6 Poppins; color: #d58d05; }
+
+.contents { page: contents; break-after: page; }
+.contents h2 { font: 800 20pt Montserrat; color: #050a3c; margin: 2mm 0 4mm; }
+.contents ol { list-style: none; padding: 0; margin: 0; }
+.contents li { margin: 0; }
+.contents li a { display: block; color: #1d2240; padding: 0.9mm 0; border-bottom: 0.3pt solid #e3dccd; }
+.contents li.chap a { font: 700 10.5pt Montserrat; color: #050a3c; padding-top: 2.2mm; }
+.contents li.sub a { padding-left: 9mm; font-size: 8.6pt; }
+.contents li.chap a::before { content: target-counter(attr(href), ch) ".  "; color: #d58d05; }
+.contents li a::after { content: leader(" ") target-counter(attr(href), page); color: #8a5a00; font-weight: 600; }
+
+h2.chapter { counter-increment: ch; font: 800 19pt/1.2 Montserrat; color: #050a3c; margin: 0 0 4mm; padding-top: 1mm; break-before: page; break-after: avoid; }
+h2.chapter::before { content: counter(ch); display: inline-block; width: 11mm; height: 11mm; line-height: 11mm; text-align: center; margin-right: 3.5mm; background: #d58d05; color: #050a3c; border-radius: 2mm; font-size: 15pt; vertical-align: 1mm; }
+h2.chapter.flow { break-before: auto; margin-top: 7mm; }
+h3 { font: 700 12.2pt/1.25 Montserrat; color: #050a3c; margin: 5mm 0 2mm; break-after: avoid; }
+h3 + p, h3 + ol, h3 + ul { break-before: avoid; }
+h4 { font: 700 10pt Montserrat; color: #8a5a00; margin: 3.5mm 0 1.2mm; break-after: avoid; }
+
+ol.steps { list-style: none; padding: 0; margin: 0 0 2.5mm; }
+ol.steps > li { position: relative; padding-left: 8.5mm; margin-bottom: 1.2mm; break-inside: avoid; }
+ol.steps > li::before { content: attr(data-n); position: absolute; left: 0; top: 0.2mm; width: 5.6mm; height: 5.6mm; line-height: 5.6mm; border-radius: 50%; text-align: center; background: #d58d05; color: #050a3c; font: 700 8pt Poppins; }
+ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+ul li { margin-bottom: 1mm; }
+ul li::marker { color: #d58d05; }
+
+figure { margin: 2mm 0 3mm; break-inside: avoid; }
+figure img { width: 137mm; margin: 0 auto; display: block; border: 0.5pt solid #cfc6b4; border-radius: 1.5mm; }
+figure.half img { width: 100%; }
+figcaption { font: 500 8pt/1.35 Poppins; color: #8a5a00; margin-top: 1.2mm; }
+
+.note { background: #fff; border-left: 2.2mm solid #d58d05; padding: 2.4mm 3.5mm; margin: 2.5mm 0 3.5mm; border-radius: 0 1.5mm 1.5mm 0; break-inside: avoid; }
+.note.warn { border-left-color: #b3261e; }
+.note p:last-child { margin-bottom: 0; }
+.note .t { font: 700 9pt Montserrat; color: #050a3c; display: block; margin-bottom: 0.8mm; }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.6pt; }
+th { text-align: left; background: #050a3c; color: #fff; font: 600 8.6pt Poppins; padding: 1.6mm 2.2mm; }
+td { padding: 1.1mm 2.2mm; border-bottom: 0.4pt solid #e3dccd; vertical-align: top; background: #fff; }
+tr { break-inside: avoid; }
+.keep { break-inside: avoid; }
+.contact-box { background: #050a3c; color: #fff; border-radius: 2mm; padding: 4mm 5mm; margin: 3mm 0; }
+.contact-box strong { color: #d58d05; }
