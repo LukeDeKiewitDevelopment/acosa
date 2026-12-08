@@ -193,7 +193,6 @@ const organisationSchema: Record<string, unknown> = {
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="ACOSA" />
-
     <meta
       name="twitter:card"
       content={ogImageUrl ? "summary_large_image" : "summary"}
@@ -201,6 +200,10 @@ const organisationSchema: Record<string, unknown> = {
     <meta name="twitter:title" content={title} />
     {description && <meta name="twitter:description" content={description} />}
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    <meta
+      name="google-site-verification"
+      content="8dDW5G95UPJNUzuUudikTpmrTLuWEp3NNzK-SuVN5WU"
+    />
 
     <link rel="canonical" href={canonicalUrl} />
 
