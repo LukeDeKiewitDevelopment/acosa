@@ -34,7 +34,10 @@ export type NavSubItem = {
 
 export function isActivePath(href: string, currentPath = "") {
   if (href === "/") return currentPath === "/";
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  // currentPath arrives with its trailing slash stripped; hrefs may or may
+  // not have one (canonical form is with), so compare without it.
+  const base = href.replace(/\/+$/, "");
+  return currentPath === base || currentPath.startsWith(`${base}/`);
 }
 
 const navLinkClassName =
@@ -145,7 +148,7 @@ const HeaderView = ({ logo, navItems, currentPath }: HeaderProps) => {
             className="hidden sm:inline-flex"
           >
             <a
-              href="/business-nodes"
+              href="/business-nodes/"
               data-acosa-track="header_find_accommodation"
             >
               {w.general.findAccommodationButton}

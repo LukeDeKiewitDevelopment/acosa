@@ -135,7 +135,7 @@ export const MobileMenu = ({
         <SheetFooter className="gap-4 px-5 pb-6">
           <Button variant="default" size="lg" asChild className="w-full">
             <a
-              href="/business-nodes"
+              href="/business-nodes/"
               data-acosa-track="menu_find_accommodation"
             >
               {w.general.findAccommodationButton}

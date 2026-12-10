@@ -4,12 +4,14 @@ import {
   nodes,
   Markdoc,
 } from "@astrojs/markdoc/config";
+import { canonicalHref } from "./src/lib/site-link.ts";
 
 /* A link typed without "https://" (e.g. www.example.co.za) would otherwise
-   become a broken address relative to the page. Site paths (/contact),
-   anchors (#part) and mailto:/tel: links are left as they are. */
+   become a broken address relative to the page. Site paths (/contact) get
+   their canonical trailing slash; anchors (#part) and mailto:/tel: links
+   are left as they are. */
 function fullLink(href) {
-  const link = String(href ?? "").trim();
+  const link = canonicalHref(String(href ?? "").trim());
   return link && !/^([a-z][a-z\d+.-]*:|\/|#|\?)/i.test(link)
     ? `https://${link}`
     : link;

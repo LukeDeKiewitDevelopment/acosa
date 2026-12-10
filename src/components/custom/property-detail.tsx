@@ -137,7 +137,7 @@ const PropertyDetailView = ({
               </p>
             )}
             {property.approved && (
-              <ApprovedBadge href="/why-acosa#acosa-approved" />
+              <ApprovedBadge href="/why-acosa/#acosa-approved" />
             )}
           </div>
           {property.shortDescription && (
@@ -379,7 +379,7 @@ const PropertyDetailView = ({
           <p className="type-small">{w.propertyPage.helpText}</p>
           <CtaLink
             label={w.propertyPage.helpButton}
-            href="/contact"
+            href="/contact/"
             variant="link"
             trackingKey="property_ask_acosa_click"
             className="mt-1 text-sm"

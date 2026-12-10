@@ -93,29 +93,29 @@ const FooterView = ({
       title: "Explore",
       links: [
         { label: "Home", href: "/" },
-        { label: "Business Nodes", href: "/business-nodes" },
-        { label: "Properties", href: "/properties" },
-        { label: "Why ACOSA?", href: "/why-acosa" },
+        { label: "Business Nodes", href: "/business-nodes/" },
+        { label: "Properties", href: "/properties/" },
+        { label: "Why ACOSA?", href: "/why-acosa/" },
       ],
     },
     {
       title: "For Companies",
       links: [
-        { label: "Corporate Accommodation", href: "/for-companies" },
-        { label: "Find Accommodation", href: "/business-nodes" },
-        { label: "Contact ACOSA", href: "/contact" },
+        { label: "Corporate Accommodation", href: "/for-companies/" },
+        { label: "Find Accommodation", href: "/business-nodes/" },
+        { label: "Contact ACOSA", href: "/contact/" },
       ],
     },
     {
       title: "For Properties",
       links: [
-        { label: "Why List with ACOSA?", href: "/list-your-property#why-list" },
+        { label: "Why List with ACOSA?", href: "/list-your-property/#why-list" },
         {
           label: "What's Included",
-          href: "/list-your-property#whats-included",
+          href: "/list-your-property/#whats-included",
         },
-        { label: "Pricing", href: "/list-your-property#pricing" },
-        { label: "Apply to List", href: "/list-your-property#apply" },
+        { label: "Pricing", href: "/list-your-property/#pricing" },
+        { label: "Apply to List", href: "/list-your-property/#apply" },
       ],
     },
     {
@@ -139,8 +139,8 @@ const FooterView = ({
     {
       title: "Legal",
       links: [
-        { label: "Terms & Conditions", href: "/terms" },
-        { label: "Privacy Policy", href: "/privacy" },
+        { label: "Terms & Conditions", href: "/terms/" },
+        { label: "Privacy Policy", href: "/privacy/" },
       ],
     },
   ];

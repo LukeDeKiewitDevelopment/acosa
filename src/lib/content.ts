@@ -206,7 +206,7 @@ export async function buildNodeSummaries(
         name: node.data.name,
         city: node.data.city || "",
         province: node.data.province,
-        href: `/business-nodes/${node.data.province}/${node.id}`,
+        href: `/business-nodes/${node.data.province}/${node.id}/`,
         propertyCount: properties.filter(
           (property) => property.data.businessNode.id === node.id,
         ).length,
@@ -347,7 +347,7 @@ export function resolveCtaLink(
   },
 ): string {
   if (link === "email") {
-    if (!isConfiguredContactValue(options.email)) return "/contact";
+    if (!isConfiguredContactValue(options.email)) return "/contact/";
     return mailtoLink(
       options.email,
       options.emailSubject ?? generalEmailSubject,
@@ -356,7 +356,7 @@ export function resolveCtaLink(
   }
   if (link === "whatsapp") {
     const whatsappNumber = options.whatsappNumber ?? "";
-    if (!isConfiguredContactValue(whatsappNumber)) return "/contact";
+    if (!isConfiguredContactValue(whatsappNumber)) return "/contact/";
     return whatsappLink(whatsappNumber, options.whatsappMessage);
   }
   return link;

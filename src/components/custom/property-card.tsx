@@ -64,7 +64,7 @@ export const PropertyCard = ({
   className,
 }: PropertyCardProps) => {
   const w = useWording();
-  const href = `/properties/${item.id}`;
+  const href = `/properties/${item.id}/`;
   const location = [item.businessNodeLabel, item.provinceLabel]
     .filter(Boolean)
     .join(", ");

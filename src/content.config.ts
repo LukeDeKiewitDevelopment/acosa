@@ -3,6 +3,7 @@ import { WORDING } from "./lib/wording-defaults";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { PROVINCES, type ProvinceSlug } from "@/lib/provinces";
+import { canonicalHref } from "@/lib/site-link";
 
 // ---------------------------------------------------------------------------
 // Shared image-context type (structural — no internal Astro imports needed)
@@ -23,6 +24,11 @@ const validUrlString = z.string().transform((value) => {
     return "";
   }
 });
+
+// Button/menu links typed in Keystatic ("/contact", "email", "#part", or a
+// full URL). Internal page links get the trailing slash of their canonical
+// URL here, so every page links to the address Google indexes.
+const siteLink = z.string().transform(canonicalHref);
 
 function seoFields({ image }: ImageCtx) {
   return z.object({
@@ -182,8 +188,8 @@ const homePage = defineCollection({
         subheading: z.string().optional().default(""),
         image: ctx.image().optional().nullable(),
         overlayOpacity: z.number().min(0).max(100).optional().default(50),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
       }),
       founderStrip: z.object({
         heading: z.string().optional().default(""),
@@ -215,14 +221,14 @@ const homePage = defineCollection({
             "backup-power",
             "breakfast",
           ]),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       businessNodesSection: z.object({
         eyebrow: z.string().optional().default(""),
         heading: z.string(),
         body: z.string(),
         backgroundImage: ctx.image().optional().nullable(),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       featuredPropertiesSection: z.object({
         eyebrow: z.string().optional().default(""),
@@ -235,29 +241,29 @@ const homePage = defineCollection({
         body: z.string(),
         image: ctx.image().optional().nullable(),
         secondaryImage: ctx.image().optional().nullable(),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
       }),
       humanAssistanceSection: z.object({
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       propertyOwnersSection: z.object({
         eyebrow: z.string().optional().default(""),
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
       }),
       closingSection: z.object({
         eyebrow: z.string().nullable().optional(),
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       seo: seoFields(ctx).optional(),
     }),
@@ -272,7 +278,7 @@ const whyAcosaPage = defineCollection({
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       experienceSection: z.object({
         eyebrow: z.string().optional().default(""),
@@ -293,13 +299,13 @@ const whyAcosaPage = defineCollection({
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       outcomeSection: z.object({
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       seo: seoFields(ctx).optional(),
     }),
@@ -314,8 +320,8 @@ const forCompaniesPage = defineCollection({
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
       }),
       whoWeHelpSection: z.object({
         heading: z.string(),
@@ -335,18 +341,18 @@ const forCompaniesPage = defineCollection({
         image: ctx.image().optional().nullable(),
         body: z.string(),
         requirementsList: z.array(z.string()).default([]),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
       }),
       finalCta: z.object({
         eyebrow: z.string().optional().default(""),
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
         whatsappCta: z
-          .object({ label: z.string(), link: z.string() })
+          .object({ label: z.string(), link: siteLink })
           .optional(),
       }),
       seo: seoFields(ctx).optional(),
@@ -365,8 +371,8 @@ const listYourPropertyPage = defineCollection({
         heading: z.string(),
         body: z.string(),
         image: ctx.image().optional().nullable(),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
       }),
       whoWeWorkWithSection: z.object({
         eyebrow: z.string().optional().default(""),
@@ -396,7 +402,7 @@ const listYourPropertyPage = defineCollection({
         criteria: z.array(z.string()).default([]),
         approvedHeading: z.string(),
         approvedBody: z.string(),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       promotionalVisibilitySection: z.object({
         eyebrow: z.string().optional().default(""),
@@ -409,7 +415,7 @@ const listYourPropertyPage = defineCollection({
         cta: z
           .object({
             label: z.string().default(""),
-            link: z.string().default(""),
+            link: siteLink.default(""),
           })
           .optional(),
       }),
@@ -426,7 +432,7 @@ const listYourPropertyPage = defineCollection({
             }),
           )
           .default([]),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       listingUpdatesSection: z.object({
         heading: z.string(),
@@ -447,13 +453,13 @@ const listYourPropertyPage = defineCollection({
             }),
           )
           .default([]),
-        cta: z.object({ label: z.string(), link: z.string() }),
+        cta: z.object({ label: z.string(), link: siteLink }),
       }),
       finalCta: z.object({
         heading: z.string(),
         body: z.string(),
-        primaryCta: z.object({ label: z.string(), link: z.string() }),
-        secondaryCta: z.object({ label: z.string(), link: z.string() }),
+        primaryCta: z.object({ label: z.string(), link: siteLink }),
+        secondaryCta: z.object({ label: z.string(), link: siteLink }),
       }),
       formIntro: z.string().optional().default(""),
       seo: seoFields(ctx).optional(),
@@ -479,11 +485,11 @@ const contactPage = defineCollection({
             details: z.array(z.string()).default([]),
             note: z.string().optional(),
             learnMoreLabel: z.string().optional(),
-            learnMoreLink: z.string().optional(),
+            learnMoreLink: siteLink.optional(),
             cta: z
               .object({
                 label: z.string().default(""),
-                link: z.string().default(""),
+                link: siteLink.default(""),
                 prefilledMessage: z.string().optional(),
                 subject: z.string().optional(),
                 requirementsRequest: z.boolean().optional(),
@@ -492,7 +498,7 @@ const contactPage = defineCollection({
             primaryCta: z
               .object({
                 label: z.string().default(""),
-                link: z.string().default(""),
+                link: siteLink.default(""),
                 prefilledMessage: z.string().optional(),
                 subject: z.string().optional(),
                 applicationRequest: z.boolean().optional(),
@@ -502,7 +508,7 @@ const contactPage = defineCollection({
             secondaryCta: z
               .object({
                 label: z.string().default(""),
-                link: z.string().default(""),
+                link: siteLink.default(""),
                 prefilledMessage: z.string().optional(),
               })
               .optional(),
@@ -519,12 +525,12 @@ const contactPage = defineCollection({
           .array(
             z.object({
               title: z.string(),
-              links: z.array(z.object({ label: z.string(), link: z.string() })),
+              links: z.array(z.object({ label: z.string(), link: siteLink })),
             }),
           )
           .default([]),
         legal: z
-          .array(z.object({ label: z.string(), link: z.string() }))
+          .array(z.object({ label: z.string(), link: siteLink }))
           .default([]),
         copyright: z.string().optional().default(""),
       }),
@@ -556,7 +562,7 @@ const siteSettings = defineCollection({
             heroEyebrow: z.string().default("Find accommodation by location"),
             heroImage: ctx.image().optional().nullable(),
             primaryCtaLabel: z.string().default("Explore Business Nodes"),
-            primaryCtaLink: z.string().default("#directory"),
+            primaryCtaLink: siteLink.default("#directory"),
             directoryEyebrow: z
               .string()
               .default("Explore ACOSA's business nodes"),
@@ -602,7 +608,7 @@ const siteSettings = defineCollection({
               ),
             networkImage: ctx.image().optional().nullable(),
             networkCtaLabel: z.string().default("Explore Business Nodes"),
-            networkCtaLink: z.string().default("/business-nodes"),
+            networkCtaLink: siteLink.default("/business-nodes/"),
           }),
         })
         .default(() => ({
@@ -639,7 +645,7 @@ const siteSettings = defineCollection({
             networkBody:
               "We're building our accommodation network around quality, not simply quantity. New business nodes and carefully selected properties will be added as the ACOSA network expands.",
             networkCtaLabel: "Explore Business Nodes",
-            networkCtaLink: "/business-nodes",
+            networkCtaLink: "/business-nodes/",
           },
         })),
       uiCopy: z.object({
@@ -690,7 +696,7 @@ const siteSettings = defineCollection({
             .string()
             .default("ACOSA works with properties that:"),
           whyAcosaLabel: z.string().default("Why ACOSA?"),
-          whyAcosaLink: z.string().default("/why-acosa#acosa-approved"),
+          whyAcosaLink: siteLink.default("/why-acosa/#acosa-approved"),
           listingSupportEyebrow: z.string().default("LISTING SUPPORT"),
           joinHeading: z.string().default("How to join ACOSA"),
         }),
@@ -716,9 +722,9 @@ const siteSettings = defineCollection({
         .array(
           z.object({
             label: z.string(),
-            link: z.string(),
+            link: siteLink,
             subItems: z
-              .array(z.object({ label: z.string(), link: z.string() }))
+              .array(z.object({ label: z.string(), link: siteLink }))
               .default([]),
           }),
         )
@@ -730,7 +736,7 @@ const siteSettings = defineCollection({
             links: z.array(
               z.object({
                 label: z.string(),
-                link: z.string(),
+                link: siteLink,
               }),
             ),
           }),

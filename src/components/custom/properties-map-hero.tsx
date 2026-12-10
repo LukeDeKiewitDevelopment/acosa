@@ -54,7 +54,7 @@ const PropertiesMapHeroView = ({
           </dl>
           <TextLink
             label={w.maps.exploreNodesLink}
-            href="/business-nodes"
+            href="/business-nodes/"
             className="mt-2"
           />
         </div>

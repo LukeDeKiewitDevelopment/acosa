@@ -42,10 +42,10 @@ const configuredWhatsapp = isConfiguredContactValue(
   : "";
 const emailHref = configuredEmail
   ? mailtoLink(configuredEmail, messages.generalEmailSubject)
-  : "/contact";
+  : "/contact/";
 const whatsappHref = configuredWhatsapp
   ? whatsappLink(configuredWhatsapp, whatsappMessage)
-  : "/contact";
+  : "/contact/";
 
 // Resolved here (server-only) because Header hydrates on the client via
 // client:load — an async component like AcosaImage can't run in the
@@ -93,17 +93,17 @@ const defaultNavItems: NavItem[] = [
   { label: "Home", href: "/" },
   {
     label: "Business Nodes",
-    href: "/business-nodes",
+    href: "/business-nodes/",
     subItems: nodes.map((node) => ({
       label: node.data.name,
-      href: `/business-nodes/${node.data.province}/${node.id}`,
+      href: `/business-nodes/${node.data.province}/${node.id}/`,
     })),
   },
-  { label: "Properties", href: "/properties" },
-  { label: "Why ACOSA?", href: "/why-acosa" },
-  { label: "For Companies", href: "/for-companies" },
-  { label: "For Properties", href: "/list-your-property" },
-  { label: "Contact", href: "/contact" },
+  { label: "Properties", href: "/properties/" },
+  { label: "Why ACOSA?", href: "/why-acosa/" },
+  { label: "For Companies", href: "/for-companies/" },
+  { label: "For Properties", href: "/list-your-property/" },
+  { label: "Contact", href: "/contact/" },
 ];
 const navItems: NavItem[] = settings.data.navigation.length
   ? settings.data.navigation.map((item) => ({
@@ -115,10 +115,10 @@ const navItems: NavItem[] = settings.data.navigation.length
               label: subItem.label,
               href: subItem.link,
             }))
-          : item.link === "/business-nodes"
+          : item.link.replace(/\/+$/, "") === "/business-nodes"
             ? nodes.map((node) => ({
                 label: node.data.name,
-                href: `/business-nodes/${node.data.province}/${node.id}`,
+                href: `/business-nodes/${node.data.province}/${node.id}/`,
               }))
             : [],
     }))

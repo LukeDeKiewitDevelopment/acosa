@@ -85,11 +85,11 @@ const routeHref = (
               ? messages.bookingEmailBody
               : undefined,
         )
-      : "/contact"
+      : "/contact/"
     : link === "whatsapp"
       ? configuredWhatsapp
         ? whatsappLink(configuredWhatsapp, message)
-        : "/contact"
+        : "/contact/"
       : link;
 
 const bookingWhatsappHref = routeHref(
